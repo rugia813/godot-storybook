@@ -302,7 +302,6 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 12
 text = "Save edits the files in place. Close the same resource in the editor without unsaved changes first, or the editor's copy overwrites them."
 autowrap_mode = 3
-
 [node name="ReportScrim" type="ColorRect" parent="."]
 unique_name_in_owner = true
 visible = false

@@ -34,6 +34,7 @@ var _instance: Node
 ## The story opened in the previous session, offered as a shortcut on the home page.
 var _last_story: String = ""
 var _loading: bool = false
+var _load_progress: Array = []
 var _elapsed: float = 0.0
 var _shown_tenths: int = -1
 var _duration_text: String = ""
@@ -128,7 +129,9 @@ func _exit_tree() -> void:
 	_unwatch_scene()
 	# No next run follows, and the scene may be busy removing this host, so the debris only queues its free.
 	_free_adopted(false)
-	_loading = false
+	if _loading:
+		_loading = false
+		ResourceLoader.load_threaded_get(_path)
 
 
 ## Puts unsaved .tres edits and live-only resource edits back to their original values, so cached
@@ -144,7 +147,10 @@ func _revert_unsaved() -> void:
 
 
 func _process(delta: float) -> void:
-	if _loading or _instance == null or get_tree().paused:
+	if _loading:
+		_poll_loading()
+		return
+	if _instance == null or get_tree().paused:
 		return
 	_elapsed += delta
 	_update_elapsed_label()
@@ -165,6 +171,10 @@ func refresh_catalog() -> void:
 func load_story(path: String) -> void:
 	if path == _path and (_loading or _packed != null):
 		return
+	if _loading:
+		# Finish the previous load first; two in-flight loads sharing dependencies can fail each other.
+		_loading = false
+		ResourceLoader.load_threaded_get(_path)
 	_remove_instance()
 	_param_editor.clear()
 	_clear_actions()
@@ -181,33 +191,18 @@ func load_story(path: String) -> void:
 	_title_label.text = path.get_file().trim_suffix(StoryCatalog.STORY_SUFFIX).capitalize()
 	_description_label.text = ""
 	_elapsed_label.text = ""
-	_loading = true
-	_set_status("Loading…")
-	_load_selected_story(path)
-
-
-func _load_selected_story(path: String) -> void:
-	# Story dependencies include GDScript scenes that can stall on a cold threaded load.
-	# Give the input event time to finish, and skip the load if the selection changed.
-	await get_tree().process_frame
-	if not is_inside_tree() or not _loading or _path != path:
-		return
-	_loading = false
-	_packed = ResourceLoader.load(path, "PackedScene") as PackedScene
-	if _packed == null:
+	if not ResourceLoader.exists(path) or ResourceLoader.load_threaded_request(path, "PackedScene") != OK:
 		_fail(path, "Cannot load " + path)
 		return
-	_spawn_instance(true)
-	if _instance == null:
-		return
-	_last_story = path
-	_save_config()
-	story_loaded.emit(path)
+	_loading = true
+	_set_status("Loading…")
 
 
 ## Leaves the running story and shows the home page.
 func show_home() -> void:
-	_loading = false
+	if _loading:
+		_loading = false
+		ResourceLoader.load_threaded_get(_path)
 	_remove_instance()
 	_param_editor.clear()
 	_clear_actions()
@@ -591,6 +586,25 @@ func set_resolution_preset(item: int) -> void:
 	_resolution_option.select(item)
 	_apply_view_mode()
 	_save_config()
+
+
+func _poll_loading() -> void:
+	match ResourceLoader.load_threaded_get_status(_path, _load_progress):
+		ResourceLoader.THREAD_LOAD_LOADED:
+			_loading = false
+			_packed = ResourceLoader.load_threaded_get(_path) as PackedScene
+			if _packed == null:
+				_fail(_path, "%s is not a scene" % _path)
+				return
+			_spawn_instance(true)
+			if _instance == null:
+				return
+			_last_story = _path
+			_save_config()
+			story_loaded.emit(_path)
+		ResourceLoader.THREAD_LOAD_FAILED, ResourceLoader.THREAD_LOAD_INVALID_RESOURCE:
+			_loading = false
+			_fail(_path, "Failed to load " + _path)
 
 
 func _fail(path: String, reason: String) -> void:
