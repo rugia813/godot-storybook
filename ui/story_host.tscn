@@ -1,0 +1,302 @@
+[gd_scene format=3 uid="uid://bkt8vxkk5mcsr"]
+
+[ext_resource type="Script" uid="uid://6q3i5nlpneb8" path="res://addons/storybook/ui/story_host.gd" id="1_host"]
+[ext_resource type="Theme" uid="uid://dt1onnf27iape" path="res://addons/storybook/ui/storybook_theme.tres" id="2_theme"]
+[ext_resource type="Script" uid="uid://b8lwyt6twvlco" path="res://addons/storybook/core/story_orbit_camera.gd" id="3_orbit"]
+[ext_resource type="Script" uid="uid://bsypkp8r6kd64" path="res://addons/storybook/ui/story_param_editor.gd" id="4_params"]
+
+[ext_resource type="PackedScene" uid="uid://fgta0nfi1rwx" path="res://addons/storybook/ui/story_home.tscn" id="5_home"]
+[ext_resource type="PackedScene" uid="uid://dkwmgv0l8kwm3" path="res://addons/storybook/ui/story_report.tscn" id="6_report"]
+
+[sub_resource type="ButtonGroup" id="ButtonGroup_speed"]
+
+[node name="StoryHost" type="Control" unique_id=1748524191]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+script = ExtResource("1_host")
+
+[node name="Background" type="ColorRect" parent="." unique_id=2007105702]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.06, 0.065, 0.075, 1)
+
+[node name="Margin" type="MarginContainer" parent="." unique_id=1826516669]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="MainSplit" type="HSplitContainer" parent="Margin" unique_id=829234884]
+layout_mode = 2
+
+[node name="Sidebar" type="PanelContainer" parent="Margin/MainSplit" unique_id=1018094111]
+custom_minimum_size = Vector2(250, 0)
+layout_mode = 2
+
+[node name="Column" type="VBoxContainer" parent="Margin/MainSplit/Sidebar" unique_id=762180500]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="BackButton" type="Button" parent="Margin/MainSplit/Sidebar/Column" unique_id=11103392]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 0
+text = "◀  Back"
+
+[node name="HomeButton" type="Button" parent="Margin/MainSplit/Sidebar/Column" unique_id=11103393]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 0
+text = "⌂  Home"
+
+[node name="Search" type="LineEdit" parent="Margin/MainSplit/Sidebar/Column" unique_id=72207854]
+unique_name_in_owner = true
+layout_mode = 2
+placeholder_text = "Search stories"
+clear_button_enabled = true
+
+[node name="StoryTree" type="Tree" parent="Margin/MainSplit/Sidebar/Column" unique_id=38730434]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+hide_root = true
+
+[node name="ContentSplit" type="HSplitContainer" parent="Margin/MainSplit" unique_id=2031611779]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Center" type="VBoxContainer" parent="Margin/MainSplit/ContentSplit" unique_id=448323908]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="Toolbar" type="PanelContainer" parent="Margin/MainSplit/ContentSplit/Center" unique_id=853526830]
+layout_mode = 2
+
+[node name="Row" type="HBoxContainer" parent="Margin/MainSplit/ContentSplit/Center/Toolbar" unique_id=1284172798]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="TitleLabel" type="Label" parent="Margin/MainSplit/ContentSplit/Center/Toolbar/Row" unique_id=252580304]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 18
+text_overrun_behavior = 3
+
+[node name="ReplayButton" type="Button" parent="Margin/MainSplit/ContentSplit/Center/Toolbar/Row" unique_id=521554513]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Replay"
+
+[node name="PauseButton" type="Button" parent="Margin/MainSplit/ContentSplit/Center/Toolbar/Row" unique_id=1543898183]
+unique_name_in_owner = true
+layout_mode = 2
+toggle_mode = true
+text = "Pause"
+
+[node name="Speed025" type="Button" parent="Margin/MainSplit/ContentSplit/Center/Toolbar/Row" unique_id=1745630718]
+unique_name_in_owner = true
+layout_mode = 2
+toggle_mode = true
+button_group = SubResource("ButtonGroup_speed")
+text = "0.25×"
+
+[node name="Speed05" type="Button" parent="Margin/MainSplit/ContentSplit/Center/Toolbar/Row" unique_id=1774900286]
+unique_name_in_owner = true
+layout_mode = 2
+toggle_mode = true
+button_group = SubResource("ButtonGroup_speed")
+text = "0.5×"
+
+[node name="Speed1" type="Button" parent="Margin/MainSplit/ContentSplit/Center/Toolbar/Row" unique_id=647756953]
+unique_name_in_owner = true
+layout_mode = 2
+toggle_mode = true
+button_pressed = true
+button_group = SubResource("ButtonGroup_speed")
+text = "1×"
+
+[node name="AutoReplayButton" type="CheckButton" parent="Margin/MainSplit/ContentSplit/Center/Toolbar/Row" unique_id=920992262]
+unique_name_in_owner = true
+layout_mode = 2
+button_pressed = true
+text = "Auto-replay"
+
+[node name="ElapsedLabel" type="Label" parent="Margin/MainSplit/ContentSplit/Center/Toolbar/Row" unique_id=1734578222]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(110, 0)
+layout_mode = 2
+horizontal_alignment = 2
+
+[node name="ResolutionOption" type="OptionButton" parent="Margin/MainSplit/ContentSplit/Center/Toolbar/Row" unique_id=1836402917]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+tooltip_text = "Design resolution of UI stories"
+
+[node name="InspectorButton" type="Button" parent="Margin/MainSplit/ContentSplit/Center/Toolbar/Row" unique_id=1648455748]
+unique_name_in_owner = true
+layout_mode = 2
+toggle_mode = true
+button_pressed = true
+text = "Inspector"
+
+[node name="ReportButton" type="Button" parent="Margin/MainSplit/ContentSplit/Center/Toolbar/Row"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Report"
+tooltip_text = "Add an issue or copy the session report"
+
+[node name="ScenarioRow" type="HBoxContainer" parent="Margin/MainSplit/ContentSplit/Center"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Label" type="Label" parent="Margin/MainSplit/ContentSplit/Center/ScenarioRow"]
+layout_mode = 2
+text = "Scenario"
+
+[node name="ScenarioOption" type="OptionButton" parent="Margin/MainSplit/ContentSplit/Center/ScenarioRow"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="ViewArea" type="Control" parent="Margin/MainSplit/ContentSplit/Center" unique_id=19722264]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(320, 240)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ViewportContainer" type="SubViewportContainer" parent="Margin/MainSplit/ContentSplit/Center/ViewArea" unique_id=2074911474]
+unique_name_in_owner = true
+layout_mode = 0
+focus_mode = 2
+stretch = true
+
+[node name="StoryViewport" type="SubViewport" parent="Margin/MainSplit/ContentSplit/Center/ViewArea/ViewportContainer" unique_id=1449298038]
+unique_name_in_owner = true
+handle_input_locally = false
+gui_embed_subwindows = true
+size = Vector2i(2, 2)
+render_target_update_mode = 4
+
+[node name="OrbitCamera" type="Camera3D" parent="Margin/MainSplit/ContentSplit/Center/ViewArea/ViewportContainer/StoryViewport" unique_id=2018080631]
+unique_name_in_owner = true
+current = true
+script = ExtResource("3_orbit")
+
+[node name="Home" parent="Margin/MainSplit/ContentSplit/Center/ViewArea" unique_id=11103394 instance=ExtResource("5_home")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+
+[node name="StatusLabel" type="Label" parent="Margin/MainSplit/ContentSplit/Center/ViewArea" unique_id=1045967146]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Inspector" type="PanelContainer" parent="Margin/MainSplit/ContentSplit" unique_id=1011281805]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+
+[node name="Scroll" type="ScrollContainer" parent="Margin/MainSplit/ContentSplit/Inspector" unique_id=2087509150]
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="Column" type="VBoxContainer" parent="Margin/MainSplit/ContentSplit/Inspector/Scroll" unique_id=1860665174]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="DescriptionLabel" type="Label" parent="Margin/MainSplit/ContentSplit/Inspector/Scroll/Column" unique_id=892909804]
+unique_name_in_owner = true
+layout_mode = 2
+autowrap_mode = 3
+
+[node name="ParamsHeader" type="Label" parent="Margin/MainSplit/ContentSplit/Inspector/Scroll/Column" unique_id=1526365720]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Params"
+
+[node name="ParamEditor" type="VBoxContainer" parent="Margin/MainSplit/ContentSplit/Inspector/Scroll/Column" unique_id=113075704]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 4
+script = ExtResource("4_params")
+
+[node name="HSeparator" type="HSeparator" parent="Margin/MainSplit/ContentSplit/Inspector/Scroll/Column" unique_id=1135176115]
+layout_mode = 2
+
+[node name="DirtyHeader" type="Label" parent="Margin/MainSplit/ContentSplit/Inspector/Scroll/Column" unique_id=306845777]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Unsaved .tres changes"
+
+[node name="DirtyLabel" type="Label" parent="Margin/MainSplit/ContentSplit/Inspector/Scroll/Column" unique_id=1460827269]
+unique_name_in_owner = true
+layout_mode = 2
+autowrap_mode = 3
+
+[node name="SaveButton" type="Button" parent="Margin/MainSplit/ContentSplit/Inspector/Scroll/Column" unique_id=490572489]
+unique_name_in_owner = true
+layout_mode = 2
+disabled = true
+text = "Save"
+
+[node name="ResultLabel" type="Label" parent="Margin/MainSplit/ContentSplit/Inspector/Scroll/Column" unique_id=1027230097]
+unique_name_in_owner = true
+layout_mode = 2
+autowrap_mode = 3
+
+[node name="NoteLabel" type="Label" parent="Margin/MainSplit/ContentSplit/Inspector/Scroll/Column" unique_id=715589568]
+modulate = Color(1, 1, 1, 0.55)
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Save edits the files in place. Close the same resource in the editor without unsaved changes first, or the editor's copy overwrites them."
+autowrap_mode = 3
+
+[node name="ReportScrim" type="ColorRect" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.035, 0.05, 0.075, 0.68)
+
+[node name="StoryReport" parent="." instance=ExtResource("6_report")]
+unique_name_in_owner = true
+
+[connection signal="pressed" from="Margin/MainSplit/ContentSplit/Center/Toolbar/Row/ReportButton" to="." method="_on_report_pressed"]
+[connection signal="item_selected" from="Margin/MainSplit/ContentSplit/Center/ScenarioRow/ScenarioOption" to="." method="_on_scenario_selected"]
+[connection signal="issue_count_changed" from="StoryReport" to="." method="_on_report_issue_count_changed"]
+[connection signal="visibility_changed" from="StoryReport" to="." method="_on_report_visibility_changed"]

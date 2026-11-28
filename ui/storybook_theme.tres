@@ -1,0 +1,301 @@
+[gd_resource type="Theme" format=3 uid="uid://dt1onnf27iape"]
+
+[ext_resource type="Texture2D" uid="uid://lb334j36g085" path="res://addons/storybook/ui/arrow_down.svg" id="1_arrow"]
+
+[sub_resource type="SystemFont" id="Font"]
+font_names = PackedStringArray("Segoe UI", "Inter", "Roboto", "Helvetica", "Arial", "sans-serif")
+subpixel_positioning = 0
+
+[sub_resource type="StyleBoxFlat" id="ButtonDisabled"]
+content_margin_left = 10.0
+content_margin_top = 5.0
+content_margin_right = 10.0
+content_margin_bottom = 5.0
+bg_color = Color(0.13, 0.14, 0.16, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="Focus"]
+draw_center = false
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.4, 0.62, 0.9, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="ButtonHover"]
+content_margin_left = 10.0
+content_margin_top = 5.0
+content_margin_right = 10.0
+content_margin_bottom = 5.0
+bg_color = Color(0.25, 0.28, 0.34, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="ButtonPressed"]
+content_margin_left = 10.0
+content_margin_top = 5.0
+content_margin_right = 10.0
+content_margin_bottom = 5.0
+bg_color = Color(0.2, 0.42, 0.7, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="ButtonNormal"]
+content_margin_left = 10.0
+content_margin_top = 5.0
+content_margin_right = 10.0
+content_margin_bottom = 5.0
+bg_color = Color(0.18, 0.2, 0.24, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="ScrollGrabber"]
+bg_color = Color(0.3, 0.33, 0.4, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="ScrollGrabberHover"]
+bg_color = Color(0.42, 0.46, 0.55, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="ScrollTrack"]
+bg_color = Color(0.07, 0.08, 0.09, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxLine" id="Separator"]
+color = Color(0.22, 0.25, 0.3, 1)
+
+[sub_resource type="StyleBoxFlat" id="SliderFill"]
+content_margin_top = 3.0
+content_margin_bottom = 3.0
+bg_color = Color(0.2, 0.42, 0.7, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="SliderTrack"]
+content_margin_top = 3.0
+content_margin_bottom = 3.0
+bg_color = Color(0.07, 0.08, 0.09, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="Field"]
+content_margin_left = 6.0
+content_margin_top = 4.0
+content_margin_right = 6.0
+content_margin_bottom = 4.0
+bg_color = Color(0.07, 0.08, 0.09, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.22, 0.25, 0.3, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="PanelDark"]
+content_margin_left = 10.0
+content_margin_top = 10.0
+content_margin_right = 10.0
+content_margin_bottom = 10.0
+bg_color = Color(0.11, 0.12, 0.14, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.2, 0.22, 0.26, 1)
+
+[sub_resource type="StyleBoxFlat" id="TreeSelected"]
+bg_color = Color(0.2, 0.42, 0.7, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="Popup"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.11, 0.12, 0.14, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.28, 0.31, 0.37, 1)
+
+[sub_resource type="StyleBoxFlat" id="TreeHovered"]
+bg_color = Color(0.2, 0.22, 0.27, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[resource]
+default_base_scale = 1.0
+default_font = SubResource("Font")
+default_font_size = 14
+Button/colors/font_color = Color(0.88, 0.9, 0.94, 1)
+Button/colors/font_disabled_color = Color(0.45, 0.48, 0.54, 1)
+Button/colors/font_focus_color = Color(0.88, 0.9, 0.94, 1)
+Button/colors/font_hover_color = Color(1, 1, 1, 1)
+Button/colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+Button/colors/font_pressed_color = Color(1, 1, 1, 1)
+Button/constants/h_separation = 4
+Button/constants/outline_size = 0
+Button/font_sizes/font_size = 14
+Button/fonts/font = SubResource("Font")
+Button/styles/disabled = SubResource("ButtonDisabled")
+Button/styles/focus = SubResource("Focus")
+Button/styles/hover = SubResource("ButtonHover")
+Button/styles/hover_pressed = SubResource("ButtonPressed")
+Button/styles/normal = SubResource("ButtonNormal")
+Button/styles/pressed = SubResource("ButtonPressed")
+CheckBox/colors/font_color = Color(0.88, 0.9, 0.94, 1)
+CheckBox/colors/font_disabled_color = Color(0.45, 0.48, 0.54, 1)
+CheckBox/colors/font_focus_color = Color(0.88, 0.9, 0.94, 1)
+CheckBox/colors/font_hover_color = Color(1, 1, 1, 1)
+CheckBox/colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+CheckBox/colors/font_pressed_color = Color(1, 1, 1, 1)
+CheckBox/constants/h_separation = 4
+CheckBox/constants/outline_size = 0
+CheckBox/font_sizes/font_size = 14
+CheckBox/fonts/font = SubResource("Font")
+CheckBox/styles/disabled = SubResource("ButtonDisabled")
+CheckBox/styles/focus = SubResource("Focus")
+CheckBox/styles/hover = SubResource("ButtonHover")
+CheckBox/styles/hover_pressed = SubResource("ButtonHover")
+CheckBox/styles/normal = SubResource("ButtonNormal")
+CheckBox/styles/pressed = SubResource("ButtonNormal")
+CheckButton/colors/font_color = Color(0.88, 0.9, 0.94, 1)
+CheckButton/colors/font_disabled_color = Color(0.45, 0.48, 0.54, 1)
+CheckButton/colors/font_focus_color = Color(0.88, 0.9, 0.94, 1)
+CheckButton/colors/font_hover_color = Color(1, 1, 1, 1)
+CheckButton/colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+CheckButton/colors/font_pressed_color = Color(1, 1, 1, 1)
+CheckButton/constants/h_separation = 4
+CheckButton/constants/outline_size = 0
+CheckButton/font_sizes/font_size = 14
+CheckButton/fonts/font = SubResource("Font")
+CheckButton/styles/disabled = SubResource("ButtonDisabled")
+CheckButton/styles/focus = SubResource("Focus")
+CheckButton/styles/hover = SubResource("ButtonHover")
+CheckButton/styles/hover_pressed = SubResource("ButtonHover")
+CheckButton/styles/normal = SubResource("ButtonNormal")
+CheckButton/styles/pressed = SubResource("ButtonNormal")
+ColorPickerButton/styles/focus = SubResource("Focus")
+ColorPickerButton/styles/hover = SubResource("ButtonHover")
+ColorPickerButton/styles/normal = SubResource("ButtonNormal")
+ColorPickerButton/styles/pressed = SubResource("ButtonPressed")
+GridContainer/constants/h_separation = 4
+GridContainer/constants/v_separation = 4
+HBoxContainer/constants/separation = 4
+HScrollBar/styles/grabber = SubResource("ScrollGrabber")
+HScrollBar/styles/grabber_highlight = SubResource("ScrollGrabberHover")
+HScrollBar/styles/grabber_pressed = SubResource("ScrollGrabberHover")
+HScrollBar/styles/scroll = SubResource("ScrollTrack")
+HScrollBar/styles/scroll_focus = SubResource("ScrollTrack")
+HSeparator/constants/separation = 8
+HSeparator/styles/separator = SubResource("Separator")
+HSlider/styles/grabber_area = SubResource("SliderFill")
+HSlider/styles/grabber_area_highlight = SubResource("SliderFill")
+HSlider/styles/slider = SubResource("SliderTrack")
+HSplitContainer/constants/separation = 6
+Label/colors/font_color = Color(0.88, 0.9, 0.94, 1)
+Label/colors/font_outline_color = Color(0, 0, 0, 1)
+Label/colors/font_shadow_color = Color(0, 0, 0, 0)
+Label/constants/line_spacing = 3
+Label/constants/outline_size = 0
+Label/font_sizes/font_size = 14
+Label/fonts/font = SubResource("Font")
+LineEdit/colors/caret_color = Color(0.88, 0.9, 0.94, 1)
+LineEdit/colors/font_color = Color(0.88, 0.9, 0.94, 1)
+LineEdit/colors/font_placeholder_color = Color(0.5, 0.54, 0.6, 1)
+LineEdit/colors/font_selected_color = Color(1, 1, 1, 1)
+LineEdit/colors/selection_color = Color(0.2, 0.42, 0.7, 0.6)
+LineEdit/constants/minimum_character_width = 4
+LineEdit/font_sizes/font_size = 14
+LineEdit/fonts/font = SubResource("Font")
+LineEdit/styles/focus = SubResource("Focus")
+LineEdit/styles/normal = SubResource("Field")
+LineEdit/styles/read_only = SubResource("Field")
+OptionButton/colors/font_color = Color(0.88, 0.9, 0.94, 1)
+OptionButton/colors/font_disabled_color = Color(0.45, 0.48, 0.54, 1)
+OptionButton/colors/font_focus_color = Color(0.88, 0.9, 0.94, 1)
+OptionButton/colors/font_hover_color = Color(1, 1, 1, 1)
+OptionButton/colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+OptionButton/colors/font_pressed_color = Color(1, 1, 1, 1)
+OptionButton/constants/h_separation = 4
+OptionButton/constants/outline_size = 0
+OptionButton/font_sizes/font_size = 14
+OptionButton/fonts/font = SubResource("Font")
+OptionButton/icons/arrow = ExtResource("1_arrow")
+OptionButton/styles/disabled = SubResource("ButtonDisabled")
+OptionButton/styles/focus = SubResource("Focus")
+OptionButton/styles/hover = SubResource("ButtonHover")
+OptionButton/styles/normal = SubResource("ButtonNormal")
+OptionButton/styles/pressed = SubResource("ButtonPressed")
+PanelContainer/styles/panel = SubResource("PanelDark")
+PopupMenu/colors/font_accelerator_color = Color(0.5, 0.54, 0.6, 1)
+PopupMenu/colors/font_color = Color(0.88, 0.9, 0.94, 1)
+PopupMenu/colors/font_disabled_color = Color(0.45, 0.48, 0.54, 1)
+PopupMenu/colors/font_hover_color = Color(1, 1, 1, 1)
+PopupMenu/colors/font_selected_color = Color(1, 1, 1, 1)
+PopupMenu/colors/selection_color = Color(0.2, 0.42, 0.7, 1)
+PopupMenu/constants/h_separation = 8
+PopupMenu/constants/v_separation = 4
+PopupMenu/font_sizes/font_size = 14
+PopupMenu/fonts/font = SubResource("Font")
+PopupMenu/styles/hover = SubResource("TreeSelected")
+PopupMenu/styles/panel = SubResource("Popup")
+PopupMenu/styles/separator = SubResource("Separator")
+Tree/colors/font_color = Color(0.88, 0.9, 0.94, 1)
+Tree/colors/font_disabled_color = Color(0.45, 0.48, 0.54, 1)
+Tree/colors/font_hover_color = Color(1, 1, 1, 1)
+Tree/colors/font_selected_color = Color(1, 1, 1, 1)
+Tree/colors/selection_color = Color(0.2, 0.42, 0.7, 1)
+Tree/constants/h_separation = 4
+Tree/constants/v_separation = 4
+Tree/font_sizes/font_size = 14
+Tree/fonts/font = SubResource("Font")
+Tree/styles/focus = SubResource("Focus")
+Tree/styles/hovered = SubResource("TreeHovered")
+Tree/styles/hovered_dimmed = SubResource("TreeHovered")
+Tree/styles/hovered_selected = SubResource("TreeSelected")
+Tree/styles/hovered_selected_focus = SubResource("TreeSelected")
+Tree/styles/panel = SubResource("Field")
+Tree/styles/selected = SubResource("TreeSelected")
+Tree/styles/selected_focus = SubResource("TreeSelected")
+VBoxContainer/constants/separation = 4
+VScrollBar/styles/grabber = SubResource("ScrollGrabber")
+VScrollBar/styles/grabber_highlight = SubResource("ScrollGrabberHover")
+VScrollBar/styles/grabber_pressed = SubResource("ScrollGrabberHover")
+VScrollBar/styles/scroll = SubResource("ScrollTrack")
+VScrollBar/styles/scroll_focus = SubResource("ScrollTrack")

@@ -1,0 +1,74 @@
+[gd_scene format=3 uid="uid://d0sb01lsm5lo8"]
+
+[ext_resource type="Script" uid="uid://d0g7mkw2soqtw" path="res://addons/storybook/ui/story_home_folder.gd" id="1_folder"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_folder"]
+content_margin_left = 12.0
+content_margin_right = 12.0
+bg_color = Color(0.108, 0.134, 0.176, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.2, 0.24, 0.31, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_left = 4
+corner_radius_bottom_right = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_folder_hover"]
+content_margin_left = 12.0
+content_margin_right = 12.0
+bg_color = Color(0.16, 0.2, 0.26, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_left = 4
+corner_radius_bottom_right = 4
+
+[node name="Folder" type="VBoxContainer"]
+theme_override_constants/separation = 6
+script = ExtResource("1_folder")
+
+[node name="Toggle" type="Button" parent="."]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 34)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_folder")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_folder")
+theme_override_styles/hover = SubResource("StyleBoxFlat_folder_hover")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_folder_hover")
+toggle_mode = true
+alignment = 0
+text_overrun_behavior = 3
+
+[node name="Indented" type="MarginContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/margin_left = 13
+
+[node name="Branch" type="HBoxContainer" parent="Indented"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Guide" type="ColorRect" parent="Indented/Branch"]
+layout_mode = 2
+custom_minimum_size = Vector2(1, 0)
+size_flags_horizontal = 0
+mouse_filter = 2
+color = Color(0.26, 0.31, 0.39, 1)
+
+[node name="Body" type="VBoxContainer" parent="Indented/Branch"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="Cards" type="HFlowContainer" parent="Indented/Branch/Body"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 10
+
+[connection signal="toggled" from="Toggle" to="." method="_on_toggled"]

@@ -1,0 +1,71 @@
+[gd_scene format=3 uid="uid://fgta0nfi1rwx"]
+
+[ext_resource type="Script" uid="uid://cxjfde2s3ehx7" path="res://addons/storybook/ui/story_home.gd" id="1_home"]
+
+[node name="StoryHome" type="Control" unique_id=305204626]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_home")
+
+[node name="Scroll" type="ScrollContainer" parent="." unique_id=1301094995]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Margin" type="MarginContainer" parent="Scroll" unique_id=945093842]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 24
+
+[node name="Column" type="VBoxContainer" parent="Scroll/Margin" unique_id=1900198121]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Header" type="HBoxContainer" parent="Scroll/Margin/Column"]
+layout_mode = 2
+
+[node name="Heading" type="VBoxContainer" parent="Scroll/Margin/Column/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Title" type="Label" parent="Scroll/Margin/Column/Header/Heading" unique_id=2084251117]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "Storybook"
+
+[node name="SummaryLabel" type="Label" parent="Scroll/Margin/Column/Header/Heading" unique_id=1966344526]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0.6)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+
+[node name="ContinueButton" type="Button" parent="Scroll/Margin/Column/Header" unique_id=1860043118]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 17
+
+[node name="Sections" type="VBoxContainer" parent="Scroll/Margin/Column" unique_id=1207653477]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="RootCards" type="HFlowContainer" parent="Scroll/Margin/Column/Sections"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 10
+
+[connection signal="pressed" from="Scroll/Margin/Column/Header/ContinueButton" to="." method="_on_continue_pressed"]

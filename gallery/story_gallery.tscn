@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://yqai5a57vnfh"]
+
+[ext_resource type="Script" uid="uid://nrbaba5imw0e" path="res://addons/storybook/gallery/story_gallery.gd" id="1_gallery"]
+
+[node name="StoryGallery" type="Control" unique_id=868372942]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_gallery")
+
+[node name="Backdrop" type="ColorRect" parent="." unique_id=88108085]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.06, 0.065, 0.075, 1)
+
+[node name="Scroll" type="ScrollContainer" parent="." unique_id=574214268]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+horizontal_scroll_mode = 0
+
+[node name="Margin" type="MarginContainer" parent="Scroll" unique_id=409290164]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 24
+
+[node name="Column" type="VBoxContainer" parent="Scroll/Margin" unique_id=1141272873]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3

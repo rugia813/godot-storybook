@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://po4vbya6ufx3"]
+
+[ext_resource type="Script" uid="uid://cu4btgkc1eo" path="res://addons/storybook/gallery/story_gallery_cell.gd" id="1_cell"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cell"]
+content_margin_left = 10.0
+content_margin_top = 10.0
+content_margin_right = 10.0
+content_margin_bottom = 10.0
+bg_color = Color(0.11, 0.12, 0.14, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.2, 0.22, 0.26, 1)
+
+[node name="StoryGalleryCell" type="PanelContainer" unique_id=814794613]
+size_flags_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_cell")
+script = ExtResource("1_cell")
+
+[node name="Column" type="VBoxContainer" parent="." unique_id=695504155]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Caption" type="Label" parent="Column" unique_id=1549360624]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.92, 0.94, 0.97, 1)
+theme_override_font_sizes/font_size = 16
+
+[node name="Content" type="VBoxContainer" parent="Column" unique_id=26814064]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Note" type="Label" parent="Column" unique_id=107015367]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(0.62, 0.66, 0.72, 1)
+theme_override_font_sizes/font_size = 13
+autowrap_mode = 3
