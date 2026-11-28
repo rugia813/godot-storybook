@@ -80,6 +80,9 @@ var _resolution_override: Vector2i = Vector2i.ZERO
 @onready var _inspector: Control = %Inspector
 @onready var _description_label: Label = %DescriptionLabel
 @onready var _param_editor: StoryParamEditor = %ParamEditor
+@onready var _actions_header: Label = $Margin/MainSplit/ContentSplit/Inspector/Scroll/Column/ActionsHeader
+@onready var _action_list: StoryActionList = %ActionList
+@onready var _action_output: Label = %ActionOutput
 @onready var _dirty_label: Label = %DirtyLabel
 @onready var _save_button: Button = %SaveButton
 @onready var _result_label: Label = %ResultLabel
@@ -102,6 +105,7 @@ func _ready() -> void:
 	_view_area.resized.connect(_fit_view)
 	_resolution_option.item_selected.connect(set_resolution_preset)
 	_param_editor.value_changed.connect(set_param_value)
+	_action_list.action_pressed.connect(run_action)
 	_save_button.pressed.connect(save_dirty)
 	_last_story = _load_config()
 	_fill_resolution_option()
@@ -163,6 +167,7 @@ func load_story(path: String) -> void:
 		return
 	_remove_instance()
 	_param_editor.clear()
+	_clear_actions()
 	_overrides.clear()
 	_packed = null
 	_scenarios = []
@@ -205,6 +210,7 @@ func show_home() -> void:
 	_loading = false
 	_remove_instance()
 	_param_editor.clear()
+	_clear_actions()
 	_overrides.clear()
 	_packed = null
 	_scenarios = []
@@ -304,6 +310,20 @@ func set_param_value(index: int, value: Variant) -> void:
 		replay()
 
 
+## Runs the story's action `index` (an inspector button). A String the method returns is shown below the
+## buttons. Returns the method's result.
+func run_action(index: int) -> Variant:
+	if _instance == null:
+		return null
+	var actions: Array[StoryAction] = StoryRoot.get_actions(_instance)
+	if index < 0 or index >= actions.size():
+		return null
+	var result: Variant = actions[index].invoke(_instance)
+	if result is String:
+		_show_action_output(result)
+	return result
+
+
 ## Writes every unsaved .tres change to disk. Returns each file path with its Error.
 func save_dirty() -> Dictionary:
 	var results: Dictionary = {}
@@ -385,6 +405,7 @@ func _spawn_instance(is_first_run: bool) -> void:
 	var story: Node = root
 	_apply_overrides(story)
 	story.process_mode = Node.PROCESS_MODE_PAUSABLE
+	_prepare_camera(story, is_first_run)
 	_story_viewport.add_child(story)
 	_instance = story
 	var ui_story: UIStoryScene = story as UIStoryScene
@@ -396,13 +417,15 @@ func _spawn_instance(is_first_run: bool) -> void:
 	_shown_tenths = -1
 	_duration_text = "" if duration <= 0.0 else " / %.1f s" % duration
 	_update_elapsed_label()
-	_pick_camera(story, is_first_run)
+	_settle_camera(story)
 	if is_first_run:
 		if _scenarios.is_empty():
 			_title_label.text = StoryRoot.get_title(story)
 		_description_label.text = StoryRoot.get_description(story)
 		_param_editor.build(story, StoryRoot.get_params(story), _overrides)
+		_build_actions(story)
 		_refresh_row_marks()
+	_show_action_output("")
 	_set_status("")
 	story_replayed.emit()
 
@@ -411,6 +434,23 @@ func _on_scenario_selected(index: int) -> void:
 	_packed = _scenarios[index]
 	_overrides.clear()
 	_spawn_instance(true)
+
+
+func _build_actions(story: Node) -> void:
+	var actions: Array[StoryAction] = StoryRoot.get_actions(story)
+	_action_list.build(actions)
+	_actions_header.visible = not actions.is_empty()
+
+
+func _clear_actions() -> void:
+	_action_list.clear()
+	_actions_header.visible = false
+	_show_action_output("")
+
+
+func _show_action_output(text: String) -> void:
+	_action_output.text = text
+	_action_output.visible = not text.is_empty()
 
 
 func _remove_instance() -> void:
@@ -479,18 +519,22 @@ func _apply_overrides(story: Node) -> void:
 			target.set(param.property, _overrides[index])
 
 
-## The orbit camera drives the view of a 3D story unless it brings its own current camera. A UI story
-## without a camera of its own gets no 3D camera at all, so the orbit camera never reacts to its input.
-func _pick_camera(story: Node, frame_view: bool) -> void:
+## Makes the orbit camera current before a 3D story enters the tree, so nodes that grab the active
+## camera on entering (Terrain3D's LOD target) find it. A story camera marked current takes over as it enters.
+func _prepare_camera(story: Node, frame_view: bool) -> void:
 	var scene_3d: StoryScene = story as StoryScene
-	if scene_3d != null and frame_view:
+	if scene_3d == null:
+		return
+	if frame_view:
 		_orbit_camera.frame(scene_3d.focus_point, scene_3d.focus_distance, scene_3d.focus_pitch_degrees, scene_3d.focus_yaw_degrees)
-	for camera: Node in story.find_children("*", "Camera3D", true, false):
-		if (camera as Camera3D).current:
-			return
-	if scene_3d != null:
-		_orbit_camera.make_current()
-	else:
+	_orbit_camera.make_current()
+
+
+## A UI story without a camera of its own gets no 3D camera at all, so the orbit camera never reacts to
+## its input. Only the story viewport's camera counts; cameras of nested viewports (Terrain3D's mouse
+## picking camera) are ignored.
+func _settle_camera(story: Node) -> void:
+	if story is UIStoryScene and _story_viewport.get_camera_3d() == _orbit_camera:
 		_orbit_camera.clear_current(false)
 
 

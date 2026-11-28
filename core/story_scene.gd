@@ -11,6 +11,8 @@ extends Node3D
 @export_range(0.0, 600.0, 0.1, "or_greater", "suffix:s") var duration: float = 0.0
 ## Values the inspector can edit.
 @export var params: Array[StoryParam] = []
+## Buttons the inspector lists; each calls a method on a node in the story.
+@export var actions: Array[StoryAction] = []
 @export_group("Camera")
 ## Point the default orbit camera looks at.
 @export var focus_point: Vector3 = Vector3.ZERO

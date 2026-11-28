@@ -14,6 +14,12 @@ static func get_params(story: Node) -> Array[StoryParam]:
 		return (story as UIStoryScene).params
 	return []
 
+static func get_actions(story: Node) -> Array[StoryAction]:
+	if story is StoryScene:
+		return (story as StoryScene).actions
+	if story is UIStoryScene:
+		return (story as UIStoryScene).actions
+	return []
 
 static func get_duration(story: Node) -> float:
 	if story is StoryScene:

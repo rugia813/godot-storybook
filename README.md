@@ -36,6 +36,14 @@ or from Home to copy every submitted issue in order. Returning to the game menu 
    int, float, enum, Vector2, Vector3, Color.
 5. Capture a dashboard thumbnail for the story.
 
+### Actions
+
+`StoryScene.actions` (also on `UIStoryScene`) lists `StoryAction` resources, shown as buttons above the
+params. Each one calls a method on a node in the story (`target_node`, `method`, `arguments`), so a
+story offers "do it now" controls instead of hidden debug keys. A method that returns a `String` has the
+text shown under the buttons (a report, a state dump); anything later and asynchronous belongs in the
+story's own on-screen feed. Replay is the "reset".
+
 ### Capturing thumbnails
 
 The capture tool opens each story through StoryHost and saves its default preview as a WebP.

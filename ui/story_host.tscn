@@ -4,9 +4,9 @@
 [ext_resource type="Theme" uid="uid://dt1onnf27iape" path="res://addons/storybook/ui/storybook_theme.tres" id="2_theme"]
 [ext_resource type="Script" uid="uid://b8lwyt6twvlco" path="res://addons/storybook/core/story_orbit_camera.gd" id="3_orbit"]
 [ext_resource type="Script" uid="uid://bsypkp8r6kd64" path="res://addons/storybook/ui/story_param_editor.gd" id="4_params"]
-
+[ext_resource type="Script" uid="uid://qr60h5emf4vk" path="res://addons/storybook/ui/story_action_list.gd" id="6_actions"]
 [ext_resource type="PackedScene" uid="uid://fgta0nfi1rwx" path="res://addons/storybook/ui/story_home.tscn" id="5_home"]
-[ext_resource type="PackedScene" uid="uid://dkwmgv0l8kwm3" path="res://addons/storybook/ui/story_report.tscn" id="6_report"]
+[ext_resource type="PackedScene" uid="uid://dkwmgv0l8kwm3" path="res://addons/storybook/ui/story_report.tscn" id="7_report"]
 
 [sub_resource type="ButtonGroup" id="ButtonGroup_speed"]
 
@@ -241,6 +241,26 @@ unique_name_in_owner = true
 layout_mode = 2
 autowrap_mode = 3
 
+[node name="ActionsHeader" type="Label" parent="Margin/MainSplit/ContentSplit/Inspector/Scroll/Column"]
+visible = false
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Actions"
+
+[node name="ActionList" type="VBoxContainer" parent="Margin/MainSplit/ContentSplit/Inspector/Scroll/Column"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 4
+script = ExtResource("6_actions")
+
+[node name="ActionOutput" type="Label" parent="Margin/MainSplit/ContentSplit/Inspector/Scroll/Column"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+autowrap_mode = 3
+
 [node name="ParamsHeader" type="Label" parent="Margin/MainSplit/ContentSplit/Inspector/Scroll/Column" unique_id=1526365720]
 layout_mode = 2
 theme_override_font_sizes/font_size = 16
@@ -293,7 +313,7 @@ anchor_bottom = 1.0
 mouse_filter = 2
 color = Color(0.035, 0.05, 0.075, 0.68)
 
-[node name="StoryReport" parent="." instance=ExtResource("6_report")]
+[node name="StoryReport" parent="." instance=ExtResource("7_report")]
 unique_name_in_owner = true
 
 [connection signal="pressed" from="Margin/MainSplit/ContentSplit/Center/Toolbar/Row/ReportButton" to="." method="_on_report_pressed"]
