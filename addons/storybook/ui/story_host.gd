@@ -18,6 +18,8 @@ signal dirty_changed
 const CONFIG_PATH: String = "user://storybook.cfg"
 const CONFIG_SECTION: String = "storybook"
 const SPEEDS: Array[float] = [0.25, 0.5, 1.0]
+const SOUND_OFF_ICON: Texture2D = preload("res://addons/storybook/ui/sound_off.svg")
+const SOUND_ON_ICON: Texture2D = preload("res://addons/storybook/ui/sound_on.svg")
 ## Resolution menu entries after "Story default": label and size of the 2D canvas of a UI story.
 const RESOLUTION_PRESETS: Array[Dictionary] = [
 	{"label": "1280×720", "size": Vector2i(1280, 720)},
@@ -39,6 +41,7 @@ var _load_progress: Array = []
 var _elapsed: float = 0.0
 var _previous_time_scale: float = 1.0
 var _previous_pause: bool = false
+var _previous_master_mute: bool = false
 var _shown_tenths: int = -1
 var _duration_text: String = ""
 var _auto_replay: bool = true
@@ -67,6 +70,7 @@ var _resolution_override: Vector2i = Vector2i.ZERO
 @onready var _title_label: Label = %TitleLabel
 @onready var _replay_button: Button = %ReplayButton
 @onready var _pause_button: Button = %PauseButton
+@onready var _sound_button: Button = %SoundButton
 @onready var _auto_replay_button: CheckButton = %AutoReplayButton
 @onready var _elapsed_label: Label = %ElapsedLabel
 @onready var _inspector_button: Button = %InspectorButton
@@ -95,6 +99,9 @@ var _resolution_override: Vector2i = Vector2i.ZERO
 func _ready() -> void:
 	_previous_time_scale = Engine.time_scale
 	_previous_pause = get_tree().paused
+	_previous_master_mute = AudioServer.is_bus_mute(0)
+	_sound_button.set_pressed_no_signal(false)
+	_set_sound_enabled(false)
 	_pause_button.set_pressed_no_signal(_previous_pause)
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_speed_buttons.assign([%Speed025, %Speed05, %Speed1])
@@ -105,6 +112,7 @@ func _ready() -> void:
 	_tree.item_selected.connect(_on_tree_item_selected)
 	_replay_button.pressed.connect(replay)
 	_pause_button.toggled.connect(set_paused)
+	_sound_button.toggled.connect(_set_sound_enabled)
 	for i: int in _speed_buttons.size():
 		_speed_buttons[i].pressed.connect(set_speed.bind(SPEEDS[i]))
 	_auto_replay_button.toggled.connect(set_auto_replay)
@@ -131,6 +139,7 @@ func _ready() -> void:
 func _exit_tree() -> void:
 	Engine.time_scale = _previous_time_scale
 	get_tree().paused = _previous_pause
+	AudioServer.set_bus_mute(0, _previous_master_mute)
 	_revert_unsaved()
 	_unwatch_scene()
 	# No next run follows, and the scene may be busy removing this host, so the debris only queues its free.
@@ -240,6 +249,14 @@ func _set_story_controls_visible(show_controls: bool) -> void:
 	_inspector.visible = show_controls and not _inspector_collapsed
 	for button: Button in _speed_buttons:
 		button.visible = show_controls
+
+
+func _set_sound_enabled(enabled: bool) -> void:
+	# Flat and positional sounds on all story buses reach the master mix.
+	AudioServer.set_bus_mute(0, not enabled)
+	_sound_button.icon = SOUND_ON_ICON if enabled else SOUND_OFF_ICON
+	_sound_button.tooltip_text = "Mute story sound" if enabled else "Unmute story sound"
+	_sound_button.accessibility_name = _sound_button.tooltip_text
 
 
 func _on_report_pressed() -> void:
