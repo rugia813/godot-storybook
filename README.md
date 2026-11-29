@@ -6,10 +6,10 @@ Storybook is a runnable catalog of small Godot scenes. Replay 2D and 3D gameplay
 
 ## Features
 
-- Searchable, grouped catalog with thumbnails and a shortcut to the last story.
-- 2D resolution presets, 3D orbit controls, and playback speed, pause, and replay.
-- Live parameters, action buttons, and copyable issue reports.
-- Save selected parameter edits to writable external `.tres` files in a local source project.
+display a collection of isolated minimal scenes to showcase what a thing look like in each states.
+- adjusting params and see update in real time, then save back to the connected param resource file.
+- action button to trigger a function.
+- report system, write down what's wrong in a story, export the full notes when the test session ends, each comment is linked to the viewing story.
 
 ## Install
 
