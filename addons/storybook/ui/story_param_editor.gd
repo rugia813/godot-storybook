@@ -29,11 +29,14 @@ func clear() -> void:
 
 ## Highlights the label of a param whose value differs from the story's authored one.
 func set_row_changed(index: int, changed: bool) -> void:
-	if index >= 0 and index < _labels.size():
+	if index >= 0 and index < _labels.size() and _labels[index] != null:
 		_labels[index].self_modulate = CHANGED_COLOR if changed else Color.WHITE
 
 
 func _add_row(index: int, param: StoryParam, story_root: Node, overrides: Dictionary) -> void:
+	if param == null:
+		_labels.append(null)
+		return
 	var target: Object = param.resolve_target(story_root)
 	var info: Dictionary = param.get_property_info(target)
 	var label: Label = Label.new()

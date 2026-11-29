@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://deurdigpdqpsg"]
+
+[ext_resource type="PackedScene" uid="uid://byv0488cuqx8v" path="res://stories/interface/battery/battery_panel.tscn" id="1_panel"]
+
+[node name="LowCharge" unique_id=69470958 instance=ExtResource("1_panel")]
+charge = 15

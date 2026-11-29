@@ -10,12 +10,15 @@ signal action_pressed(index: int)
 func build(actions: Array[StoryAction]) -> void:
 	clear()
 	for index: int in actions.size():
+		var action: StoryAction = actions[index]
+		if action == null:
+			continue
 		var button: Button = Button.new()
-		button.text = actions[index].get_display_label()
-		button.tooltip_text = "%s.%s()" % [actions[index].target_node, actions[index].method]
+		button.text = action.get_display_label()
+		button.tooltip_text = "%s.%s()" % [action.target_node, action.method]
 		button.pressed.connect(action_pressed.emit.bind(index))
 		add_child(button)
-	visible = not actions.is_empty()
+	visible = get_child_count() > 0
 
 
 func clear() -> void:

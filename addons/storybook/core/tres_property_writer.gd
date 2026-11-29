@@ -28,10 +28,15 @@ static func write(resource: Resource, properties: Array[StringName], path: Strin
 	if not lines[0].begins_with("[gd_resource"):
 		return _fail(ERR_FILE_UNRECOGNIZED, "%s is not a text resource" % path)
 	var header_line: int = -1
-	for i: int in lines.size():
-		if lines[i].strip_edges() == RESOURCE_HEADER:
+	var depth: int = 0
+	var quoted: bool = false
+	for i: int in range(1, lines.size()):
+		if depth == 0 and not quoted and lines[i].strip_edges() == RESOURCE_HEADER:
 			header_line = i
 			break
+		var state: Vector2i = _scan_value_line(lines[i], depth, quoted)
+		depth = state.x
+		quoted = state.y != 0
 	if header_line < 0:
 		return _fail(ERR_FILE_CORRUPT, "%s has no [resource] section" % path)
 	var carriage: String = "\r" if lines[0].ends_with("\r") else ""
@@ -101,13 +106,40 @@ static func _section_entries(lines: PackedStringArray, header_line: int) -> Arra
 		var found: RegExMatch = key_pattern.search(lines[i])
 		if found != null:
 			var end: int = i + 1
-			while end < lines.size() and not lines[end].begins_with("[") and key_pattern.search(lines[end]) == null and not lines[end].strip_edges().is_empty():
+			var state: Vector2i = _scan_value_line(lines[i].substr(found.get_end()), 0, false)
+			while end < lines.size() and state != Vector2i.ZERO:
+				state = _scan_value_line(lines[end], state.x, state.y != 0)
 				end += 1
 			entries.append({"key": found.get_string(1), "start": i, "end": end})
 			i = end
 		else:
 			i += 1
 	return entries
+
+
+## Tracks bracket depth and open strings across value lines. Comments end at the line break.
+static func _scan_value_line(line: String, depth: int, quoted: bool) -> Vector2i:
+	var escaped: bool = false
+	for i: int in line.length():
+		var character: String = line[i]
+		if quoted:
+			if escaped:
+				escaped = false
+			elif character == "\\":
+				escaped = true
+			elif character == "\"":
+				quoted = false
+		else:
+			match character:
+				";":
+					break
+				"\"":
+					quoted = true
+				"[", "(", "{":
+					depth += 1
+				"]", ")", "}":
+					depth -= 1
+	return Vector2i(depth, int(quoted))
 
 
 static func _format_line(property: StringName, value: Variant, carriage: String) -> String:
@@ -129,12 +161,15 @@ static func _read_text(path: String) -> String:
 
 
 static func _write_text(path: String, text: String) -> Error:
-	var temp_path: String = path + ".tmp"
+	var temp_path: String = "%s.%d.%d.tmp" % [path, OS.get_process_id(), Time.get_ticks_usec()]
 	var file: FileAccess = FileAccess.open(temp_path, FileAccess.WRITE)
 	if file == null:
 		return _fail(FileAccess.get_open_error(), "cannot write %s" % temp_path)
-	file.store_buffer(text.to_utf8_buffer())
+	var written: bool = file.store_buffer(text.to_utf8_buffer())
 	file.close()
+	if not written:
+		DirAccess.remove_absolute(temp_path)
+		return _fail(ERR_FILE_CANT_WRITE, "cannot write %s" % temp_path)
 	var error: Error = DirAccess.rename_absolute(temp_path, path)
 	if error != OK:
 		DirAccess.remove_absolute(temp_path)

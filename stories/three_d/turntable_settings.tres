@@ -1,0 +1,7 @@
+[gd_resource type="Resource" format=3 uid="uid://c3j3en66l0a07"]
+
+[ext_resource type="Script" uid="uid://db1bw5xj33fu2" path="res://stories/three_d/turntable_settings.gd" id="1_settings"]
+
+[resource]
+script = ExtResource("1_settings")
+spin_speed = 0.0

@@ -5,6 +5,7 @@ extends RefCounted
 const SETTING_STORIES_ROOT: String = "storybook/stories_root"
 const DEFAULT_STORIES_ROOT: String = "res://stories"
 const STORY_SUFFIX: String = ".story.tscn"
+const THUMBNAIL_DIRECTORY: String = "res://addons/storybook/.thumbnails"
 
 
 static func get_stories_root() -> String:
@@ -12,7 +13,7 @@ static func get_stories_root() -> String:
 
 
 static func thumbnail_path(story_path: String) -> String:
-	return story_path.trim_suffix(STORY_SUFFIX) + ".thumbnail.webp"
+	return THUMBNAIL_DIRECTORY.path_join(story_path.sha256_text() + ".webp")
 
 
 ## Every story under root (the stories root when empty), sorted by group then title. Each entry has

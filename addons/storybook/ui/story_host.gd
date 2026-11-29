@@ -8,7 +8,7 @@ extends Control
 signal exit_requested
 ## A story finished loading and its first instance is running.
 signal story_loaded(path: String)
-## A story could not be loaded or is not a StoryScene or UIStoryScene.
+## A story could not be loaded or is missing story metadata.
 signal story_failed(path: String, reason: String)
 ## A fresh instance of the current story started (first run or replay).
 signal story_replayed
@@ -31,11 +31,14 @@ var _path: String = ""
 var _packed: PackedScene
 var _scenarios: Array[PackedScene] = []
 var _instance: Node
+var _definition: StoryDefinition
 ## The story opened in the previous session, offered as a shortcut on the home page.
 var _last_story: String = ""
 var _loading: bool = false
 var _load_progress: Array = []
 var _elapsed: float = 0.0
+var _previous_time_scale: float = 1.0
+var _previous_pause: bool = false
 var _shown_tenths: int = -1
 var _duration_text: String = ""
 var _auto_replay: bool = true
@@ -90,6 +93,9 @@ var _resolution_override: Vector2i = Vector2i.ZERO
 
 
 func _ready() -> void:
+	_previous_time_scale = Engine.time_scale
+	_previous_pause = get_tree().paused
+	_pause_button.set_pressed_no_signal(_previous_pause)
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_speed_buttons.assign([%Speed025, %Speed05, %Speed1])
 	_back_button.pressed.connect(exit_requested.emit)
@@ -123,8 +129,8 @@ func _ready() -> void:
 
 
 func _exit_tree() -> void:
-	Engine.time_scale = 1.0
-	get_tree().paused = false
+	Engine.time_scale = _previous_time_scale
+	get_tree().paused = _previous_pause
 	_revert_unsaved()
 	_unwatch_scene()
 	# No next run follows, and the scene may be busy removing this host, so the debris only queues its free.
@@ -154,7 +160,7 @@ func _process(delta: float) -> void:
 		return
 	_elapsed += delta
 	_update_elapsed_label()
-	var duration: float = StoryRoot.get_duration(_instance)
+	var duration: float = _definition.duration if is_instance_valid(_definition) else StoryRoot.get_duration(_instance)
 	if _auto_replay and duration > 0.0 and _elapsed >= duration:
 		replay()
 
@@ -272,13 +278,17 @@ func set_auto_replay(enabled: bool) -> void:
 	_save_config()
 
 
-## The running story's root, a StoryScene or a UIStoryScene.
+## The running scene's root.
 func get_story_instance() -> Node:
 	return _instance
 
 
 func get_current_path() -> String:
 	return _path
+
+
+func is_loading_story() -> bool:
+	return _loading
 
 
 func get_dirty_paths() -> PackedStringArray:
@@ -292,6 +302,8 @@ func set_param_value(index: int, value: Variant) -> void:
 	if _instance == null or index < 0 or index >= params.size():
 		return
 	var param: StoryParam = params[index]
+	if param == null:
+		return
 	if param.target_resource != null:
 		_edit_resource(index, param, value)
 	else:
@@ -311,7 +323,7 @@ func run_action(index: int) -> Variant:
 	if _instance == null:
 		return null
 	var actions: Array[StoryAction] = StoryRoot.get_actions(_instance)
-	if index < 0 or index >= actions.size():
+	if index < 0 or index >= actions.size() or actions[index] == null:
 		return null
 	var result: Variant = actions[index].invoke(_instance)
 	if result is String:
@@ -380,11 +392,19 @@ func _is_prop_dirty(path: String, property: StringName) -> bool:
 func _spawn_instance(is_first_run: bool) -> void:
 	_remove_instance()
 	var root: Node = _packed.instantiate()
-	var collection: UIStoryScene = root as UIStoryScene
-	if collection != null and not collection.scenarios.is_empty():
-		_title_label.text = collection.get_title()
-		_scenarios = collection.scenarios
+	var definition: StoryDefinition = StoryRoot.get_definition(root)
+	var scenarios: Array[PackedScene] = []
+	if root is UIStoryScene:
+		scenarios = (root as UIStoryScene).scenarios
+	elif definition != null:
+		scenarios = definition.scenarios
+	if _scenarios.is_empty() and not scenarios.is_empty():
+		_title_label.text = StoryRoot.get_title(root)
+		_scenarios.assign(scenarios.filter(func(scene: PackedScene) -> bool: return scene != null))
 		root.free()
+		if _scenarios.is_empty():
+			_fail(_path, "The story collection has no assigned scenarios")
+			return
 		_scenario_option.clear()
 		for scene: PackedScene in _scenarios:
 			_scenario_option.add_item(scene.resource_path.get_file().get_basename().capitalize())
@@ -392,21 +412,23 @@ func _spawn_instance(is_first_run: bool) -> void:
 		_scenario_row.show()
 		_packed = _scenarios[0]
 		root = _packed.instantiate()
+		definition = StoryRoot.get_definition(root)
 	_watch_scene()
 	if not StoryRoot.is_story(root):
 		root.free()
-		_fail(_path, "%s does not extend StoryScene or UIStoryScene" % _path)
+		_fail(_path, "%s is missing story metadata. Add a StoryDefinition below its root." % _path)
 		return
 	var story: Node = root
+	_definition = null if story is StoryScene or story is UIStoryScene else definition
 	_apply_overrides(story)
 	story.process_mode = Node.PROCESS_MODE_PAUSABLE
 	_prepare_camera(story, is_first_run)
-	_story_viewport.add_child(story)
 	_instance = story
-	var ui_story: UIStoryScene = story as UIStoryScene
+	_apply_view_mode()
+	_story_viewport.add_child(story)
+	var ui_story: Control = story as Control
 	if ui_story != null:
 		ui_story.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	_apply_view_mode()
 	var duration: float = StoryRoot.get_duration(story)
 	_elapsed = 0.0
 	_shown_tenths = -1
@@ -434,7 +456,7 @@ func _on_scenario_selected(index: int) -> void:
 func _build_actions(story: Node) -> void:
 	var actions: Array[StoryAction] = StoryRoot.get_actions(story)
 	_action_list.build(actions)
-	_actions_header.visible = not actions.is_empty()
+	_actions_header.visible = _action_list.visible
 
 
 func _clear_actions() -> void:
@@ -455,6 +477,7 @@ func _remove_instance() -> void:
 	_story_viewport.remove_child(_instance)
 	_instance.queue_free()
 	_instance = null
+	_definition = null
 
 
 ## Starts adopting 3D nodes that enter the current scene directly: stories spawn wrecks, parts and
@@ -509,51 +532,63 @@ func _apply_overrides(story: Node) -> void:
 		if index >= params.size():
 			continue
 		var param: StoryParam = params[index]
+		if param == null:
+			continue
 		var target: Object = param.resolve_target(story)
 		if target != null:
 			target.set(param.property, _overrides[index])
 
 
-## Makes the orbit camera current before a 3D story enters the tree, so nodes that grab the active
-## camera on entering (Terrain3D's LOD target) find it. A story camera marked current takes over as it enters.
+## Sets the optional orbit camera before the scene enters. An explicit Camera3D can take over.
 func _prepare_camera(story: Node, frame_view: bool) -> void:
-	var scene_3d: StoryScene = story as StoryScene
-	if scene_3d == null:
+	if not _uses_orbit_camera(story):
+		if _orbit_camera.current:
+			_orbit_camera.clear_current(false)
 		return
+	var settings: Variant = story if story is StoryScene else _definition
 	if frame_view:
-		_orbit_camera.frame(scene_3d.focus_point, scene_3d.focus_distance, scene_3d.focus_pitch_degrees, scene_3d.focus_yaw_degrees)
+		_orbit_camera.frame(settings.focus_point, settings.focus_distance, settings.focus_pitch_degrees, settings.focus_yaw_degrees)
 	_orbit_camera.make_current()
 
 
-## A UI story without a camera of its own gets no 3D camera at all, so the orbit camera never reacts to
-## its input. Only the story viewport's camera counts; cameras of nested viewports (Terrain3D's mouse
-## picking camera) are ignored.
+func _uses_orbit_camera(story: Node) -> bool:
+	return story is StoryScene or (is_instance_valid(_definition) and _definition.use_orbit_camera)
+
+
+## A preview with orbit disabled leaves camera input to the scene.
 func _settle_camera(story: Node) -> void:
-	if story is UIStoryScene and _story_viewport.get_camera_3d() == _orbit_camera:
+	if not _uses_orbit_camera(story) and _story_viewport.get_camera_3d() == _orbit_camera:
 		_orbit_camera.clear_current(false)
 
 
-## Sets the viewport up for the running story: a UI story renders its 2D canvas at a fixed design
-## resolution scaled into a letterboxed view, a 3D story fills the view area at native size.
+## Applies the preview's optional letterboxed design resolution.
 func _apply_view_mode() -> void:
 	var design_size: Vector2i = _get_design_size()
 	_story_viewport.size_2d_override = design_size
 	_story_viewport.size_2d_override_stretch = design_size != Vector2i.ZERO
-	_resolution_option.visible = _instance is UIStoryScene
+	_resolution_option.visible = _supports_design_size()
 	_fit_view()
 
 
-## The 2D design resolution of the running story: zero for a 3D story.
+func _supports_design_size() -> bool:
+	return _instance is CanvasItem or (
+		is_instance_valid(_definition) and _definition.reference_resolution != Vector2i.ZERO)
+
+
+## The authored or overridden design resolution. Zero uses the native preview size.
 func _get_design_size() -> Vector2i:
-	var ui_story: UIStoryScene = _instance as UIStoryScene
-	if ui_story == null:
+	if not _supports_design_size():
 		return Vector2i.ZERO
-	var design_size: Vector2i = _resolution_override if _resolution_override != Vector2i.ZERO else ui_story.reference_resolution
-	return design_size.max(Vector2i.ONE)
+	if _resolution_override != Vector2i.ZERO:
+		return _resolution_override
+	if _instance is UIStoryScene:
+		return (_instance as UIStoryScene).reference_resolution.max(Vector2i.ONE)
+	if is_instance_valid(_definition) and _definition.reference_resolution != Vector2i.ZERO:
+		return _definition.reference_resolution.max(Vector2i.ONE)
+	return Vector2i.ZERO
 
 
-## Places the viewport container: the whole view area, or for a UI story the largest centred rectangle
-## of the design aspect (the container stretches the viewport to its size).
+## Fits the viewport to the available space, preserving the design aspect when set.
 func _fit_view() -> void:
 	var area: Vector2 = _view_area.size
 	var design_size: Vector2i = _get_design_size()
@@ -601,10 +636,26 @@ func _poll_loading() -> void:
 				return
 			_last_story = _path
 			_save_config()
+			_generate_thumbnail(_path, _instance)
 			story_loaded.emit(_path)
 		ResourceLoader.THREAD_LOAD_FAILED, ResourceLoader.THREAD_LOAD_INVALID_RESOURCE:
 			_loading = false
 			_fail(_path, "Failed to load " + _path)
+
+
+func _generate_thumbnail(path: String, story: Node) -> void:
+	if DisplayServer.get_name() == "headless" or not path.ends_with(StoryCatalog.STORY_SUFFIX):
+		return
+	# Let the preview finish layout and render before reading its texture.
+	await get_tree().process_frame
+	await RenderingServer.frame_post_draw
+	if _path != path or not is_instance_valid(story) or _instance != story:
+		return
+	var image: Image = StoryThumbnails.capture(_story_viewport)
+	if image != null:
+		var error: Error = StoryThumbnails.save_cached(path, image)
+		if error != OK:
+			push_warning("Could not cache thumbnail for %s: %s" % [path, error_string(error)])
 
 
 func _fail(path: String, reason: String) -> void:
@@ -721,6 +772,8 @@ func _refresh_row_marks() -> void:
 	var params: Array[StoryParam] = StoryRoot.get_params(_instance)
 	for index: int in params.size():
 		var param: StoryParam = params[index]
+		if param == null:
+			continue
 		var changed: bool = _overrides.has(index)
 		if param.target_resource != null:
 			changed = param.is_saveable() and _is_prop_dirty(param.target_resource.resource_path, param.property)

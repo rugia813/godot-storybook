@@ -1,0 +1,105 @@
+[gd_scene format=3 uid="uid://byv0488cuqx8v"]
+
+[ext_resource type="Script" uid="uid://q3fo532nu8de" path="res://stories/interface/battery/status_panel.gd" id="1_panel"]
+[ext_resource type="Script" uid="uid://bw07okq0wbbdf" path="res://addons/storybook/core/story_param.gd" id="2_param"]
+[ext_resource type="Script" uid="uid://b3e3tumjoebu0" path="res://addons/storybook/core/story_action.gd" id="3_action"]
+[ext_resource type="Script" uid="uid://c37erby3ew5vg" path="res://addons/storybook/core/story_definition.gd" id="4_story"]
+
+[sub_resource type="Resource" id="Resource_charge"]
+script = ExtResource("2_param")
+target_node = NodePath(".")
+property = &"charge"
+
+[sub_resource type="Resource" id="Resource_add"]
+script = ExtResource("3_action")
+label = "Add 10% charge"
+target_node = NodePath(".")
+method = &"add_charge"
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
+content_margin_left = 28.0
+content_margin_top = 24.0
+content_margin_right = 28.0
+content_margin_bottom = 24.0
+bg_color = Color(0.08, 0.13, 0.18, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fill"]
+bg_color = Color(0.26, 0.83, 0.69, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="BatteryPanel" type="Control" unique_id=398131522]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_panel")
+
+[node name="StoryDefinition" type="Node" parent="." unique_id=929458264]
+script = ExtResource("4_story")
+description = "Adjust the charge in the inspector, or press Recharge in the preview."
+params = Array[ExtResource("2_param")]([SubResource("Resource_charge")])
+actions = Array[ExtResource("3_action")]([SubResource("Resource_add")])
+reference_resolution = Vector2i(800, 520)
+
+[node name="Backdrop" type="ColorRect" parent="." unique_id=1164239371]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.035, 0.06, 0.087, 1)
+
+[node name="Center" type="CenterContainer" parent="." unique_id=625750040]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="Center" unique_id=808585896]
+custom_minimum_size = Vector2(350, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="Column" type="VBoxContainer" parent="Center/Panel" unique_id=1213958408]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Title" type="Label" parent="Center/Panel/Column" unique_id=955754770]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.67, 0.74, 0.81, 1)
+theme_override_font_sizes/font_size = 20
+text = "Battery status"
+
+[node name="Level" type="Label" parent="Center/Panel/Column" unique_id=875174320]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "72%"
+
+[node name="Meter" type="ProgressBar" parent="Center/Panel/Column" unique_id=569256036]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 8)
+layout_mode = 2
+theme_override_styles/fill = SubResource("StyleBoxFlat_fill")
+value = 72.0
+show_percentage = false
+
+[node name="Recharge" type="Button" parent="Center/Panel/Column" unique_id=1457099450]
+custom_minimum_size = Vector2(0, 38)
+layout_mode = 2
+text = "Recharge"
+
+[connection signal="pressed" from="Center/Panel/Column/Recharge" to="." method="add_charge"]

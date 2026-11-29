@@ -1,9 +1,6 @@
 class_name UIStoryScene
 extends Control
-## Root script of a UI story: a story whose subject is 2D UI instead of a 3D scene. It carries the same
-## metadata as StoryScene (GDScript has no multiple inheritance, so the four fields are repeated here;
-## StoryRoot reads either type). The browser plays it at a fixed resolution, letterboxed, and lets the
-## mouse and keyboard reach the UI after the story has set up its scenario. Name the file <name>.story.tscn.
+## Compatibility root for Control-based stories. New scenes can add a StoryDefinition child.
 
 ## Display name; empty derives it from the file name.
 @export var title: String = ""

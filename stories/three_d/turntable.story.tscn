@@ -1,0 +1,71 @@
+[gd_scene format=3 uid="uid://bchlenjr735kx"]
+
+[ext_resource type="Script" uid="uid://c1nskamnabswg" path="res://stories/three_d/turntable.gd" id="1_turntable"]
+[ext_resource type="Script" uid="uid://bw07okq0wbbdf" path="res://addons/storybook/core/story_param.gd" id="2_param"]
+[ext_resource type="Script" uid="uid://c37erby3ew5vg" path="res://addons/storybook/core/story_definition.gd" id="3_story"]
+[ext_resource type="Resource" uid="uid://c3j3en66l0a07" path="res://stories/three_d/turntable_settings.tres" id="4_settings"]
+
+[sub_resource type="Resource" id="Resource_speed"]
+script = ExtResource("2_param")
+target_resource = ExtResource("4_settings")
+property = &"spin_speed"
+
+[sub_resource type="Environment" id="Environment_studio"]
+background_mode = 1
+background_color = Color(0.04, 0.065, 0.094, 1)
+ambient_light_source = 3
+ambient_light_color = Color(0.71, 0.82, 1, 1)
+ambient_light_energy = 0.7
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_spinner"]
+albedo_color = Color(0.25, 0.73, 0.62, 1)
+metallic = 0.25
+roughness = 0.42
+
+[sub_resource type="BoxMesh" id="BoxMesh_spinner"]
+material = SubResource("StandardMaterial3D_spinner")
+size = Vector3(1.1, 1.1, 1.1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_base"]
+albedo_color = Color(0.13, 0.19, 0.27, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_base"]
+material = SubResource("StandardMaterial3D_base")
+top_radius = 1.15
+bottom_radius = 1.25
+height = 0.22
+
+[node name="Turntable" type="Node3D" unique_id=1419749589]
+script = ExtResource("1_turntable")
+settings = ExtResource("4_settings")
+
+[node name="StoryDefinition" type="Node" parent="." unique_id=651057335]
+script = ExtResource("3_story")
+description = "Change Spin Speed in the inspector to see the turntable respond live. Press Save to write your change to turntable_settings.tres."
+duration = 8.0
+params = Array[ExtResource("2_param")]([SubResource("Resource_speed")])
+use_orbit_camera = true
+focus_point = Vector3(0, 0.5, 0)
+focus_distance = 4.5
+focus_yaw_degrees = 25.0
+
+[node name="Studio" type="WorldEnvironment" parent="." unique_id=273611734]
+environment = SubResource("Environment_studio")
+
+[node name="KeyLight" type="DirectionalLight3D" parent="." unique_id=1000981300]
+transform = Transform3D(0.7960838, -0.4546647, 0.3994128, 0, 0.6599831, 0.7512804, -0.6051864, -0.5980822, 0.52540183, 0, 0, 0)
+light_energy = 1.15
+shadow_enabled = true
+
+[node name="RimLight" type="DirectionalLight3D" parent="." unique_id=285333333]
+transform = Transform3D(-0.666276, 0.32435608, -0.67146814, 0, 0.90044713, 0.43496552, 0.74570525, 0.28980708, -0.5999463, 0, 0, 0)
+light_color = Color(0.53, 0.7, 1, 1)
+light_energy = 0.65
+
+[node name="Spinner" type="MeshInstance3D" parent="." unique_id=960629000]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.66, 0)
+mesh = SubResource("BoxMesh_spinner")
+
+[node name="Base" type="MeshInstance3D" parent="." unique_id=1540170]
+mesh = SubResource("CylinderMesh_base")

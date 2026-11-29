@@ -1,8 +1,7 @@
 extends SceneTree
-## Run with a graphical Godot build and isolated user data. See the Storybook README.
+## Refreshes cached thumbnails in bulk. Run with a graphical Godot build and isolated user data.
 
 const HOST_SCENE: String = "uid://bkt8vxkk5mcsr"
-const THUMBNAIL_WIDTH: int = 384
 
 
 func _initialize() -> void:
@@ -14,7 +13,11 @@ func _capture_catalog() -> void:
 		push_error("Storybook thumbnails require a graphical renderer.")
 		quit(1)
 		return
-	change_scene_to_file(HOST_SCENE)
+	var open_error: Error = change_scene_to_file(HOST_SCENE)
+	if open_error != OK:
+		push_error("Could not open Storybook: " + error_string(open_error))
+		quit(1)
+		return
 	await scene_changed
 	var host: StoryHost = current_scene as StoryHost
 	var viewport: SubViewport = host.get_node("%StoryViewport") as SubViewport
@@ -30,7 +33,8 @@ func _capture_catalog() -> void:
 		if not selected_paths.is_empty() and not selected_paths.has(path):
 			continue
 		host.load_story(path)
-		await process_frame
+		while host.is_loading_story():
+			await process_frame
 		var story: Node = host.get_story_instance()
 		if story == null:
 			push_error("Could not open story for thumbnail: " + path)
@@ -39,17 +43,14 @@ func _capture_catalog() -> void:
 		# Give deferred UI layout, animations and viewport textures time to settle.
 		await create_timer(3.0, true, false, true).timeout
 		await RenderingServer.frame_post_draw
-		var image: Image = viewport.get_texture().get_image()
-		var output: String = StoryCatalog.thumbnail_path(path)
-		if image == null or image.is_empty():
+		var image: Image = StoryThumbnails.capture(viewport)
+		if image == null:
 			push_error("Could not read viewport for thumbnail: " + path)
 			failed += 1
 			continue
-		var height: int = roundi(float(image.get_height()) * THUMBNAIL_WIDTH / image.get_width())
-		image.resize(THUMBNAIL_WIDTH, maxi(height, 1), Image.INTERPOLATE_LANCZOS)
-		var error: Error = image.save_webp(output, true, 0.84)
+		var error: Error = StoryThumbnails.save_cached(path, image)
 		if error != OK:
-			push_error("Could not save thumbnail %s (%s)" % [output, error_string(error)])
+			push_error("Could not cache thumbnail for %s: %s" % [path, error_string(error)])
 			failed += 1
 		else:
 			captured += 1

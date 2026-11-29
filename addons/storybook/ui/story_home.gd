@@ -68,11 +68,11 @@ func _add_card(flow: HFlowContainer, path: String, title: String) -> void:
 	var name_label: Label = card.get_node("%StoryName") as Label
 	name_label.text = title
 	card.pressed.connect(story_chosen.emit.bind(path))
-	var thumbnail_path: String = StoryCatalog.thumbnail_path(path)
-	if ResourceLoader.exists(thumbnail_path, "Texture2D"):
+	var thumbnail: Texture2D = StoryThumbnails.load_texture(path)
+	if thumbnail != null:
 		var image: TextureRect = card.get_node("%Thumbnail") as TextureRect
 		var missing: Label = card.get_node("%MissingPreview") as Label
-		image.texture = load(thumbnail_path) as Texture2D
+		image.texture = thumbnail
 		missing.hide()
 
 

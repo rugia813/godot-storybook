@@ -1,7 +1,6 @@
 class_name StoryScene
 extends Node3D
-## Root script of every story scene. A story is a small self-contained scene that shows one thing;
-## the story browser loads it, replays it and edits its params. Name the file <name>.story.tscn.
+## Compatibility root for 3D stories. New scenes can add a StoryDefinition child.
 
 ## Display name; empty derives it from the file name.
 @export var title: String = ""
