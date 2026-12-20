@@ -70,6 +70,8 @@ func _init() -> void:
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	if get_tree().current_scene == self:
+		_use_native_pixels(get_window())
 	_playback.start(get_tree())
 	_settings.load_file()
 	_last_story = _settings.last_story
@@ -163,6 +165,15 @@ func _process(_delta: float) -> void:
 		_set_badge("Paused" + (" · " + speed if not speed.is_empty() else ""))
 	else:
 		_set_badge(speed)
+
+
+## Draws the browser at the screen's own pixels. Run as the main scene, the window takes the project's stretch
+## settings (made for the game), which would scale the whole browser up in a large or fullscreen window and
+## make the stage's whole-number scaling land on fractional screen pixels.
+static func _use_native_pixels(window: Window) -> void:
+	window.content_scale_mode = Window.CONTENT_SCALE_MODE_DISABLED
+	window.content_scale_aspect = Window.CONTENT_SCALE_ASPECT_IGNORE
+	window.content_scale_factor = 1.0
 
 
 ## Rescans the stories root and rebuilds the list.
