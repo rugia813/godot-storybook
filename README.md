@@ -20,3 +20,15 @@ godot --path . "res://addons/storybook/ui/story_host.tscn"
 ```
 
 See [Authoring stories](addons/storybook/README.md) to add your own scenes.
+
+## Running stories from your own tools
+
+`StoryRunner` (`addons/storybook/core/story_runner.gd`) loads and runs stories in a SubViewport you give it, with no browser UI. `addons/storybook/tools/capture_thumbnails.gd` is an example.
+
+## Developing the addon
+
+Tests live in `tests/`, outside the addon, and run headless:
+```
+godot --headless --path . -s res://tests/run_all.gd
+```
+`tests/tools/shoot.gd` saves a screenshot of the browser on one story (needs a graphical renderer).

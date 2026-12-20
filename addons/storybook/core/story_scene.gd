@@ -1,6 +1,7 @@
 class_name StoryScene
 extends Node3D
-## Compatibility root for 3D stories. New scenes can add a StoryDefinition child.
+## Legacy root for 3D stories, still supported: the browser reads its exports into a StoryDefinition
+## (see story_legacy_roots.gd). New stories add a StoryDefinition child to any root instead.
 
 ## Display name; empty derives it from the file name.
 @export var title: String = ""

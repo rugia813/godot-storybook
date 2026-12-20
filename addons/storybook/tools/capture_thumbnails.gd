@@ -1,7 +1,12 @@
 extends SceneTree
-## Refreshes cached thumbnails in bulk. Run with a graphical Godot build and isolated user data.
+## Refreshes cached thumbnails in bulk. Runs each story in a StoryRunner of its own, without the browser
+## UI, at the story's reference resolution (or DEFAULT_SIZE). Needs a graphical renderer. Pass story paths
+## after "--" to refresh only those.
 
-const HOST_SCENE: String = "uid://bkt8vxkk5mcsr"
+const DEFAULT_SIZE: Vector2i = Vector2i(1280, 720)
+const StoryThumbnails = preload("res://addons/storybook/core/story_thumbnails.gd")
+## Seconds a story runs before its picture is taken, for layout, animations and viewport textures.
+const SETTLE_SECONDS: float = 3.0
 
 
 func _initialize() -> void:
@@ -13,18 +18,16 @@ func _capture_catalog() -> void:
 		push_error("Storybook thumbnails require a graphical renderer.")
 		quit(1)
 		return
-	var open_error: Error = change_scene_to_file(HOST_SCENE)
-	if open_error != OK:
-		push_error("Could not open Storybook: " + error_string(open_error))
-		quit(1)
-		return
-	await scene_changed
-	var host: StoryHost = current_scene as StoryHost
-	var viewport: SubViewport = host.get_node("%StoryViewport") as SubViewport
-	var inspector: Button = host.get_node("%InspectorButton") as Button
-	host.set_auto_replay(false)
-	host.set_resolution_preset(0)
-	inspector.button_pressed = false
+	var viewport: SubViewport = SubViewport.new()
+	viewport.size = DEFAULT_SIZE
+	viewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	root.add_child(viewport)
+	var runner: StoryRunner = StoryRunner.new()
+	runner.auto_replay = false
+	root.add_child(runner)
+	runner.setup(viewport)
+	runner.story_instantiated.connect(func(_story: Node, definition: StoryDefinition, _first_run: bool) -> void:
+		viewport.size = definition.reference_resolution if definition.reference_resolution != Vector2i.ZERO else DEFAULT_SIZE)
 	var selected_paths: PackedStringArray = OS.get_cmdline_user_args()
 	var captured: int = 0
 	var failed: int = 0
@@ -32,28 +35,23 @@ func _capture_catalog() -> void:
 		var path: String = entry["path"]
 		if not selected_paths.is_empty() and not selected_paths.has(path):
 			continue
-		host.load_story(path)
-		while host.is_loading_story():
+		runner.open(path)
+		while runner.is_loading():
 			await process_frame
-		var story: Node = host.get_story_instance()
-		if story == null:
+		if runner.get_instance() == null:
 			push_error("Could not open story for thumbnail: " + path)
 			failed += 1
 			continue
-		# Give deferred UI layout, animations and viewport textures time to settle.
-		await create_timer(3.0, true, false, true).timeout
+		await create_timer(SETTLE_SECONDS, true, false, true).timeout
 		await RenderingServer.frame_post_draw
 		var image: Image = StoryThumbnails.capture(viewport)
-		if image == null:
-			push_error("Could not read viewport for thumbnail: " + path)
-			failed += 1
-			continue
-		var error: Error = StoryThumbnails.save_cached(path, image)
+		var error: Error = StoryThumbnails.save_cached(path, image) if image != null else ERR_CANT_ACQUIRE_RESOURCE
 		if error != OK:
 			push_error("Could not cache thumbnail for %s: %s" % [path, error_string(error)])
 			failed += 1
 		else:
 			captured += 1
 			print("Captured ", path)
+	runner.close()
 	print("Storybook thumbnails: %d captured, %d failed" % [captured, failed])
 	quit(0 if failed == 0 and captured > 0 else 1)

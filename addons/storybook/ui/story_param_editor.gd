@@ -1,4 +1,3 @@
-class_name StoryParamEditor
 extends VBoxContainer
 ## Builds one labelled widget per StoryParam from the target property's own type and hints, and
 ## reports edits through value_changed. The host owns what happens to the value.

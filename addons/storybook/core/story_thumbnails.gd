@@ -1,4 +1,3 @@
-class_name StoryThumbnails
 extends RefCounted
 ## Reads and writes cached previews captured while browsing.
 

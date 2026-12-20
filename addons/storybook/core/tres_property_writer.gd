@@ -1,4 +1,3 @@
-class_name TresPropertyWriter
 extends RefCounted
 ## Writes changed top-level properties of a .tres main resource by patching only their
 ## "key = value" lines in the [resource] section. Every other byte stays untouched, unlike a runtime

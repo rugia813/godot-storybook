@@ -7,6 +7,10 @@
 [ext_resource type="Script" uid="uid://qr60h5emf4vk" path="res://addons/storybook/ui/story_action_list.gd" id="6_actions"]
 [ext_resource type="PackedScene" uid="uid://fgta0nfi1rwx" path="res://addons/storybook/ui/story_home.tscn" id="5_home"]
 [ext_resource type="PackedScene" uid="uid://dkwmgv0l8kwm3" path="res://addons/storybook/ui/story_report.tscn" id="7_report"]
+[ext_resource type="Script" path="res://addons/storybook/ui/story_sidebar.gd" id="8_sidebar"]
+[ext_resource type="Script" path="res://addons/storybook/ui/story_toolbar.gd" id="9_toolbar"]
+[ext_resource type="Script" path="res://addons/storybook/ui/story_view_frame.gd" id="10_view"]
+[ext_resource type="Script" path="res://addons/storybook/ui/story_inspector.gd" id="11_inspector"]
 
 [sub_resource type="ButtonGroup" id="ButtonGroup_speed"]
 
@@ -46,8 +50,10 @@ theme_override_constants/margin_bottom = 8
 layout_mode = 2
 
 [node name="Sidebar" type="PanelContainer" parent="Margin/MainSplit" unique_id=1018094111]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(250, 0)
 layout_mode = 2
+script = ExtResource("8_sidebar")
 
 [node name="Column" type="VBoxContainer" parent="Margin/MainSplit/Sidebar" unique_id=762180500]
 layout_mode = 2
@@ -87,7 +93,9 @@ size_flags_horizontal = 3
 theme_override_constants/separation = 8
 
 [node name="Toolbar" type="PanelContainer" parent="Margin/MainSplit/ContentSplit/Center" unique_id=853526830]
+unique_name_in_owner = true
 layout_mode = 2
+script = ExtResource("9_toolbar")
 
 [node name="Row" type="HFlowContainer" parent="Margin/MainSplit/ContentSplit/Center/Toolbar" unique_id=1284172798]
 layout_mode = 2
@@ -189,6 +197,7 @@ unique_name_in_owner = true
 custom_minimum_size = Vector2(320, 240)
 layout_mode = 2
 size_flags_vertical = 3
+script = ExtResource("10_view")
 
 [node name="ViewportContainer" type="SubViewportContainer" parent="Margin/MainSplit/ContentSplit/Center/ViewArea" unique_id=2074911474]
 unique_name_in_owner = true
@@ -234,6 +243,7 @@ vertical_alignment = 1
 unique_name_in_owner = true
 custom_minimum_size = Vector2(300, 0)
 layout_mode = 2
+script = ExtResource("11_inspector")
 
 [node name="Scroll" type="ScrollContainer" parent="Margin/MainSplit/ContentSplit/Inspector" unique_id=2087509150]
 layout_mode = 2
@@ -323,7 +333,5 @@ color = Color(0.035, 0.05, 0.075, 0.68)
 [node name="StoryReport" parent="." instance=ExtResource("7_report")]
 unique_name_in_owner = true
 
-[connection signal="pressed" from="Margin/MainSplit/ContentSplit/Center/Toolbar/Row/ReportButton" to="." method="_on_report_pressed"]
-[connection signal="item_selected" from="Margin/MainSplit/ContentSplit/Center/ScenarioRow/ScenarioOption" to="." method="_on_scenario_selected"]
 [connection signal="issue_count_changed" from="StoryReport" to="." method="_on_report_issue_count_changed"]
 [connection signal="visibility_changed" from="StoryReport" to="." method="_on_report_visibility_changed"]

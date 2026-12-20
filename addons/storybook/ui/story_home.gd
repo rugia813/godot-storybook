@@ -1,8 +1,10 @@
-class_name StoryHome
 extends Control
 ## The dashboard uses the same relative folder paths as the sidebar catalog.
 
 signal story_chosen(path: String)
+
+const StoryThumbnails = preload("res://addons/storybook/core/story_thumbnails.gd")
+const StoryHomeFolder = preload("res://addons/storybook/ui/story_home_folder.gd")
 
 const CARD_SCENE: PackedScene = preload("uid://bex8chnernbh1")
 const FOLDER_SCENE: PackedScene = preload("uid://d0sb01lsm5lo8")

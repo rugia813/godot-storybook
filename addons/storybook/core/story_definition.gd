@@ -24,3 +24,23 @@ extends Node
 @export_range(0.5, 500.0, 0.1, "or_greater", "suffix:m") var focus_distance: float = 10.0
 @export_range(-89.0, 89.0, 0.5, "suffix:°") var focus_pitch_degrees: float = -20.0
 @export_range(-180.0, 180.0, 0.5, "suffix:°") var focus_yaw_degrees: float = 0.0
+
+
+## The StoryDefinition directly under `story_root`, or null. Legacy roots (StoryScene, UIStoryScene) get one
+## built by the browser when it loads them.
+static func find_in(story_root: Node) -> StoryDefinition:
+	if story_root == null:
+		return null
+	for child: Node in story_root.get_children():
+		if child is StoryDefinition:
+			return child
+	return null
+
+
+## The display name: `title`, or one derived from the story scene's file name.
+func get_title() -> String:
+	if not title.is_empty():
+		return title
+	var root: Node = get_parent()
+	var path: String = root.scene_file_path if root != null else ""
+	return path.get_file().trim_suffix(".tscn").trim_suffix(".story").capitalize()

@@ -1,4 +1,3 @@
-class_name StoryReport
 extends PopupPanel
 ## One report lives with the StoryHost, including while the dashboard is open.
 

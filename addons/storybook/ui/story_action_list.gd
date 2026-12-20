@@ -1,4 +1,3 @@
-class_name StoryActionList
 extends VBoxContainer
 ## One button per StoryAction. Reports presses through action_pressed; the host runs the action.
 

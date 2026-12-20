@@ -1,4 +1,3 @@
-class_name StoryHomeFolder
 extends VBoxContainer
 
 signal expansion_changed(path: String, expanded: bool)
