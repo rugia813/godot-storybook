@@ -7,7 +7,7 @@ the values you like back to your `.tres` files.
 ![Opening a story, picking a preset and changing a value while it runs](docs/images/tour.gif)
 
 - Browse your stories by folder, with thumbnails.
-- Edit params live. Node values last for the session; `.tres` values can be saved to disk.
+- Edit params while the story runs, and save `.tres` values back to disk.
 - Buttons that call a method in the story ("Fire now", "Take damage").
 - Presets (named sets of values) and scenarios (several scenes under one entry).
 - Pixel-perfect preview for pixel art, and pan or orbit cameras.
