@@ -26,6 +26,13 @@ var _definition: StoryDefinition
 
 func _ready() -> void:
 	resized.connect(fit)
+	# Arrow keys a story does not use would move focus to the story list, where the next press switches
+	# stories; the preview keeps focus for them (Tab still leaves it).
+	var itself: NodePath = NodePath(".")
+	_container.focus_neighbor_left = itself
+	_container.focus_neighbor_top = itself
+	_container.focus_neighbor_right = itself
+	_container.focus_neighbor_bottom = itself
 
 
 func get_story_viewport() -> SubViewport:
@@ -127,6 +134,13 @@ func cache_thumbnail(path: String) -> void:
 		var error: Error = StoryThumbnails.save_cached(path, image)
 		if error != OK:
 			push_warning("Could not cache thumbnail for %s: %s" % [path, error_string(error)])
+
+
+## Gives keyboard focus to the preview, so keys reach the story instead of the browser's own controls
+## (arrow keys in the story list would switch stories).
+func focus_preview() -> void:
+	if _container.is_visible_in_tree():
+		_container.grab_focus()
 
 
 func set_status(text: String) -> void:

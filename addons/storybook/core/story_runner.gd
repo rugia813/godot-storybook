@@ -18,6 +18,9 @@ signal opened(path: String)
 signal failed(path: String, reason: String)
 
 const LegacyStoryRoots = preload("res://addons/storybook/core/story_legacy_roots.gd")
+const SpawnCatcher = preload("res://addons/storybook/core/story_spawn_catcher.gd")
+## Meta on a running story's root: the node its spawned nodes go into.
+const SPAWN_PARENT_META: StringName = &"_storybook_spawn_parent"
 
 ## Replays the story when the elapsed time reaches its definition's duration.
 var auto_replay: bool = true
@@ -33,10 +36,9 @@ var _title: String = ""
 var _loading: bool = false
 var _load_progress: Array = []
 var _elapsed: float = 0.0
-## The scene whose new direct 3D children are adopted by the running story.
-var _watched_scene: Node
-## Instance ids (as keys) of nodes the story added to the current scene, freed with the story.
-var _adopted: Dictionary = {}
+## Plain node next to the story in the viewport, holding what the story spawned; freed with the story.
+var _spawned: Node
+var _catcher: SpawnCatcher = SpawnCatcher.new()
 
 
 func _init() -> void:
@@ -53,9 +55,9 @@ func setup(viewport: SubViewport, orbit_camera: StoryOrbitCamera = null) -> void
 
 
 func _exit_tree() -> void:
-	_unwatch_scene()
+	_catcher.unwatch()
 	# Nothing runs next, and the tree may be busy removing this node, so the debris only queues its free.
-	_free_adopted(false)
+	_catcher.release_pending(false)
 	_finish_loading()
 
 
@@ -149,6 +151,20 @@ func get_duration() -> float:
 	return _definition.duration if _definition != null else 0.0
 
 
+## Where a node inside a running story should add what it spawns: the story's SpawnedNodes container,
+## freed with the story. Outside the story browser this is the current scene, so game code can call it
+## unconditionally and spawn in the right place from the first frame.
+static func spawn_parent_for(node: Node) -> Node:
+	var ancestor: Node = node
+	while ancestor != null:
+		if ancestor.has_meta(SPAWN_PARENT_META):
+			var parent: Node = ancestor.get_meta(SPAWN_PARENT_META) as Node
+			if is_instance_valid(parent):
+				return parent
+		ancestor = ancestor.get_parent()
+	return node.get_tree().current_scene if node.is_inside_tree() else null
+
+
 ## The running scenario's scene path, or "" when the story is not a collection.
 func get_scenario_path() -> String:
 	return _packed.resource_path if _packed != null and not _scenarios.is_empty() else ""
@@ -196,7 +212,6 @@ func _spawn(first_run: bool) -> void:
 		_packed = _scenarios[0]
 		root = _packed.instantiate()
 		definition = LegacyStoryRoots.ensure_definition(root)
-	_watch_scene()
 	if definition == null:
 		root.free()
 		_fail("%s is missing story metadata. Add a StoryDefinition below its root." % _path)
@@ -206,9 +221,15 @@ func _spawn(first_run: bool) -> void:
 	root.process_mode = Node.PROCESS_MODE_PAUSABLE
 	_instance = root
 	_definition = definition
+	_spawned = Node.new()
+	_spawned.name = &"SpawnedNodes"
+	root.set_meta(SPAWN_PARENT_META, _spawned)
 	_prepare_camera(first_run)
 	story_instantiated.emit(root, definition, first_run)
+	_catcher.watch(get_tree().current_scene, [self] as Array[Node])
+	_catcher.set_destination(_spawned if definition.catch_spawned_nodes else null)
 	_viewport.add_child(root)
+	_viewport.add_child(_spawned)
 	var ui_story: Control = root as Control
 	if ui_story != null:
 		ui_story.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -218,7 +239,13 @@ func _spawn(first_run: bool) -> void:
 
 
 func _remove_instance() -> void:
-	_free_adopted()
+	_catcher.set_destination(null)
+	_catcher.release_pending()
+	if _spawned != null:
+		if _spawned.get_parent() == _viewport:
+			_viewport.remove_child(_spawned)
+		_spawned.queue_free()
+		_spawned = null
 	if _instance == null:
 		return
 	_viewport.remove_child(_instance)
@@ -251,48 +278,3 @@ func _prepare_camera(frame_view: bool) -> void:
 func _settle_camera() -> void:
 	if not _definition.use_orbit_camera and _viewport.get_camera_3d() == _orbit_camera:
 		_orbit_camera.clear_current(false)
-
-
-## Starts adopting 3D nodes that enter the current scene directly: stories spawn wrecks, parts and
-## effects there, and they would outlive a replay. Nodes that already exist and non-3D nodes (the
-## owner's UI) are never touched. The tree root is not watched: it holds long-lived singletons.
-func _watch_scene() -> void:
-	var scene: Node = get_tree().current_scene
-	if scene == _watched_scene or scene == null:
-		return
-	_unwatch_scene()
-	_watched_scene = scene
-	scene.child_entered_tree.connect(_on_scene_child_entered)
-
-
-func _unwatch_scene() -> void:
-	if is_instance_valid(_watched_scene) and _watched_scene.child_entered_tree.is_connected(_on_scene_child_entered):
-		_watched_scene.child_entered_tree.disconnect(_on_scene_child_entered)
-	_watched_scene = null
-
-
-func _on_scene_child_entered(node: Node) -> void:
-	if not node is Node3D or _adopted.has(node.get_instance_id()):
-		return
-	var id: int = node.get_instance_id()
-	_adopted[id] = true
-	node.tree_exited.connect(_on_adopted_exited.bind(id), CONNECT_ONE_SHOT)
-
-
-func _on_adopted_exited(id: int) -> void:
-	_adopted.erase(id)
-
-
-## Frees the adopted nodes. With `detach` they also leave the world now, like the story instance, so the
-## next run's actors never share a physics step with the previous run's debris.
-func _free_adopted(detach: bool = true) -> void:
-	var ids: Array = _adopted.keys()
-	_adopted.clear()
-	for id: int in ids:
-		var node: Node = instance_from_id(id) as Node
-		if node == null:
-			continue
-		var parent: Node = node.get_parent()
-		if detach and parent != null:
-			parent.remove_child(node)
-		node.queue_free()

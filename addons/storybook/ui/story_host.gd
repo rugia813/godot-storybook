@@ -95,6 +95,8 @@ func _exit_tree() -> void:
 
 
 func _process(_delta: float) -> void:
+	# A story (or the game around the browser) can pause the tree itself.
+	_toolbar.set_paused(_playback.is_paused())
 	if _runner.get_instance() != null:
 		_toolbar.set_elapsed(_runner.get_elapsed(), _runner.get_duration())
 
@@ -102,6 +104,7 @@ func _process(_delta: float) -> void:
 ## Rescans the stories root and rebuilds the list.
 func refresh_catalog() -> void:
 	_entries = StoryCatalog.scan()
+	StoryCatalog.apply_titles(_entries, _settings.titles)
 	_sidebar.set_entries(_entries)
 	if _home.visible:
 		_home.populate(_entries, _last_story)
@@ -242,8 +245,10 @@ func _on_story_instantiated(story: Node, definition: StoryDefinition, first_run:
 func _on_story_started(story: Node, definition: StoryDefinition, first_run: bool) -> void:
 	if first_run:
 		_toolbar.set_title(_runner.get_title())
+		_remember_title(_runner.get_story_path(), _runner.get_title())
 		_inspector.show_story(story, definition, _session.get_overrides())
 		_refresh_row_marks()
+		_view.focus_preview()
 	_inspector.show_action_output("")
 	_view.set_status("")
 	story_replayed.emit()
@@ -266,6 +271,20 @@ func _on_dirty_changed() -> void:
 	dirty_changed.emit()
 
 
+## Keeps the story list's title in step with the story's own, remembered for the next session.
+func _remember_title(path: String, title: String) -> void:
+	var file_title: String = path.get_file().trim_suffix(StoryCatalog.STORY_SUFFIX).capitalize()
+	if _settings.titles.get(path, file_title) == title:
+		return
+	if title == file_title:
+		_settings.titles.erase(path)
+	else:
+		_settings.titles[path] = title
+	_save_settings()
+	refresh_catalog()
+	_sidebar.select(path)
+
+
 func _refresh_row_marks() -> void:
 	var definition: StoryDefinition = _runner.get_definition()
 	if definition != null:
@@ -285,7 +304,7 @@ func _set_sound_enabled(enabled: bool) -> void:
 
 func _on_inspector_toggled(open: bool) -> void:
 	_settings.inspector_collapsed = not open
-	_inspector.visible = open
+	_inspector.visible = open and not _home.visible
 	_save_settings()
 
 

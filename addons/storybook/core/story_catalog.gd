@@ -23,8 +23,22 @@ static func scan(root: String = "") -> Array[Dictionary]:
 		root = get_stories_root()
 	var entries: Array[Dictionary] = []
 	_scan_directory(root, "", entries)
-	entries.sort_custom(_compare_entries)
+	sort_entries(entries)
 	return entries
+
+
+## Replaces entry titles with remembered ones (path to title), then re-sorts. The catalog derives titles
+## from file names without loading scenes; the browser remembers each story's real title once it ran.
+static func apply_titles(entries: Array[Dictionary], titles: Dictionary) -> void:
+	for entry: Dictionary in entries:
+		if titles.has(entry["path"]):
+			entry["title"] = titles[entry["path"]]
+	sort_entries(entries)
+
+
+## Sorts entries by group, then title.
+static func sort_entries(entries: Array[Dictionary]) -> void:
+	entries.sort_custom(_compare_entries)
 
 
 static func _scan_directory(directory: String, group: String, entries: Array[Dictionary]) -> void:

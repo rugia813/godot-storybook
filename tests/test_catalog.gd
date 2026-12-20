@@ -15,4 +15,4 @@ func run(t: SceneTree) -> void:
 	]), "scan order")
 	t.check_eq(entries[1]["group"], "interface/battery", "nested group")
 	t.check_eq(entries[1]["title"], "Low Charge", "title from file name")
-	t.check_eq(StoryCatalog.scan("res://tests/fixtures").size(), 4, "fixtures scan")
+	t.check_eq(StoryCatalog.scan("res://tests/fixtures").size(), 5, "fixtures scan")

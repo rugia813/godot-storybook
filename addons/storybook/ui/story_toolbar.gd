@@ -72,7 +72,8 @@ func set_replay_enabled(enabled: bool) -> void:
 
 
 func set_paused(paused: bool) -> void:
-	_pause_button.set_pressed_no_signal(paused)
+	if _pause_button.button_pressed != paused:
+		_pause_button.set_pressed_no_signal(paused)
 
 
 func set_speed(speed: float) -> void:

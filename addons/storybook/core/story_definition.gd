@@ -16,6 +16,10 @@ extends Node
 @export var scenarios: Array[PackedScene] = []
 ## Optional 2D design resolution. Zero uses the preview's native size.
 @export var reference_resolution: Vector2i = Vector2i.ZERO
+## Moves nodes the story adds to the current scene (bullets, debris, effects) into the story's viewport
+## and frees them on replay. Off leaves them alone. Game code can call StoryRunner.spawn_parent_for() to
+## spawn in the right place from the first frame.
+@export var catch_spawned_nodes: bool = true
 
 @export_group("3D Orbit Camera")
 ## Use Storybook's orbit camera as a fallback for the scene's own camera.

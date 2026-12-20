@@ -10,6 +10,8 @@ var auto_replay: bool = true
 var inspector_collapsed: bool = false
 ## Resolution chosen in the toolbar for 2D stories; zero uses each story's own.
 var resolution_override: Vector2i = Vector2i.ZERO
+## Story titles that differ from their file names: path to title (StoryCatalog.apply_titles).
+var titles: Dictionary = {}
 ## File the settings are read from and written to.
 var path: String = DEFAULT_PATH
 
@@ -23,6 +25,7 @@ func load_file() -> void:
 	auto_replay = config.get_value(SECTION, "auto_replay", auto_replay)
 	inspector_collapsed = config.get_value(SECTION, "inspector_collapsed", inspector_collapsed)
 	resolution_override = config.get_value(SECTION, "ui_resolution", resolution_override)
+	titles = config.get_value(SECTION, "titles", titles)
 
 
 func save_file() -> Error:
@@ -31,4 +34,5 @@ func save_file() -> Error:
 	config.set_value(SECTION, "auto_replay", auto_replay)
 	config.set_value(SECTION, "inspector_collapsed", inspector_collapsed)
 	config.set_value(SECTION, "ui_resolution", resolution_override)
+	config.set_value(SECTION, "titles", titles)
 	return config.save(path)

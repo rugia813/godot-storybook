@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://tests/fixtures/spawner_2d.gd" id="1_spawner"]
+[ext_resource type="Script" path="res://addons/storybook/core/story_definition.gd" id="2_story"]
+
+[node name="Spawner2D" type="Node2D"]
+script = ExtResource("1_spawner")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+
+[node name="StoryDefinition" type="Node" parent="."]
+script = ExtResource("2_story")
+title = "Spawner 2D"
+reference_resolution = Vector2i(320, 180)
