@@ -39,6 +39,8 @@ func _shoot() -> void:
 	var param: String = _arg(args, "--param")
 	if not param.is_empty():
 		host.set_param_value(param.get_slice("=", 0).to_int(), param.get_slice("=", 1).to_float())
+		# Widgets show what the user typed; an edit made from code needs them rebuilt.
+		host.call(&"_rebuild_inspector")
 	if args.has("--inspector"):
 		(host.get_node("%InspectorButton") as Button).button_pressed = true
 	await create_timer(wait, true, false, true).timeout

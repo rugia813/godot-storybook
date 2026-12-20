@@ -8,7 +8,7 @@ const SECTION: String = "storybook"
 var last_story: String = ""
 var auto_replay: bool = true
 var inspector_collapsed: bool = false
-## Resolution chosen in the toolbar for 2D stories; zero uses each story's own.
+## Resolution chosen in the view bar for 2D and UI stories; zero uses each story's own.
 var resolution_override: Vector2i = Vector2i.ZERO
 ## Pixel-perfect toggle: -1 follows the project (integer stretch or nearest filtering), 0 off, 1 on.
 var pixel_perfect: int = -1

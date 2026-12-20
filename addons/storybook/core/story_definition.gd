@@ -17,7 +17,7 @@ enum PreviewCamera {
 
 ## Whether the preview scales by whole numbers only (sharp, even pixels).
 enum PixelPerfect {
-	## Follow the toolbar's Pixel-perfect toggle; it defaults to on when the project uses integer stretch
+	## Follow the view bar's Pixel-perfect toggle; it defaults to on when the project uses integer stretch
 	## or nearest texture filtering.
 	INHERIT,
 	ON,

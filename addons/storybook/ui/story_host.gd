@@ -199,8 +199,9 @@ func load_story(path: String) -> void:
 		_view.show_loading(path)
 
 
-## Leaves the running story and shows the home page.
+## Leaves the running story and shows the home page, rescanning the stories root for new files.
 func show_home() -> void:
+	refresh_catalog()
 	_runner.close()
 	_session.end()
 	_scenario_names = []
