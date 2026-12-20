@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" font-family="Inter, 'Segoe UI', system-ui, sans-serif">
+<title>Focus mode</title>
+<defs><filter id="shadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#000" flood-opacity="0.55"/></filter><pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#262A31"/></pattern></defs>
+<rect width="1600" height="900" fill="#121418"/>
+<rect x="0" y="0" width="1600" height="48" rx="0" fill="#1A1D23"/>
+<line x1="0" y1="47.5" x2="1600" y2="47.5" stroke="#262A31" stroke-width="1"/>
+<rect x="8" y="8" width="32" height="32" rx="6" fill="none"/>
+<g transform="translate(16.0 16.0) scale(1.0)" fill="none" stroke="#A0A7B2" stroke-width="1.50" stroke-linecap="round" stroke-linejoin="round" color="#A0A7B2"><rect x="2" y="3" width="12" height="10" rx="1.5"/><path d="M6 3 V13"/></g>
+<text x="52" y="30" font-size="13" fill="#6C737E" font-weight="500" text-anchor="start">Interface</text>
+<g transform="translate(114 17) scale(0.75)" fill="none" stroke="#6C737E" stroke-width="2.00" stroke-linecap="round" stroke-linejoin="round" color="#6C737E"><path d="M6.5 4 L10.5 8 L6.5 12"/></g>
+<text x="130" y="30" font-size="15" fill="#E4E7EC" font-weight="650" text-anchor="start">Button States</text>
+<rect x="1556" y="8" width="32" height="32" rx="6" fill="none"/>
+<g transform="translate(1564.0 16.0) scale(1.0)" fill="none" stroke="#A0A7B2" stroke-width="1.50" stroke-linecap="round" stroke-linejoin="round" color="#A0A7B2"><rect x="2" y="3" width="12" height="10" rx="1.5"/><path d="M10 3 V13"/></g>
+<rect x="1516" y="8" width="32" height="32" rx="6" fill="none"/>
+<g transform="translate(1524.0 16.0) scale(1.0)" fill="none" stroke="#A0A7B2" stroke-width="1.50" stroke-linecap="round" stroke-linejoin="round" color="#A0A7B2"><path d="M4 14 V2.5 M4 3 H12 L10.3 5.5 L12 8 H4"/></g>
+<rect x="0" y="48" width="1600" height="40" rx="0" fill="#1A1D23"/>
+<line x1="0" y1="87.5" x2="1600" y2="87.5" stroke="#262A31" stroke-width="1"/>
+<text x="16" y="73" font-size="12" fill="#6C737E" font-weight="400" text-anchor="start">Story list and inspector hidden: S and I bring them back. This gallery story has no params.</text>
+<rect x="1533.2" y="56" width="54.8" height="24" rx="12" fill="#3A2E17"/>
+<text x="1560.6000000000001" y="72" font-size="12" fill="#E3A948" font-weight="600" text-anchor="middle">0.95×</text>
+<rect x="1297.2" y="54" width="228" height="28" rx="6" fill="#252A32"/>
+<text x="1307.2" y="72.5" font-size="12" fill="#6C737E" font-weight="400" text-anchor="start">Resolution</text>
+<text x="1376.8" y="72.5" font-size="13" fill="#E4E7EC" font-weight="400" text-anchor="start">Story · 1280 × 720</text>
+<g transform="translate(1501.2 60.0) scale(1.0)" fill="none" stroke="#6C737E" stroke-width="1.50" stroke-linecap="round" stroke-linejoin="round" color="#6C737E"><path d="M4 6.5 L8 10.5 L12 6.5"/></g>
+<rect x="0" y="88" width="1600" height="756" rx="0" fill="#0B0D10"/>
+<rect x="0" y="88" width="1600" height="756" rx="0" fill="url(#dots)"/>
+<rect x="191.0" y="113.0" width="1218.0" height="686.0" rx="0" fill="none" stroke="#343A44" stroke-width="1"/>
+<text x="800.0" y="824.0" font-size="12" fill="#6C737E" font-weight="500" text-anchor="middle" font-family="'JetBrains Mono', Consolas, monospace">1280 × 720  ·  0.95×</text>
+<rect x="192.0" y="114.0" width="1216.0" height="684.0" rx="0" fill="#10141A"/>
+<text x="222.4" y="163.4" font-size="20.9" fill="#E8ECF1" font-weight="700" text-anchor="start">Buttons</text>
+<text x="222.4" y="188.1" font-size="13.299999999999999" fill="#8C96A3" font-weight="400" text-anchor="start">Every state of the primary and secondary button.</text>
+<rect x="222.4" y="212.8" width="361.0" height="142.5" rx="7.6" fill="#171C24" stroke="#252C37" stroke-width="1"/>
+<text x="237.6" y="239.4" font-size="13.299999999999999" fill="#C9D1DB" font-weight="600" text-anchor="start">Normal</text>
+<rect x="317.4" y="269.8" width="171.0" height="41.8" rx="5.699999999999999" fill="#3A7BE0"/>
+<text x="402.9" y="295.45" font-size="14.25" fill="#FFFFFF" font-weight="600" text-anchor="middle">Continue</text>
+<text x="222.4" y="376.2" font-size="11.399999999999999" fill="#6E7884" font-weight="400" text-anchor="start"></text>
+<rect x="602.4" y="212.8" width="361.0" height="142.5" rx="7.6" fill="#171C24" stroke="#252C37" stroke-width="1"/>
+<text x="617.6" y="239.4" font-size="13.299999999999999" fill="#C9D1DB" font-weight="600" text-anchor="start">Hover</text>
+<rect x="697.4" y="269.8" width="171.0" height="41.8" rx="5.699999999999999" fill="#4C8DF0"/>
+<text x="782.9" y="295.45" font-size="14.25" fill="#FFFFFF" font-weight="600" text-anchor="middle">Continue</text>
+<text x="602.4" y="376.2" font-size="11.399999999999999" fill="#6E7884" font-weight="400" text-anchor="start"></text>
+<rect x="982.4" y="212.8" width="361.0" height="142.5" rx="7.6" fill="#171C24" stroke="#252C37" stroke-width="1"/>
+<text x="997.6" y="239.4" font-size="13.299999999999999" fill="#C9D1DB" font-weight="600" text-anchor="start">Pressed</text>
+<rect x="1077.4" y="269.8" width="171.0" height="41.8" rx="5.699999999999999" fill="#2E62B4"/>
+<text x="1162.9" y="295.45" font-size="14.25" fill="#DCE8FF" font-weight="600" text-anchor="middle">Continue</text>
+<text x="982.4" y="376.2" font-size="11.399999999999999" fill="#6E7884" font-weight="400" text-anchor="start"></text>
+<rect x="222.4" y="408.5" width="361.0" height="142.5" rx="7.6" fill="#171C24" stroke="#252C37" stroke-width="1"/>
+<text x="237.6" y="435.1" font-size="13.299999999999999" fill="#C9D1DB" font-weight="600" text-anchor="start">Focused</text>
+<rect x="313.59999999999997" y="461.7" width="178.6" height="49.4" rx="9.5" fill="none" stroke="#9CC2FF" stroke-width="1.9"/>
+<rect x="317.4" y="465.5" width="171.0" height="41.8" rx="5.699999999999999" fill="#3A7BE0"/>
+<text x="402.9" y="491.15" font-size="14.25" fill="#FFFFFF" font-weight="600" text-anchor="middle">Continue</text>
+<text x="222.4" y="571.9" font-size="11.399999999999999" fill="#6E7884" font-weight="400" text-anchor="start">Keyboard focus ring: 2 px outside.</text>
+<rect x="602.4" y="408.5" width="361.0" height="142.5" rx="7.6" fill="#171C24" stroke="#252C37" stroke-width="1"/>
+<text x="617.6" y="435.1" font-size="13.299999999999999" fill="#C9D1DB" font-weight="600" text-anchor="start">Disabled</text>
+<rect x="697.4" y="465.5" width="171.0" height="41.8" rx="5.699999999999999" fill="#26303C"/>
+<text x="782.9" y="491.15" font-size="14.25" fill="#5D6875" font-weight="600" text-anchor="middle">Continue</text>
+<text x="602.4" y="571.9" font-size="11.399999999999999" fill="#6E7884" font-weight="400" text-anchor="start">No hover, no pointer.</text>
+<rect x="982.4" y="408.5" width="361.0" height="142.5" rx="7.6" fill="#171C24" stroke="#252C37" stroke-width="1"/>
+<text x="997.6" y="435.1" font-size="13.299999999999999" fill="#C9D1DB" font-weight="600" text-anchor="start">Loading</text>
+<rect x="1077.4" y="465.5" width="171.0" height="41.8" rx="5.699999999999999" fill="#3A7BE0"/>
+<circle cx="1162.9" cy="486.4" r="8.549999999999999" fill="none" stroke="#343A44" stroke-width="3"/>
+<path d="M1162.9 477.8 A8.549999999999999 8.549999999999999 0 0 1 1155.5 490.7" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+<text x="982.4" y="571.9" font-size="11.399999999999999" fill="#6E7884" font-weight="400" text-anchor="start">Replaces the label; same width.</text>
+<rect x="0" y="844" width="1600" height="56" rx="0" fill="#1A1D23"/>
+<line x1="0" y1="844.5" x2="1600" y2="844.5" stroke="#262A31" stroke-width="1"/>
+<rect x="14" y="856.0" width="32" height="32" rx="6" fill="none"/>
+<g transform="translate(22.0 864.0) scale(1.0)" fill="none" stroke="#A0A7B2" stroke-width="1.50" stroke-linecap="round" stroke-linejoin="round" color="#A0A7B2"><path d="M3.5 8 A4.5 4.5 0 1 0 5.1 4.6"/><path d="M3.2 2.6 V5.4 H6"/></g>
+<rect x="50" y="854.0" width="36" height="36" rx="18" fill="#2E343E"/>
+<g transform="translate(60 864.0) scale(1.0)" fill="none" stroke="#E4E7EC" stroke-width="1.50" stroke-linecap="round" stroke-linejoin="round" color="#E4E7EC"><rect x="4.5" y="3.5" width="2.2" height="9" fill="currentColor" stroke="none"/><rect x="9.3" y="3.5" width="2.2" height="9" fill="currentColor" stroke="none"/></g>
+<line x1="102" y1="872.0" x2="1270" y2="872.0" stroke="#2E343E" stroke-width="2" stroke-dasharray="2 5"/>
+<text x="102" y="863.0" font-size="11" fill="#E4E7EC" font-weight="400" text-anchor="start"></text>
+<text x="1284" y="876.5" font-size="12" fill="#A0A7B2" font-weight="500" text-anchor="start" font-family="'JetBrains Mono', Consolas, monospace">12.5 s</text>
+<rect x="1364" y="858.0" width="118" height="28" rx="7" fill="#0F1115" stroke="#262A31" stroke-width="1"/>
+<text x="1385.0" y="876.0" font-size="12" fill="#6C737E" font-weight="500" text-anchor="middle">¼×</text>
+<text x="1423.0" y="876.0" font-size="12" fill="#6C737E" font-weight="500" text-anchor="middle">½×</text>
+<rect x="1442" y="860.0" width="38" height="24" rx="5" fill="#2E343E"/>
+<text x="1461.0" y="876.0" font-size="12" fill="#E4E7EC" font-weight="600" text-anchor="middle">1×</text>
+<rect x="1490" y="856.0" width="64" height="32" rx="6" fill="none" stroke="#343A44" stroke-width="1"/>
+<g transform="translate(1500 864.0) scale(1.0)" fill="none" stroke="#6C737E" stroke-width="1.50" stroke-linecap="round" stroke-linejoin="round" color="#6C737E"><path d="M3 8.5 V6.5 A2 2 0 0 1 5 4.5 H12.5 M10.5 2.5 L12.5 4.5 L10.5 6.5 M13 7.5 V9.5 A2 2 0 0 1 11 11.5 H3.5 M5.5 13.5 L3.5 11.5 L5.5 9.5"/></g>
+<text x="1522" y="876.5" font-size="12" fill="#6C737E" font-weight="500" text-anchor="start">Auto</text>
+<rect x="1562" y="856.0" width="32" height="32" rx="6" fill="none"/>
+<g transform="translate(1570.0 864.0) scale(1.0)" fill="none" stroke="#A0A7B2" stroke-width="1.50" stroke-linecap="round" stroke-linejoin="round" color="#A0A7B2"><path d="M2.5 6 H5 L8.5 3 V13 L5 10 H2.5 Z"/><path d="M11 6 L14 10 M14 6 L11 10"/></g>
+</svg>

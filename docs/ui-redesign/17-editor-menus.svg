@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" font-family="Inter, 'Segoe UI', system-ui, sans-serif">
+<title>Editor plugin menus</title>
+<defs><filter id="shadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#000" flood-opacity="0.55"/></filter></defs>
+<rect width="1600" height="900" fill="#121418"/>
+<rect x="0" y="0" width="1600" height="900" rx="0" fill="#17191E"/>
+<rect x="40" y="50" width="105.69999999999999" height="22" rx="11.0" fill="#2B3039"/>
+<text x="92.85" y="64.96" font-size="11" fill="#C9D1DB" font-weight="600" text-anchor="middle">PROJECT &gt; TOOLS</text>
+<rect x="40" y="90" width="480" height="640" rx="8" fill="#21252B" stroke="#353A44" stroke-width="1"/>
+<clipPath id="p40"><rect x="40" y="90" width="480" height="640" rx="8"/></clipPath>
+<rect x="560" y="50" width="163.11999999999998" height="22" rx="11.0" fill="#2B3039"/>
+<text x="641.56" y="64.96" font-size="11" fill="#C9D1DB" font-weight="600" text-anchor="middle">FILESYSTEM: A STORY FILE</text>
+<rect x="560" y="90" width="480" height="640" rx="8" fill="#21252B" stroke="#353A44" stroke-width="1"/>
+<clipPath id="p560"><rect x="560" y="90" width="480" height="640" rx="8"/></clipPath>
+<rect x="1080" y="50" width="220.54" height="22" rx="11.0" fill="#2B3039"/>
+<text x="1190.27" y="64.96" font-size="11" fill="#C9D1DB" font-weight="600" text-anchor="middle">FILESYSTEM: A FOLDER &gt; CREATE NEW</text>
+<rect x="1080" y="90" width="480" height="640" rx="8" fill="#21252B" stroke="#353A44" stroke-width="1"/>
+<clipPath id="p1080"><rect x="1080" y="90" width="480" height="640" rx="8"/></clipPath>
+<g clip-path="url(#p40)">
+<rect x="40" y="90" width="480" height="34" rx="0" fill="#1D2026"/>
+<text x="54" y="112" font-size="13" fill="#D7DBE2" font-weight="400" text-anchor="start">Scene</text>
+<rect x="104.45" y="94" width="64.23" height="26" rx="4" fill="#353B46"/>
+<text x="112.45" y="112" font-size="13" fill="#D7DBE2" font-weight="400" text-anchor="start">Project</text>
+<text x="184.68" y="112" font-size="13" fill="#D7DBE2" font-weight="400" text-anchor="start">Debug</text>
+<text x="243.13" y="112" font-size="13" fill="#D7DBE2" font-weight="400" text-anchor="start">Editor</text>
+<text x="308.47" y="112" font-size="13" fill="#D7DBE2" font-weight="400" text-anchor="start">Help</text>
+<rect x="96" y="124" width="230" height="222" rx="6" fill="#2B3039" stroke="#353A44" stroke-width="1" filter="url(#shadow)"/>
+<text x="112" y="150" font-size="13" fill="#D7DBE2" font-weight="400" text-anchor="start">Project Settings…</text>
+<text x="112" y="180" font-size="13" fill="#D7DBE2" font-weight="400" text-anchor="start">Version Control</text>
+<text x="112" y="210" font-size="13" fill="#D7DBE2" font-weight="400" text-anchor="start">Export…</text>
+<text x="112" y="240" font-size="13" fill="#D7DBE2" font-weight="400" text-anchor="start">Open User Data Folder</text>
+<rect x="100" y="250" width="222" height="30" rx="4" fill="#3B4F6E"/>
+<g transform="translate(300 257) scale(0.875)" fill="none" stroke="#D7DBE2" stroke-width="1.71" stroke-linecap="round" stroke-linejoin="round" color="#D7DBE2"><path d="M6.5 4 L10.5 8 L6.5 12"/></g>
+<text x="112" y="270" font-size="13" fill="#D7DBE2" font-weight="400" text-anchor="start">Tools</text>
+<text x="112" y="300" font-size="13" fill="#D7DBE2" font-weight="400" text-anchor="start">Reload Current Project</text>
+<text x="112" y="330" font-size="13" fill="#D7DBE2" font-weight="400" text-anchor="start">Quit to Project List</text>
+<rect x="80" y="286" width="420" height="114" rx="6" fill="#2B3039" stroke="#353A44" stroke-width="1" filter="url(#shadow)"/>
+<g transform="translate(94 301) scale(1.0)" fill="none" stroke="#D7DBE2" stroke-width="1.50" stroke-linecap="round" stroke-linejoin="round" color="#D7DBE2"><path d="M8 3 V13 M3 8 H13"/></g>
+<text x="122" y="314" font-size="13" fill="#D7DBE2" font-weight="400" text-anchor="start">Storybook: New Story…</text>
+<text x="486" y="314" font-size="12" fill="#9AA1AC" font-weight="400" text-anchor="end">Ctrl+Alt+N</text>
+<g transform="translate(94 335) scale(1.0)" fill="none" stroke="#D7DBE2" stroke-width="1.50" stroke-linecap="round" stroke-linejoin="round" color="#D7DBE2"><rect x="2.5" y="2.5" width="11" height="11" rx="2"/><path d="M6.5 5.5 L10.5 8 L6.5 10.5 Z" fill="currentColor"/></g>
+<text x="122" y="348" font-size="13" fill="#D7DBE2" font-weight="400" text-anchor="start">Storybook: Run Storybook</text>
+<text x="486" y="348" font-size="12" fill="#9AA1AC" font-weight="400" text-anchor="end">Ctrl+Alt+B</text>
+<rect x="84" y="360" width="412" height="34" rx="4" fill="#3B4F6E"/>
+<g transform="translate(94 369) scale(1.0)" fill="none" stroke="#D7DBE2" stroke-width="1.50" stroke-linecap="round" stroke-linejoin="round" color="#D7DBE2"><path d="M5 3.5 L12.5 8 L5 12.5 Z" fill="currentColor"/></g>
+<text x="122" y="382" font-size="13" fill="#D7DBE2" font-weight="400" text-anchor="start">Storybook: Run Current Scene in Storybook</text>
+<text x="486" y="382" font-size="12" fill="#9AA1AC" font-weight="400" text-anchor="end">Ctrl+Alt+R</text>
+</g>
+<text x="60" y="660" font-size="13" fill="#AAB1BB" font-weight="400" text-anchor="start">Shortcuts are proposals.</text>
+<text x="60" y="680" font-size="13" fill="#AAB1BB" font-weight="400" text-anchor="start">“Run Current Scene…” is greyed out</text>
+<text x="60" y="700" font-size="13" fill="#AAB1BB" font-weight="400" text-anchor="start">when the open scene isn't a story.</text>
+<g clip-path="url(#p560)">
+<text x="574" y="116" font-size="13" fill="#D7DBE2" font-weight="600" text-anchor="start">FileSystem</text>
+<g transform="translate(574 138) scale(0.875)" fill="none" stroke="#8DB5E8" stroke-width="1.71" stroke-linecap="round" stroke-linejoin="round" color="#8DB5E8"><path d="M2 4.5 A1 1 0 0 1 3 3.5 H6.5 L8 5 H13 A1 1 0 0 1 14 6 V12 A1 1 0 0 1 13 13 H3 A1 1 0 0 1 2 12 Z"/></g>
+<text x="596" y="150" font-size="13" fill="#D7DBE2" font-weight="400" text-anchor="start">res://</text>
+<g transform="translate(590 164) scale(0.875)" fill="none" stroke="#8DB5E8" stroke-width="1.71" stroke-linecap="round" stroke-linejoin="round" color="#8DB5E8"><path d="M2 4.5 A1 1 0 0 1 3 3.5 H6.5 L8 5 H13 A1 1 0 0 1 14 6 V12 A1 1 0 0 1 13 13 H3 A1 1 0 0 1 2 12 Z"/></g>
+<text x="612" y="176" font-size="13" fill="#D7DBE2" font-weight="400" text-anchor="start">stories</text>
+<g transform="translate(606 190) scale(0.875)" fill="none" stroke="#8DB5E8" stroke-width="1.71" stroke-linecap="round" stroke-linejoin="round" color="#8DB5E8"><path d="M2 4.5 A1 1 0 0 1 3 3.5 H6.5 L8 5 H13 A1 1 0 0 1 14 6 V12 A1 1 0 0 1 13 13 H3 A1 1 0 0 1 2 12 Z"/></g>
+<text x="628" y="202" font-size="13" fill="#D7DBE2" font-weight="400" text-anchor="start">gameplay</text>
+<g transform="translate(622 216) scale(0.875)" fill="none" stroke="#9AA1AC" stroke-width="1.71" stroke-linecap="round" stroke-linejoin="round" color="#9AA1AC"><rect x="2.5" y="2.5" width="11" height="11" rx="2"/><path d="M5 10.5 L7 8 L9 9.5 L11 6.5"/></g>
+<text x="644" y="228" font-size="13" fill="#D7DBE2" font-weight="400" text-anchor="start">obstacle_course.story.tscn</text>
+<rect x="564" y="237" width="472" height="24" rx="4" fill="#3B4F6E"/>
+<g transform="translate(622 242) scale(0.875)" fill="none" stroke="#9AA1AC" stroke-width="1.71" stroke-linecap="round" stroke-linejoin="round" color="#9AA1AC"><rect x="2.5" y="2.5" width="11" height="11" rx="2"/><path d="M5 10.5 L7 8 L9 9.5 L11 6.5"/></g>
+<text x="644" y="254" font-size="13" fill="#D7DBE2" font-weight="400" text-anchor="start">pixel_turret.story.tscn</text>
+<g transform="translate(606 268) scale(0.875)" fill="none" stroke="#8DB5E8" stroke-width="1.71" stroke-linecap="round" stroke-linejoin="round" color="#8DB5E8"><path d="M2 4.5 A1 1 0 0 1 3 3.5 H6.5 L8 5 H13 A1 1 0 0 1 14 6 V12 A1 1 0 0 1 13 13 H3 A1 1 0 0 1 2 12 Z"/></g>
+<text x="628" y="280" font-size="13" fill="#D7DBE2" font-weight="400" text-anchor="start">interface</text>
+<g transform="translate(606 294) scale(0.875)" fill="none" stroke="#8DB5E8" stroke-width="1.71" stroke-linecap="round" stroke-linejoin="round" color="#8DB5E8"><path d="M2 4.5 A1 1 0 0 1 3 3.5 H6.5 L8 5 H13 A1 1 0 0 1 14 6 V12 A1 1 0 0 1 13 13 H3 A1 1 0 0 1 2 12 Z"/></g>
+<text x="628" y="306" font-size="13" fill="#D7DBE2" font-weight="400" text-anchor="start">three_d</text>
+<rect x="710" y="264" width="250" height="240" rx="6" fill="#2B3039" stroke="#353A44" stroke-width="1" filter="url(#shadow)"/>
+<text x="752" y="290" font-size="13" fill="#D7DBE2" font-weight="400" text-anchor="start">Open</text>
+<rect x="714" y="300" width="242" height="30" rx="4" fill="#3B4F6E"/>
+<g transform="translate(724 307) scale(1.0)" fill="none" stroke="#9CC2FF" stroke-width="1.50" stroke-linecap="round" stroke-linejoin="round" color="#9CC2FF"><path d="M5 3.5 L12.5 8 L5 12.5 Z" fill="currentColor"/></g>
+<text x="752" y="320" font-size="13" fill="#D7DBE2" font-weight="400" text-anchor="start">Run in Storybook</text>
+<line x1="718" y1="334.5" x2="952" y2="334.5" stroke="#353A44" stroke-width="1"/>
+<text x="752" y="359" font-size="13" fill="#D7DBE2" font-weight="400" text-anchor="start">Copy Path</text>
+<text x="752" y="389" font-size="13" fill="#D7DBE2" font-weight="400" text-anchor="start">Copy UID</text>
+<text x="752" y="419" font-size="13" fill="#D7DBE2" font-weight="400" text-anchor="start">Rename…</text>
+<text x="752" y="449" font-size="13" fill="#D7DBE2" font-weight="400" text-anchor="start">Duplicate…</text>
+<line x1="718" y1="463.5" x2="952" y2="463.5" stroke="#353A44" stroke-width="1"/>
+<text x="752" y="488" font-size="13" fill="#D7DBE2" font-weight="400" text-anchor="start">Delete</text>
+</g>
+<text x="580" y="680" font-size="13" fill="#AAB1BB" font-weight="400" text-anchor="start">Only on *.story.tscn files.</text>
+<text x="580" y="700" font-size="13" fill="#AAB1BB" font-weight="400" text-anchor="start">Plays Storybook on that story.</text>
+<g clip-path="url(#p1080)">
+<text x="1094" y="116" font-size="13" fill="#D7DBE2" font-weight="600" text-anchor="start">FileSystem</text>
+<g transform="translate(1094 138) scale(0.875)" fill="none" stroke="#8DB5E8" stroke-width="1.71" stroke-linecap="round" stroke-linejoin="round" color="#8DB5E8"><path d="M2 4.5 A1 1 0 0 1 3 3.5 H6.5 L8 5 H13 A1 1 0 0 1 14 6 V12 A1 1 0 0 1 13 13 H3 A1 1 0 0 1 2 12 Z"/></g>
+<text x="1116" y="150" font-size="13" fill="#D7DBE2" font-weight="400" text-anchor="start">res://</text>
+<g transform="translate(1110 164) scale(0.875)" fill="none" stroke="#8DB5E8" stroke-width="1.71" stroke-linecap="round" stroke-linejoin="round" color="#8DB5E8"><path d="M2 4.5 A1 1 0 0 1 3 3.5 H6.5 L8 5 H13 A1 1 0 0 1 14 6 V12 A1 1 0 0 1 13 13 H3 A1 1 0 0 1 2 12 Z"/></g>
+<text x="1132" y="176" font-size="13" fill="#D7DBE2" font-weight="400" text-anchor="start">stories</text>
+<rect x="1084" y="185" width="472" height="24" rx="4" fill="#3B4F6E"/>
+<g transform="translate(1126 190) scale(0.875)" fill="none" stroke="#8DB5E8" stroke-width="1.71" stroke-linecap="round" stroke-linejoin="round" color="#8DB5E8"><path d="M2 4.5 A1 1 0 0 1 3 3.5 H6.5 L8 5 H13 A1 1 0 0 1 14 6 V12 A1 1 0 0 1 13 13 H3 A1 1 0 0 1 2 12 Z"/></g>
+<text x="1148" y="202" font-size="13" fill="#D7DBE2" font-weight="400" text-anchor="start">enemies</text>
+<g transform="translate(1126 216) scale(0.875)" fill="none" stroke="#8DB5E8" stroke-width="1.71" stroke-linecap="round" stroke-linejoin="round" color="#8DB5E8"><path d="M2 4.5 A1 1 0 0 1 3 3.5 H6.5 L8 5 H13 A1 1 0 0 1 14 6 V12 A1 1 0 0 1 13 13 H3 A1 1 0 0 1 2 12 Z"/></g>
+<text x="1148" y="228" font-size="13" fill="#D7DBE2" font-weight="400" text-anchor="start">gameplay</text>
+<rect x="1190" y="210" width="170" height="132" rx="6" fill="#2B3039" stroke="#353A44" stroke-width="1" filter="url(#shadow)"/>
+<rect x="1194" y="216" width="162" height="30" rx="4" fill="#3B4F6E"/>
+<g transform="translate(1334 224) scale(0.875)" fill="none" stroke="#D7DBE2" stroke-width="1.71" stroke-linecap="round" stroke-linejoin="round" color="#D7DBE2"><path d="M6.5 4 L10.5 8 L6.5 12"/></g>
+<text x="1206" y="236" font-size="13" fill="#D7DBE2" font-weight="400" text-anchor="start">Create New</text>
+<text x="1206" y="266" font-size="13" fill="#D7DBE2" font-weight="400" text-anchor="start">Copy Path</text>
+<text x="1206" y="296" font-size="13" fill="#D7DBE2" font-weight="400" text-anchor="start">Rename…</text>
+<text x="1206" y="326" font-size="13" fill="#D7DBE2" font-weight="400" text-anchor="start">Delete</text>
+<rect x="1356" y="216" width="200" height="162" rx="6" fill="#2B3039" stroke="#353A44" stroke-width="1" filter="url(#shadow)"/>
+<g transform="translate(1370 229) scale(1.0)" fill="none" stroke="#9AA1AC" stroke-width="1.50" stroke-linecap="round" stroke-linejoin="round" color="#9AA1AC"><path d="M2 4.5 A1 1 0 0 1 3 3.5 H6.5 L8 5 H13 A1 1 0 0 1 14 6 V12 A1 1 0 0 1 13 13 H3 A1 1 0 0 1 2 12 Z"/></g>
+<text x="1398" y="242" font-size="13" fill="#D7DBE2" font-weight="400" text-anchor="start">Folder…</text>
+<g transform="translate(1370 259) scale(1.0)" fill="none" stroke="#9AA1AC" stroke-width="1.50" stroke-linecap="round" stroke-linejoin="round" color="#9AA1AC"><rect x="2.5" y="2.5" width="11" height="11" rx="2"/><path d="M5 10.5 L7 8 L9 9.5 L11 6.5"/></g>
+<text x="1398" y="272" font-size="13" fill="#D7DBE2" font-weight="400" text-anchor="start">Scene…</text>
+<g transform="translate(1370 289) scale(1.0)" fill="none" stroke="#9AA1AC" stroke-width="1.50" stroke-linecap="round" stroke-linejoin="round" color="#9AA1AC"><path d="M9 2.5 H13.5 V7 M13.5 2.5 L7.5 8.5 M11.5 9.5 V13.5 H2.5 V4.5 H6.5"/></g>
+<text x="1398" y="302" font-size="13" fill="#D7DBE2" font-weight="400" text-anchor="start">Script…</text>
+<g transform="translate(1370 319) scale(1.0)" fill="none" stroke="#9AA1AC" stroke-width="1.50" stroke-linecap="round" stroke-linejoin="round" color="#9AA1AC"><path d="M3 3 H11 L13 5 V13 H3 Z"/><path d="M5.5 3 V6 H10 V3"/><rect x="5" y="9" width="6" height="4"/></g>
+<text x="1398" y="332" font-size="13" fill="#D7DBE2" font-weight="400" text-anchor="start">Resource…</text>
+<rect x="1360" y="342" width="192" height="30" rx="4" fill="#3B4F6E"/>
+<g transform="translate(1370 349) scale(1.0)" fill="none" stroke="#9CC2FF" stroke-width="1.50" stroke-linecap="round" stroke-linejoin="round" color="#9CC2FF"><path d="M8 3 V13 M3 8 H13"/></g>
+<text x="1398" y="362" font-size="13" fill="#D7DBE2" font-weight="400" text-anchor="start">Story…</text>
+</g>
+<text x="1100" y="680" font-size="13" fill="#AAB1BB" font-weight="400" text-anchor="start">Opens New Story with this folder</text>
+<text x="1100" y="700" font-size="13" fill="#AAB1BB" font-weight="400" text-anchor="start">filled in (16-editor-new-story).</text>
+</svg>

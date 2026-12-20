@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" font-family="Inter, 'Segoe UI', system-ui, sans-serif">
+<title>Started from the editor: saved, preset menu</title>
+<defs><filter id="shadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#000" flood-opacity="0.55"/></filter><pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#262A31"/></pattern></defs>
+<rect width="1600" height="900" fill="#121418"/>
+<rect x="0" y="0" width="248" height="900" rx="0" fill="#16191E"/>
+<line x1="247.5" y1="0" x2="247.5" y2="900" stroke="#262A31" stroke-width="1"/>
+<rect x="14" y="14" width="20" height="20" rx="5" fill="#4C8DF0"/>
+<path d="M19 19 H29 M19 24 H26 M19 29 H28" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/>
+<text x="44" y="29" font-size="15" fill="#E4E7EC" font-weight="650" text-anchor="start">Storybook</text>
+<rect x="204" y="8" width="32" height="32" rx="6" fill="none"/>
+<g transform="translate(212.0 16.0) scale(1.0)" fill="none" stroke="#A0A7B2" stroke-width="1.50" stroke-linecap="round" stroke-linejoin="round" color="#A0A7B2"><path d="M13 8 H4 M7.5 4.5 L4 8 L7.5 11.5"/></g>
+<rect x="12" y="56" width="224" height="32" rx="6" fill="#0F1115" stroke="#343A44" stroke-width="1"/>
+<g transform="translate(20 64.0) scale(1.0)" fill="none" stroke="#6C737E" stroke-width="1.50" stroke-linecap="round" stroke-linejoin="round" color="#6C737E"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 L14 14"/></g>
+<text x="42" y="76.5" font-size="13" fill="#6C737E" font-weight="400" text-anchor="start">Search stories</text>
+<rect x="210" y="63" width="13.83" height="18" rx="4" fill="none" stroke="#343A44" stroke-width="1"/>
+<text x="216.915" y="76" font-size="11" fill="#6C737E" font-weight="500" text-anchor="middle">/</text>
+<g transform="translate(20 112) scale(1.0)" fill="none" stroke="#A0A7B2" stroke-width="1.50" stroke-linecap="round" stroke-linejoin="round" color="#A0A7B2"><path d="M2.5 7.5 L8 3 L13.5 7.5 M4 6.5 V13 H12 V6.5"/></g>
+<text x="46" y="125" font-size="13" fill="#A0A7B2" font-weight="500" text-anchor="start">Home</text>
+<text x="16" y="152" font-size="11" fill="#6C737E" font-weight="600" text-anchor="start" letter-spacing="0.8">STORIES</text>
+<text x="74.66" y="152" font-size="11" fill="#6C737E" font-weight="500" text-anchor="start">5</text>
+<g transform="translate(14 174) scale(0.875)" fill="none" stroke="#6C737E" stroke-width="1.71" stroke-linecap="round" stroke-linejoin="round" color="#6C737E"><path d="M4 6.5 L8 10.5 L12 6.5"/></g>
+<text x="34" y="186" font-size="13" fill="#A0A7B2" font-weight="600" text-anchor="start">Gameplay</text>
+<text x="228" y="186" font-size="12" fill="#6C737E" font-weight="500" text-anchor="end">2</text>
+<rect x="34" y="204" width="22" height="15" rx="4" fill="#1A2C44"/>
+<text x="45" y="215" font-size="9" fill="#8FC2FF" font-weight="700" text-anchor="middle">2D</text>
+<text x="64" y="215.5" font-size="13" fill="#A0A7B2" font-weight="400" text-anchor="start">Obstacle Course</text>
+<rect x="8" y="226" width="232" height="30" rx="6" fill="#1C3355"/>
+<rect x="8" y="233" width="3" height="16" rx="1.5" fill="#4C8DF0"/>
+<rect x="34" y="234" width="22" height="15" rx="4" fill="#1A2C44"/>
+<text x="45" y="245" font-size="9" fill="#8FC2FF" font-weight="700" text-anchor="middle">2D</text>
+<text x="64" y="245.5" font-size="13" fill="#E4E7EC" font-weight="500" text-anchor="start">Pixel Turret</text>
+<g transform="translate(14 270) scale(0.875)" fill="none" stroke="#6C737E" stroke-width="1.71" stroke-linecap="round" stroke-linejoin="round" color="#6C737E"><path d="M4 6.5 L8 10.5 L12 6.5"/></g>
+<text x="34" y="282" font-size="13" fill="#A0A7B2" font-weight="600" text-anchor="start">Interface</text>
+<text x="228" y="282" font-size="12" fill="#6C737E" font-weight="500" text-anchor="end">2</text>
+<rect x="34" y="300" width="22" height="15" rx="4" fill="#29223F"/>
+<text x="45" y="311" font-size="9" fill="#B9A6FF" font-weight="700" text-anchor="middle">UI</text>
+<text x="64" y="311.5" font-size="13" fill="#A0A7B2" font-weight="400" text-anchor="start">Battery Status</text>
+<text x="228" y="311.5" font-size="11" fill="#6C737E" font-weight="500" text-anchor="end">2 scenarios</text>
+<rect x="34" y="330" width="22" height="15" rx="4" fill="#29223F"/>
+<text x="45" y="341" font-size="9" fill="#B9A6FF" font-weight="700" text-anchor="middle">UI</text>
+<text x="64" y="341.5" font-size="13" fill="#A0A7B2" font-weight="400" text-anchor="start">Button States</text>
+<g transform="translate(14 366) scale(0.875)" fill="none" stroke="#6C737E" stroke-width="1.71" stroke-linecap="round" stroke-linejoin="round" color="#6C737E"><path d="M4 6.5 L8 10.5 L12 6.5"/></g>
+<text x="34" y="378" font-size="13" fill="#A0A7B2" font-weight="600" text-anchor="start">Three D</text>
+<text x="228" y="378" font-size="12" fill="#6C737E" font-weight="500" text-anchor="end">1</text>
+<rect x="34" y="396" width="22" height="15" rx="4" fill="#173328"/>
+<text x="45" y="407" font-size="9" fill="#7FDCB5" font-weight="700" text-anchor="middle">3D</text>
+<text x="64" y="407.5" font-size="13" fill="#A0A7B2" font-weight="400" text-anchor="start">Turntable</text>
+<line x1="0" y1="848" x2="248" y2="848" stroke="#262A31" stroke-width="1"/>
+<g transform="translate(20 866) scale(1.0)" fill="none" stroke="#A0A7B2" stroke-width="1.50" stroke-linecap="round" stroke-linejoin="round" color="#A0A7B2"><path d="M4 14 V2.5 M4 3 H12 L10.3 5.5 L12 8 H4"/></g>
+<text x="46" y="879" font-size="13" fill="#A0A7B2" font-weight="500" text-anchor="start">Session report</text>
+<text x="228" y="879" font-size="12" fill="#6C737E" font-weight="500" text-anchor="end">0</text>
+<rect x="248" y="0" width="1352" height="48" rx="0" fill="#1A1D23"/>
+<line x1="248" y1="47.5" x2="1600" y2="47.5" stroke="#262A31" stroke-width="1"/>
+<text x="268" y="30" font-size="13" fill="#6C737E" font-weight="500" text-anchor="start">Gameplay</text>
+<g transform="translate(331.12 19) scale(0.75)" fill="none" stroke="#6C737E" stroke-width="2.00" stroke-linecap="round" stroke-linejoin="round" color="#6C737E"><path d="M6.5 4 L10.5 8 L6.5 12"/></g>
+<text x="349.12" y="30" font-size="15" fill="#E4E7EC" font-weight="650" text-anchor="start">Pixel Turret</text>
+<rect x="1556" y="8" width="32" height="32" rx="6" fill="#1C3355" stroke="#2F5D9E" stroke-width="1"/>
+<g transform="translate(1564.0 16.0) scale(1.0)" fill="none" stroke="#CFE0FF" stroke-width="1.50" stroke-linecap="round" stroke-linejoin="round" color="#CFE0FF"><rect x="2" y="3" width="12" height="10" rx="1.5"/><path d="M10 3 V13"/></g>
+<rect x="1404.24" y="12" width="141.76" height="24" rx="12" fill="#163225"/>
+<circle cx="1418.24" cy="24" r="4" fill="#4CC38A"/>
+<text x="1430.24" y="28" font-size="12" fill="#8FE0B8" font-weight="500" text-anchor="start">Linked to editor</text>
+<rect x="248" y="48" width="1016" height="40" rx="0" fill="#1A1D23"/>
+<line x1="248" y1="87.5" x2="1264" y2="87.5" stroke="#262A31" stroke-width="1"/>
+<g transform="translate(264 60) scale(1.0)" fill="none" stroke="#6C737E" stroke-width="1.50" stroke-linecap="round" stroke-linejoin="round" color="#6C737E"><path d="M8 2 V14 M2 8 H14 M6 4 L8 2 L10 4 M6 12 L8 14 L10 12 M4 6 L2 8 L4 10 M12 6 L14 8 L12 10"/></g>
+<text x="288" y="73" font-size="12" fill="#6C737E" font-weight="400" text-anchor="start">Pan camera  ·  drag to pan, wheel zooms 1× steps, F refocuses</text>
+<rect x="1112" y="54" width="140" height="28" rx="6" fill="#1C3355"/>
+<g transform="translate(1122 60) scale(1.0)" fill="none" stroke="#9DB8E0" stroke-width="1.50" stroke-linecap="round" stroke-linejoin="round" color="#9DB8E0"><rect x="2.5" y="2.5" width="4.5" height="4.5"/><rect x="9" y="2.5" width="4.5" height="4.5"/><rect x="2.5" y="9" width="4.5" height="4.5"/><rect x="9" y="9" width="4.5" height="4.5"/></g>
+<text x="1144" y="72.5" font-size="12" fill="#9DB8E0" font-weight="500" text-anchor="start">Pixel-perfect</text>
+<g transform="translate(1228 60) scale(0.875)" fill="none" stroke="#9DB8E0" stroke-width="1.71" stroke-linecap="round" stroke-linejoin="round" color="#9DB8E0"><rect x="3.5" y="7" width="9" height="6.5" rx="1.2"/><path d="M5.5 7 V5 A2.5 2.5 0 0 1 10.5 5 V7"/></g>
+<rect x="1070.08" y="56" width="33.92" height="24" rx="12" fill="#163225"/>
+<text x="1087.04" y="72" font-size="12" fill="#8FE0B8" font-weight="600" text-anchor="middle">2×</text>
+<rect x="834.0799999999999" y="54" width="228" height="28" rx="6" fill="#252A32"/>
+<text x="844.0799999999999" y="72.5" font-size="12" fill="#6C737E" font-weight="400" text-anchor="start">Resolution</text>
+<text x="913.68" y="72.5" font-size="13" fill="#E4E7EC" font-weight="400" text-anchor="start">Project · 320 × 180</text>
+<g transform="translate(1038.08 60.0) scale(1.0)" fill="none" stroke="#6C737E" stroke-width="1.50" stroke-linecap="round" stroke-linejoin="round" color="#6C737E"><path d="M4 6.5 L8 10.5 L12 6.5"/></g>
+<rect x="248" y="88" width="1016" height="756" rx="0" fill="#0B0D10"/>
+<rect x="248" y="88" width="1016" height="756" rx="0" fill="url(#dots)"/>
+<rect x="435.0" y="275.0" width="642" height="362" rx="0" fill="none" stroke="#343A44" stroke-width="1"/>
+<text x="756.0" y="662.0" font-size="12" fill="#6C737E" font-weight="500" text-anchor="middle" font-family="'JetBrains Mono', Consolas, monospace">320 × 180  ·  2× whole pixels</text>
+<g shape-rendering="crispEdges"><rect x="436.0" y="276.0" width="640" height="360" fill="#1B1D3A"/><rect x="496.0" y="316.0" width="2" height="2" fill="#8E93D6"/><rect x="616.0" y="344.0" width="2" height="2" fill="#8E93D6"/><rect x="736.0" y="304.0" width="2" height="2" fill="#8E93D6"/><rect x="856.0" y="356.0" width="2" height="2" fill="#8E93D6"/><rect x="976.0" y="320.0" width="2" height="2" fill="#8E93D6"/><rect x="1036.0" y="396.0" width="2" height="2" fill="#8E93D6"/><rect x="556.0" y="416.0" width="2" height="2" fill="#8E93D6"/><rect x="436.0" y="572.0" width="640" height="64" fill="#5A3F2B"/><rect x="436.0" y="572.0" width="640" height="4" fill="#8A6440"/><rect x="444.0" y="588.0" width="6" height="4" fill="#4A3322"/><rect x="476.0" y="588.0" width="6" height="4" fill="#4A3322"/><rect x="508.0" y="588.0" width="6" height="4" fill="#4A3322"/><rect x="540.0" y="588.0" width="6" height="4" fill="#4A3322"/><rect x="572.0" y="588.0" width="6" height="4" fill="#4A3322"/><rect x="604.0" y="588.0" width="6" height="4" fill="#4A3322"/><rect x="636.0" y="588.0" width="6" height="4" fill="#4A3322"/><rect x="668.0" y="588.0" width="6" height="4" fill="#4A3322"/><rect x="700.0" y="588.0" width="6" height="4" fill="#4A3322"/><rect x="732.0" y="588.0" width="6" height="4" fill="#4A3322"/><rect x="764.0" y="588.0" width="6" height="4" fill="#4A3322"/><rect x="796.0" y="588.0" width="6" height="4" fill="#4A3322"/><rect x="828.0" y="588.0" width="6" height="4" fill="#4A3322"/><rect x="860.0" y="588.0" width="6" height="4" fill="#4A3322"/><rect x="892.0" y="588.0" width="6" height="4" fill="#4A3322"/><rect x="924.0" y="588.0" width="6" height="4" fill="#4A3322"/><rect x="956.0" y="588.0" width="6" height="4" fill="#4A3322"/><rect x="988.0" y="588.0" width="6" height="4" fill="#4A3322"/><rect x="1020.0" y="588.0" width="6" height="4" fill="#4A3322"/><rect x="1052.0" y="588.0" width="6" height="4" fill="#4A3322"/><rect x="500.0" y="548.0" width="28" height="24" fill="#3E4C5E"/><rect x="504.0" y="544.0" width="20" height="4" fill="#56687E"/><rect x="524.0" y="552.0" width="20" height="8" fill="#8DA3BE"/><rect x="508.0" y="556.0" width="8" height="8" fill="#F0C060"/><rect x="592.0" y="554.0" width="8" height="4" fill="#FFC74D"/><rect x="586.0" y="554.0" width="6" height="4" fill="#B5762A"/><rect x="676.0" y="554.0" width="8" height="4" fill="#FFC74D"/><rect x="670.0" y="554.0" width="6" height="4" fill="#B5762A"/><rect x="760.0" y="554.0" width="8" height="4" fill="#FFC74D"/><rect x="754.0" y="554.0" width="6" height="4" fill="#B5762A"/><rect x="844.0" y="554.0" width="8" height="4" fill="#FFC74D"/><rect x="838.0" y="554.0" width="6" height="4" fill="#B5762A"/><rect x="928.0" y="554.0" width="8" height="4" fill="#FFC74D"/><rect x="922.0" y="554.0" width="6" height="4" fill="#B5762A"/><rect x="1012.0" y="554.0" width="8" height="4" fill="#FFC74D"/><rect x="1006.0" y="554.0" width="6" height="4" fill="#B5762A"/></g>
+<rect x="248" y="844" width="1016" height="56" rx="0" fill="#1A1D23"/>
+<line x1="248" y1="844.5" x2="1264" y2="844.5" stroke="#262A31" stroke-width="1"/>
+<rect x="262" y="856.0" width="32" height="32" rx="6" fill="none"/>
+<g transform="translate(270.0 864.0) scale(1.0)" fill="none" stroke="#A0A7B2" stroke-width="1.50" stroke-linecap="round" stroke-linejoin="round" color="#A0A7B2"><path d="M3.5 8 A4.5 4.5 0 1 0 5.1 4.6"/><path d="M3.2 2.6 V5.4 H6"/></g>
+<rect x="298" y="854.0" width="36" height="36" rx="18" fill="#2E343E"/>
+<g transform="translate(308 864.0) scale(1.0)" fill="none" stroke="#E4E7EC" stroke-width="1.50" stroke-linecap="round" stroke-linejoin="round" color="#E4E7EC"><rect x="4.5" y="3.5" width="2.2" height="9" fill="currentColor" stroke="none"/><rect x="9.3" y="3.5" width="2.2" height="9" fill="currentColor" stroke="none"/></g>
+<rect x="350" y="870.0" width="584" height="4" rx="2" fill="#2E343E"/>
+<rect x="350" y="870.0" width="204.4" height="4" rx="2" fill="#4C8DF0"/>
+<circle cx="554.4" cy="872.0" r="6" fill="#FFFFFF"/>
+<text x="948" y="876.5" font-size="12" fill="#A0A7B2" font-weight="500" text-anchor="start" font-family="'JetBrains Mono', Consolas, monospace">2.1 / 6.0 s</text>
+<rect x="1028" y="858.0" width="118" height="28" rx="7" fill="#0F1115" stroke="#262A31" stroke-width="1"/>
+<text x="1049.0" y="876.0" font-size="12" fill="#6C737E" font-weight="500" text-anchor="middle">¼×</text>
+<text x="1087.0" y="876.0" font-size="12" fill="#6C737E" font-weight="500" text-anchor="middle">½×</text>
+<rect x="1106" y="860.0" width="38" height="24" rx="5" fill="#2E343E"/>
+<text x="1125.0" y="876.0" font-size="12" fill="#E4E7EC" font-weight="600" text-anchor="middle">1×</text>
+<rect x="1154" y="856.0" width="64" height="32" rx="6" fill="#1C3355" stroke="#2F5D9E" stroke-width="1"/>
+<g transform="translate(1164 864.0) scale(1.0)" fill="none" stroke="#CFE0FF" stroke-width="1.50" stroke-linecap="round" stroke-linejoin="round" color="#CFE0FF"><path d="M3 8.5 V6.5 A2 2 0 0 1 5 4.5 H12.5 M10.5 2.5 L12.5 4.5 L10.5 6.5 M13 7.5 V9.5 A2 2 0 0 1 11 11.5 H3.5 M5.5 13.5 L3.5 11.5 L5.5 9.5"/></g>
+<text x="1186" y="876.5" font-size="12" fill="#CFE0FF" font-weight="500" text-anchor="start">Auto</text>
+<rect x="1226" y="856.0" width="32" height="32" rx="6" fill="none"/>
+<g transform="translate(1234.0 864.0) scale(1.0)" fill="none" stroke="#A0A7B2" stroke-width="1.50" stroke-linecap="round" stroke-linejoin="round" color="#A0A7B2"><path d="M2.5 6 H5 L8.5 3 V13 L5 10 H2.5 Z"/><path d="M11 6 L14 10 M14 6 L11 10"/></g>
+<rect x="1264" y="48" width="336" height="852" rx="0" fill="#16191E"/>
+<line x1="1264.5" y1="48" x2="1264.5" y2="900" stroke="#262A31" stroke-width="1"/>
+<text x="1280" y="76" font-size="14" fill="#E4E7EC" font-weight="650" text-anchor="start">Pixel Turret</text>
+<text x="1280" y="98" font-size="13" fill="#A0A7B2" font-weight="400" text-anchor="start">A turret on a 320 × 180 field. Try the</text>
+<text x="1280" y="118" font-size="13" fill="#A0A7B2" font-weight="400" text-anchor="start">presets, then tune the fire rate.</text>
+<text x="1280" y="156" font-size="11" fill="#6C737E" font-weight="600" text-anchor="start" letter-spacing="0.8">PRESET</text>
+<rect x="1556" y="142" width="28" height="28" rx="6" fill="none"/>
+<g transform="translate(1562.0 148.0) scale(1.0)" fill="none" stroke="#A0A7B2" stroke-width="1.50" stroke-linecap="round" stroke-linejoin="round" color="#A0A7B2"><circle cx="4" cy="8" r="0.9" fill="currentColor"/><circle cx="8" cy="8" r="0.9" fill="currentColor"/><circle cx="12" cy="8" r="0.9" fill="currentColor"/></g>
+<rect x="1280" y="168" width="304" height="32" rx="6" fill="#252A32" stroke="#4C8DF0" stroke-width="1"/>
+<text x="1290" y="188.5" font-size="13" fill="#E4E7EC" font-weight="400" text-anchor="start">Rapid fire</text>
+<g transform="translate(1560 176.0) scale(1.0)" fill="none" stroke="#6C737E" stroke-width="1.50" stroke-linecap="round" stroke-linejoin="round" color="#6C737E"><path d="M4 6.5 L8 10.5 L12 6.5"/></g>
+<text x="1280" y="232" font-size="11" fill="#6C737E" font-weight="600" text-anchor="start" letter-spacing="0.8">PARAMS</text>
+<text x="1332.28" y="232" font-size="11" fill="#6C737E" font-weight="500" text-anchor="start">2</text>
+<text x="1280" y="261" font-size="13" fill="#E4E7EC" font-weight="500" text-anchor="start">Fire Interval</text>
+<rect x="1280" y="282" width="200" height="4" rx="2" fill="#2E343E"/>
+<rect x="1280" y="282" width="5.128205128205129" height="4" rx="2" fill="#4C8DF0"/>
+<circle cx="1285.128205128205" cy="284" r="7" fill="#FFFFFF"/>
+<rect x="1492" y="270" width="92" height="28" rx="6" fill="#0F1115" stroke="#343A44" stroke-width="1"/>
+<text x="1563.64" y="288.5" font-size="13" fill="#E4E7EC" font-weight="400" text-anchor="end">0.10</text>
+<text x="1576" y="288.0" font-size="12" fill="#6C737E" font-weight="400" text-anchor="end">s</text>
+<text x="1280" y="327" font-size="13" fill="#E4E7EC" font-weight="500" text-anchor="start">Bullet Speed</text>
+<rect x="1280" y="348" width="200" height="4" rx="2" fill="#2E343E"/>
+<rect x="1280" y="348" width="115.78947368421053" height="4" rx="2" fill="#4C8DF0"/>
+<circle cx="1395.7894736842106" cy="350" r="7" fill="#FFFFFF"/>
+<rect x="1492" y="336" width="92" height="28" rx="6" fill="#0F1115" stroke="#343A44" stroke-width="1"/>
+<text x="1544.56" y="354.5" font-size="13" fill="#E4E7EC" font-weight="400" text-anchor="end">240</text>
+<text x="1576" y="354.0" font-size="12" fill="#6C737E" font-weight="400" text-anchor="end">px/s</text>
+<rect x="1264" y="790" width="336" height="110" rx="0" fill="#1B1E24"/>
+<line x1="1264" y1="790.5" x2="1600" y2="790.5" stroke="#343A44" stroke-width="1"/>
+<g transform="translate(1280 804) scale(1.0)" fill="none" stroke="#4CC38A" stroke-width="1.50" stroke-linecap="round" stroke-linejoin="round" color="#4CC38A"><path d="M3.5 8.5 L6.5 11.5 L12.5 4.5"/></g>
+<text x="1304" y="817" font-size="13" fill="#E4E7EC" font-weight="600" text-anchor="start">Saved</text>
+<text x="1584" y="817" font-size="12" fill="#6C737E" font-weight="400" text-anchor="end">just now</text>
+<text x="1304" y="840" font-size="12" fill="#A0A7B2" font-weight="400" text-anchor="start" font-family="'JetBrains Mono', Consolas, monospace">turret_tuning.tres</text>
+<g transform="translate(1280 854) scale(0.875)" fill="none" stroke="#4C8DF0" stroke-width="1.71" stroke-linecap="round" stroke-linejoin="round" color="#4C8DF0"><path d="M9 2.5 H13.5 V7 M13.5 2.5 L7.5 8.5 M11.5 9.5 V13.5 H2.5 V4.5 H6.5"/></g>
+<text x="1304" y="866" font-size="12" fill="#4C8DF0" font-weight="400" text-anchor="start">Reloaded in the editor</text>
+<rect x="1280" y="266" width="304" height="181" rx="8" fill="#22262D" stroke="#343A44" stroke-width="1" filter="url(#shadow)"/>
+<text x="1318" y="293" font-size="13" fill="#E4E7EC" font-weight="400" text-anchor="start">Authored values</text>
+<g transform="translate(1292 312) scale(1.0)" fill="none" stroke="#4C8DF0" stroke-width="1.50" stroke-linecap="round" stroke-linejoin="round" color="#4C8DF0"><path d="M3.5 8.5 L6.5 11.5 L12.5 4.5"/></g>
+<text x="1318" y="325" font-size="13" fill="#E4E7EC" font-weight="400" text-anchor="start">Rapid fire</text>
+<text x="1318" y="357" font-size="13" fill="#E4E7EC" font-weight="400" text-anchor="start">High ground, slow</text>
+<line x1="1288" y1="372.5" x2="1576" y2="372.5" stroke="#343A44" stroke-width="1"/>
+<g transform="translate(1292 385) scale(1.0)" fill="none" stroke="#A0A7B2" stroke-width="1.50" stroke-linecap="round" stroke-linejoin="round" color="#A0A7B2"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M3.5 10.5 V3.5 A1 1 0 0 1 4.5 2.5 H10.5"/></g>
+<text x="1318" y="398" font-size="13" fill="#E4E7EC" font-weight="400" text-anchor="start">Copy values as preset</text>
+<rect x="1284" y="409" width="296" height="32" rx="5" fill="#1C3355"/>
+<g transform="translate(1292 417) scale(1.0)" fill="none" stroke="#A0A7B2" stroke-width="1.50" stroke-linecap="round" stroke-linejoin="round" color="#A0A7B2"><path d="M9 2.5 H13.5 V7 M13.5 2.5 L7.5 8.5 M11.5 9.5 V13.5 H2.5 V4.5 H6.5"/></g>
+<text x="1318" y="430" font-size="13" fill="#E4E7EC" font-weight="400" text-anchor="start">Add as preset in editor</text>
+<text x="1572" y="430" font-size="11" fill="#6C737E" font-weight="400" text-anchor="end">editor</text>
+<rect x="272" y="788" width="397.61" height="40" rx="8" fill="#22262D" stroke="#343A44" stroke-width="1" filter="url(#shadow)"/>
+<rect x="272" y="796" width="3" height="24" rx="1.5" fill="#4CC38A"/>
+<g transform="translate(286 800) scale(1.0)" fill="none" stroke="#4CC38A" stroke-width="1.50" stroke-linecap="round" stroke-linejoin="round" color="#4CC38A"><path d="M3.5 8.5 L6.5 11.5 L12.5 4.5"/></g>
+<text x="312" y="813" font-size="13" fill="#E4E7EC" font-weight="400" text-anchor="start">Saved turret_tuning.tres. The editor reloaded it.</text>
+</svg>

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" font-family="Inter, 'Segoe UI', system-ui, sans-serif">
+<title>Search: no match</title>
+<defs><filter id="shadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#000" flood-opacity="0.55"/></filter></defs>
+<rect width="1600" height="900" fill="#121418"/>
+<rect x="0" y="0" width="248" height="900" rx="0" fill="#16191E"/>
+<line x1="247.5" y1="0" x2="247.5" y2="900" stroke="#262A31" stroke-width="1"/>
+<rect x="14" y="14" width="20" height="20" rx="5" fill="#4C8DF0"/>
+<path d="M19 19 H29 M19 24 H26 M19 29 H28" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/>
+<text x="44" y="29" font-size="15" fill="#E4E7EC" font-weight="650" text-anchor="start">Storybook</text>
+<rect x="204" y="8" width="32" height="32" rx="6" fill="none"/>
+<g transform="translate(212.0 16.0) scale(1.0)" fill="none" stroke="#A0A7B2" stroke-width="1.50" stroke-linecap="round" stroke-linejoin="round" color="#A0A7B2"><path d="M13 8 H4 M7.5 4.5 L4 8 L7.5 11.5"/></g>
+<rect x="12" y="56" width="224" height="32" rx="6" fill="#0F1115" stroke="#4C8DF0" stroke-width="1"/>
+<g transform="translate(20 64.0) scale(1.0)" fill="none" stroke="#6C737E" stroke-width="1.50" stroke-linecap="round" stroke-linejoin="round" color="#6C737E"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 L14 14"/></g>
+<text x="42" y="76.5" font-size="13" fill="#E4E7EC" font-weight="400" text-anchor="start">slime</text>
+<line x1="77.45" y1="63" x2="77.45" y2="81" stroke="#4C8DF0" stroke-width="1.2"/>
+<g transform="translate(212 64) scale(0.875)" fill="none" stroke="#6C737E" stroke-width="1.71" stroke-linecap="round" stroke-linejoin="round" color="#6C737E"><path d="M4 4 L12 12 M12 4 L4 12"/></g>
+<g transform="translate(20 112) scale(1.0)" fill="none" stroke="#A0A7B2" stroke-width="1.50" stroke-linecap="round" stroke-linejoin="round" color="#A0A7B2"><path d="M2.5 7.5 L8 3 L13.5 7.5 M4 6.5 V13 H12 V6.5"/></g>
+<text x="46" y="125" font-size="13" fill="#A0A7B2" font-weight="500" text-anchor="start">Home</text>
+<text x="16" y="152" font-size="11" fill="#6C737E" font-weight="600" text-anchor="start" letter-spacing="0.8">0 OF 5 STORIES MATCH</text>
+<text x="16" y="176" font-size="13" fill="#A0A7B2" font-weight="500" text-anchor="start">No story matches</text>
+<text x="16" y="196" font-size="12" fill="#6C737E" font-weight="400" text-anchor="start">“slime”. Search looks at titles</text>
+<text x="16" y="213" font-size="12" fill="#6C737E" font-weight="400" text-anchor="start">and folder names.</text>
+<line x1="0" y1="848" x2="248" y2="848" stroke="#262A31" stroke-width="1"/>
+<g transform="translate(20 866) scale(1.0)" fill="none" stroke="#A0A7B2" stroke-width="1.50" stroke-linecap="round" stroke-linejoin="round" color="#A0A7B2"><path d="M4 14 V2.5 M4 3 H12 L10.3 5.5 L12 8 H4"/></g>
+<text x="46" y="879" font-size="13" fill="#A0A7B2" font-weight="500" text-anchor="start">Session report</text>
+<text x="228" y="879" font-size="12" fill="#6C737E" font-weight="500" text-anchor="end">0</text>
+<rect x="248" y="0" width="1352" height="48" rx="0" fill="#1A1D23"/>
+<line x1="248" y1="47.5" x2="1600" y2="47.5" stroke="#262A31" stroke-width="1"/>
+<text x="268" y="30" font-size="15" fill="#E4E7EC" font-weight="650" text-anchor="start">Search</text>
+<g transform="translate(904.0 268) scale(2.5)" fill="none" stroke="#6C737E" stroke-width="0.60" stroke-linecap="round" stroke-linejoin="round" color="#6C737E"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 L14 14"/></g>
+<text x="924.0" y="354" font-size="22" fill="#E4E7EC" font-weight="700" text-anchor="middle">No story matches “slime”</text>
+<text x="924.0" y="384" font-size="14" fill="#A0A7B2" font-weight="400" text-anchor="middle">Search looks at story titles and folder names.</text>
+<rect x="854.0" y="414" width="140" height="34" rx="6" fill="#252A32"/>
+<text x="924.0" y="435.5" font-size="13" fill="#E4E7EC" font-weight="500" text-anchor="middle">Clear search</text>
+<text x="924.0" y="472" font-size="12" fill="#6C737E" font-weight="400" text-anchor="middle">Esc</text>
+</svg>

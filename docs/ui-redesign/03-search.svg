@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" font-family="Inter, 'Segoe UI', system-ui, sans-serif">
+<title>Search</title>
+<defs><filter id="shadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#000" flood-opacity="0.55"/></filter></defs>
+<rect width="1600" height="900" fill="#121418"/>
+<rect x="0" y="0" width="248" height="900" rx="0" fill="#16191E"/>
+<line x1="247.5" y1="0" x2="247.5" y2="900" stroke="#262A31" stroke-width="1"/>
+<rect x="14" y="14" width="20" height="20" rx="5" fill="#4C8DF0"/>
+<path d="M19 19 H29 M19 24 H26 M19 29 H28" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/>
+<text x="44" y="29" font-size="15" fill="#E4E7EC" font-weight="650" text-anchor="start">Storybook</text>
+<rect x="204" y="8" width="32" height="32" rx="6" fill="none"/>
+<g transform="translate(212.0 16.0) scale(1.0)" fill="none" stroke="#A0A7B2" stroke-width="1.50" stroke-linecap="round" stroke-linejoin="round" color="#A0A7B2"><path d="M13 8 H4 M7.5 4.5 L4 8 L7.5 11.5"/></g>
+<rect x="12" y="56" width="224" height="32" rx="6" fill="#0F1115" stroke="#4C8DF0" stroke-width="1"/>
+<g transform="translate(20 64.0) scale(1.0)" fill="none" stroke="#6C737E" stroke-width="1.50" stroke-linecap="round" stroke-linejoin="round" color="#6C737E"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 L14 14"/></g>
+<text x="42" y="76.5" font-size="13" fill="#E4E7EC" font-weight="400" text-anchor="start">stat</text>
+<line x1="70.56" y1="63" x2="70.56" y2="81" stroke="#4C8DF0" stroke-width="1.2"/>
+<g transform="translate(212 64) scale(0.875)" fill="none" stroke="#6C737E" stroke-width="1.71" stroke-linecap="round" stroke-linejoin="round" color="#6C737E"><path d="M4 4 L12 12 M12 4 L4 12"/></g>
+<g transform="translate(20 112) scale(1.0)" fill="none" stroke="#A0A7B2" stroke-width="1.50" stroke-linecap="round" stroke-linejoin="round" color="#A0A7B2"><path d="M2.5 7.5 L8 3 L13.5 7.5 M4 6.5 V13 H12 V6.5"/></g>
+<text x="46" y="125" font-size="13" fill="#A0A7B2" font-weight="500" text-anchor="start">Home</text>
+<text x="16" y="152" font-size="11" fill="#6C737E" font-weight="600" text-anchor="start" letter-spacing="0.8">2 OF 5 STORIES MATCH</text>
+<g transform="translate(14 174) scale(0.875)" fill="none" stroke="#6C737E" stroke-width="1.71" stroke-linecap="round" stroke-linejoin="round" color="#6C737E"><path d="M4 6.5 L8 10.5 L12 6.5"/></g>
+<text x="34" y="186" font-size="13" fill="#A0A7B2" font-weight="600" text-anchor="start">Interface</text>
+<text x="228" y="186" font-size="12" fill="#6C737E" font-weight="500" text-anchor="end">2</text>
+<rect x="34" y="204" width="22" height="15" rx="4" fill="#29223F"/>
+<text x="45" y="215" font-size="9" fill="#B9A6FF" font-weight="700" text-anchor="middle">UI</text>
+<text x="64" y="215.5" font-size="13" fill="#A0A7B2" font-weight="400">Battery <tspan fill="#E3A948" font-weight="700" text-decoration="underline">Stat</tspan>us</text>
+<text x="228" y="215.5" font-size="11" fill="#6C737E" font-weight="500" text-anchor="end">2 scenarios</text>
+<rect x="34" y="234" width="22" height="15" rx="4" fill="#29223F"/>
+<text x="45" y="245" font-size="9" fill="#B9A6FF" font-weight="700" text-anchor="middle">UI</text>
+<text x="64" y="245.5" font-size="13" fill="#A0A7B2" font-weight="400">Button <tspan fill="#E3A948" font-weight="700" text-decoration="underline">Stat</tspan>es</text>
+<line x1="0" y1="848" x2="248" y2="848" stroke="#262A31" stroke-width="1"/>
+<g transform="translate(20 866) scale(1.0)" fill="none" stroke="#A0A7B2" stroke-width="1.50" stroke-linecap="round" stroke-linejoin="round" color="#A0A7B2"><path d="M4 14 V2.5 M4 3 H12 L10.3 5.5 L12 8 H4"/></g>
+<text x="46" y="879" font-size="13" fill="#A0A7B2" font-weight="500" text-anchor="start">Session report</text>
+<text x="228" y="879" font-size="12" fill="#6C737E" font-weight="500" text-anchor="end">0</text>
+<rect x="248" y="0" width="1352" height="48" rx="0" fill="#1A1D23"/>
+<line x1="248" y1="47.5" x2="1600" y2="47.5" stroke="#262A31" stroke-width="1"/>
+<text x="268" y="30" font-size="15" fill="#E4E7EC" font-weight="650" text-anchor="start">Search</text>
+<text x="288" y="102" font-size="24" fill="#E4E7EC" font-weight="700" text-anchor="start">2 stories match “stat”</text>
+<text x="288" y="130" font-size="13" fill="#6C737E" font-weight="400" text-anchor="start">Enter opens the first match. Esc clears the search.</text>
+<rect x="288" y="168" width="300" height="216.75" rx="8" fill="#1A1D23" stroke="#262A31" stroke-width="1"/>
+<clipPath id="c288168"><rect x="294" y="174" width="288" height="162.0" rx="5"/></clipPath>
+<g clip-path="url(#c288168)">
+<rect x="294" y="174" width="288" height="162.0" rx="0" fill="#0A0F16"/>
+<rect x="377.52" y="215.58606741573033" width="120.96" height="78.82786516853932" rx="4.8384" fill="#132232"/>
+<text x="387.3055280898876" y="231.35164044943818" font-size="7.067325842696629" fill="#9FB3C8" font-weight="600" text-anchor="start">Battery status</text>
+<text x="387.3055280898876" y="256.3591011235955" font-size="17.39649438202247" fill="#F3F6FA" font-weight="700" text-anchor="start">15%</text>
+<rect x="387.3055280898876" y="266.14462921348314" width="101.11712359550562" height="2.718202247191011" rx="1.3591011235955055" fill="#0C1622"/>
+<rect x="387.3055280898876" y="266.14462921348314" width="15.167568539325844" height="2.718202247191011" rx="1.3591011235955055" fill="#E5675F"/>
+<rect x="387.3055280898876" y="274.02741573033705" width="101.11712359550562" height="12.50373033707865" rx="1.0872808988764044" fill="#0E1722"/>
+<text x="437.86408988764043" y="282.4538426966292" font-size="5.436404494382022" fill="#C9D3DE" font-weight="600" text-anchor="middle">Recharge</text>
+<text x="488.42265168539325" y="231.35164044943818" font-size="4.349123595505618" fill="#E5675F" font-weight="700" text-anchor="end">LOW</text>
+</g>
+<rect x="300" y="352.0" width="22" height="15" rx="4" fill="#29223F"/>
+<text x="311" y="363.0" font-size="9" fill="#B9A6FF" font-weight="700" text-anchor="middle">UI</text>
+<text x="330" y="364.0" font-size="14" fill="#E4E7EC" font-weight="600">Battery <tspan fill="#E3A948" font-weight="700" text-decoration="underline">Stat</tspan>us</text>
+<text x="576" y="364.0" font-size="12" fill="#6C737E" font-weight="400" text-anchor="end">2 scenarios</text>
+<text x="288" y="416.75" font-size="12" fill="#6C737E" font-weight="400" text-anchor="start">Interface</text>
+<rect x="608" y="168" width="300" height="216.75" rx="8" fill="#1A1D23" stroke="#262A31" stroke-width="1"/>
+<clipPath id="c608168"><rect x="614" y="174" width="288" height="162.0" rx="5"/></clipPath>
+<g clip-path="url(#c608168)">
+<rect x="614" y="174" width="288" height="162.0" rx="0" fill="#0F1216"/>
+<g transform="translate(746.0 235.0) scale(1.5)" fill="none" stroke="#6C737E" stroke-width="1.00" stroke-linecap="round" stroke-linejoin="round" color="#6C737E"><rect x="2.5" y="2.5" width="11" height="11" rx="2"/><path d="M5 10.5 L7 8 L9 9.5 L11 6.5"/></g>
+<text x="758.0" y="277.0" font-size="12" fill="#6C737E" font-weight="400" text-anchor="middle">No preview yet</text>
+</g>
+<rect x="620" y="352.0" width="22" height="15" rx="4" fill="#29223F"/>
+<text x="631" y="363.0" font-size="9" fill="#B9A6FF" font-weight="700" text-anchor="middle">UI</text>
+<text x="650" y="364.0" font-size="14" fill="#E4E7EC" font-weight="600">Button <tspan fill="#E3A948" font-weight="700" text-decoration="underline">Stat</tspan>es</text>
+<text x="608" y="416.75" font-size="12" fill="#6C737E" font-weight="400" text-anchor="start">Interface</text>
+<rect x="284" y="164" width="308" height="234.75" rx="10" fill="none" stroke="#4C8DF0" stroke-width="2"/>
+</svg>

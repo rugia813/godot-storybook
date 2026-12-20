@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" font-family="Inter, 'Segoe UI', system-ui, sans-serif">
+<title>Home: no stories yet</title>
+<defs><filter id="shadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#000" flood-opacity="0.55"/></filter></defs>
+<rect width="1600" height="900" fill="#121418"/>
+<rect x="0" y="0" width="248" height="900" rx="0" fill="#16191E"/>
+<line x1="247.5" y1="0" x2="247.5" y2="900" stroke="#262A31" stroke-width="1"/>
+<rect x="14" y="14" width="20" height="20" rx="5" fill="#4C8DF0"/>
+<path d="M19 19 H29 M19 24 H26 M19 29 H28" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/>
+<text x="44" y="29" font-size="15" fill="#E4E7EC" font-weight="650" text-anchor="start">Storybook</text>
+<rect x="204" y="8" width="32" height="32" rx="6" fill="none"/>
+<g transform="translate(212.0 16.0) scale(1.0)" fill="none" stroke="#A0A7B2" stroke-width="1.50" stroke-linecap="round" stroke-linejoin="round" color="#A0A7B2"><path d="M13 8 H4 M7.5 4.5 L4 8 L7.5 11.5"/></g>
+<rect x="12" y="56" width="224" height="32" rx="6" fill="#0F1115" stroke="#343A44" stroke-width="1"/>
+<g transform="translate(20 64.0) scale(1.0)" fill="none" stroke="#6C737E" stroke-width="1.50" stroke-linecap="round" stroke-linejoin="round" color="#6C737E"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 L14 14"/></g>
+<text x="42" y="76.5" font-size="13" fill="#6C737E" font-weight="400" text-anchor="start">Search stories</text>
+<rect x="8" y="104" width="232" height="32" rx="6" fill="#2E343E"/>
+<g transform="translate(20 112) scale(1.0)" fill="none" stroke="#E4E7EC" stroke-width="1.50" stroke-linecap="round" stroke-linejoin="round" color="#E4E7EC"><path d="M2.5 7.5 L8 3 L13.5 7.5 M4 6.5 V13 H12 V6.5"/></g>
+<text x="46" y="125" font-size="13" fill="#E4E7EC" font-weight="500" text-anchor="start">Home</text>
+<text x="16" y="152" font-size="11" fill="#6C737E" font-weight="600" text-anchor="start" letter-spacing="0.8">STORIES</text>
+<text x="74.66" y="152" font-size="11" fill="#6C737E" font-weight="500" text-anchor="start">0</text>
+<text x="16" y="180" font-size="12" fill="#6C737E" font-weight="400" text-anchor="start">Nothing under res://stories.</text>
+<line x1="0" y1="848" x2="248" y2="848" stroke="#262A31" stroke-width="1"/>
+<g transform="translate(20 866) scale(1.0)" fill="none" stroke="#A0A7B2" stroke-width="1.50" stroke-linecap="round" stroke-linejoin="round" color="#A0A7B2"><path d="M4 14 V2.5 M4 3 H12 L10.3 5.5 L12 8 H4"/></g>
+<text x="46" y="879" font-size="13" fill="#A0A7B2" font-weight="500" text-anchor="start">Session report</text>
+<text x="228" y="879" font-size="12" fill="#6C737E" font-weight="500" text-anchor="end">0</text>
+<rect x="248" y="0" width="1352" height="48" rx="0" fill="#1A1D23"/>
+<line x1="248" y1="47.5" x2="1600" y2="47.5" stroke="#262A31" stroke-width="1"/>
+<text x="268" y="30" font-size="15" fill="#E4E7EC" font-weight="650" text-anchor="start">Home</text>
+<rect x="888.0" y="198" width="72" height="72" rx="18" fill="#1C3355"/>
+<g transform="translate(906.0 216) scale(2.25)" fill="none" stroke="#CFE0FF" stroke-width="0.67" stroke-linecap="round" stroke-linejoin="round" color="#CFE0FF"><path d="M2 4.5 A1 1 0 0 1 3 3.5 H6.5 L8 5 H13 A1 1 0 0 1 14 6 V12 A1 1 0 0 1 13 13 H3 A1 1 0 0 1 2 12 Z"/></g>
+<text x="924.0" y="318" font-size="24" fill="#E4E7EC" font-weight="700" text-anchor="middle">No stories yet</text>
+<text x="924.0" y="348" font-size="14" fill="#A0A7B2" font-weight="400" text-anchor="middle">Storybook looks for *.story.tscn files under res://stories.</text>
+<rect x="604.0" y="388" width="640" height="210" rx="10" fill="#171A20" stroke="#262A31" stroke-width="1"/>
+<circle cx="638.0" cy="424" r="12" fill="#2E343E"/>
+<text x="638.0" y="428.5" font-size="12" fill="#E4E7EC" font-weight="700" text-anchor="middle">1</text>
+<text x="662.0" y="429" font-size="14" fill="#E4E7EC" font-weight="400" text-anchor="start">Save a scene as res://stories/&lt;folder&gt;/&lt;name&gt;.story.tscn.</text>
+<circle cx="638.0" cy="464" r="12" fill="#2E343E"/>
+<text x="638.0" y="468.5" font-size="12" fill="#E4E7EC" font-weight="700" text-anchor="middle">2</text>
+<text x="662.0" y="469" font-size="14" fill="#E4E7EC" font-weight="400" text-anchor="start">Add a StoryDefinition node directly under its root.</text>
+<circle cx="638.0" cy="504" r="12" fill="#2E343E"/>
+<text x="638.0" y="508.5" font-size="12" fill="#E4E7EC" font-weight="700" text-anchor="middle">3</text>
+<text x="662.0" y="509" font-size="14" fill="#E4E7EC" font-weight="400" text-anchor="start">Press Refresh, or reopen Storybook.</text>
+<line x1="624.0" y1="538" x2="1224.0" y2="538" stroke="#262A31" stroke-width="1"/>
+<g transform="translate(626.0 558) scale(1.0)" fill="none" stroke="#6C737E" stroke-width="1.50" stroke-linecap="round" stroke-linejoin="round" color="#6C737E"><circle cx="8" cy="8" r="6"/><path d="M8 7.5 V11"/><circle cx="8" cy="5.2" r="0.6" fill="currentColor"/></g>
+<text x="650.0" y="570" font-size="13" fill="#6C737E" font-weight="400" text-anchor="start">With the editor plugin on: Project &gt; Tools &gt; Storybook: New Story…</text>
+<rect x="794.0" y="624" width="120" height="36" rx="6" fill="#4C8DF0"/>
+<g transform="translate(806.0 634.0) scale(1.0)" fill="none" stroke="#FFFFFF" stroke-width="1.50" stroke-linecap="round" stroke-linejoin="round" color="#FFFFFF"><path d="M3.5 8 A4.5 4.5 0 1 0 5.1 4.6"/><path d="M3.2 2.6 V5.4 H6"/></g>
+<text x="828.0" y="646.5" font-size="13" fill="#FFFFFF" font-weight="500" text-anchor="start">Refresh</text>
+<rect x="934.0" y="624" width="150" height="36" rx="6" fill="#252A32"/>
+<text x="1009.0" y="646.5" font-size="13" fill="#E4E7EC" font-weight="500" text-anchor="middle">Change folder…</text>
+<text x="924.0" y="688" font-size="12" fill="#6C737E" font-weight="400" text-anchor="middle" font-family="'JetBrains Mono', Consolas, monospace">storybook/stories_root in Project Settings</text>
+</svg>

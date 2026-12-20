@@ -1,0 +1,183 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" font-family="Inter, 'Segoe UI', system-ui, sans-serif">
+<title>Editor plugin: New Story dialog</title>
+<defs><filter id="shadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#000" flood-opacity="0.55"/></filter></defs>
+<rect width="1600" height="900" fill="#121418"/>
+<rect x="0" y="0" width="1600" height="900" rx="0" fill="#21252B"/>
+<rect x="0" y="0" width="1600" height="34" rx="0" fill="#1D2026"/>
+<text x="14" y="22" font-size="13" fill="#D7DBE2" font-weight="400" text-anchor="start">Scene</text>
+<text x="72.45" y="22" font-size="13" fill="#D7DBE2" font-weight="400" text-anchor="start">Project</text>
+<text x="144.68" y="22" font-size="13" fill="#D7DBE2" font-weight="400" text-anchor="start">Debug</text>
+<text x="203.13" y="22" font-size="13" fill="#D7DBE2" font-weight="400" text-anchor="start">Editor</text>
+<text x="268.47" y="22" font-size="13" fill="#D7DBE2" font-weight="400" text-anchor="start">Help</text>
+<text x="800.0" y="22" font-size="13" fill="#9AA1AC" font-weight="400" text-anchor="middle">2D   3D   Script   AssetLib</text>
+<text x="1586" y="22" font-size="12" fill="#5E6570" font-weight="400" text-anchor="end">Godot editor (simplified)</text>
+<rect x="0" y="34" width="300" height="866" rx="0" fill="#282C34"/>
+<line x1="300" y1="34" x2="300" y2="900" stroke="#353A44" stroke-width="1"/>
+<text x="14" y="58" font-size="13" fill="#D7DBE2" font-weight="600" text-anchor="start">FileSystem</text>
+<g transform="translate(14 80) scale(0.875)" fill="none" stroke="#8DB5E8" stroke-width="1.71" stroke-linecap="round" stroke-linejoin="round" color="#8DB5E8"><path d="M2 4.5 A1 1 0 0 1 3 3.5 H6.5 L8 5 H13 A1 1 0 0 1 14 6 V12 A1 1 0 0 1 13 13 H3 A1 1 0 0 1 2 12 Z"/></g>
+<text x="36" y="92" font-size="13" fill="#D7DBE2" font-weight="400" text-anchor="start">res://</text>
+<g transform="translate(30 106) scale(0.875)" fill="none" stroke="#8DB5E8" stroke-width="1.71" stroke-linecap="round" stroke-linejoin="round" color="#8DB5E8"><path d="M2 4.5 A1 1 0 0 1 3 3.5 H6.5 L8 5 H13 A1 1 0 0 1 14 6 V12 A1 1 0 0 1 13 13 H3 A1 1 0 0 1 2 12 Z"/></g>
+<text x="52" y="118" font-size="13" fill="#D7DBE2" font-weight="400" text-anchor="start">addons</text>
+<g transform="translate(30 132) scale(0.875)" fill="none" stroke="#8DB5E8" stroke-width="1.71" stroke-linecap="round" stroke-linejoin="round" color="#8DB5E8"><path d="M2 4.5 A1 1 0 0 1 3 3.5 H6.5 L8 5 H13 A1 1 0 0 1 14 6 V12 A1 1 0 0 1 13 13 H3 A1 1 0 0 1 2 12 Z"/></g>
+<text x="52" y="144" font-size="13" fill="#D7DBE2" font-weight="400" text-anchor="start">stories</text>
+<g transform="translate(46 158) scale(0.875)" fill="none" stroke="#8DB5E8" stroke-width="1.71" stroke-linecap="round" stroke-linejoin="round" color="#8DB5E8"><path d="M2 4.5 A1 1 0 0 1 3 3.5 H6.5 L8 5 H13 A1 1 0 0 1 14 6 V12 A1 1 0 0 1 13 13 H3 A1 1 0 0 1 2 12 Z"/></g>
+<text x="68" y="170" font-size="13" fill="#D7DBE2" font-weight="400" text-anchor="start">gameplay</text>
+<g transform="translate(62 184) scale(0.875)" fill="none" stroke="#9AA1AC" stroke-width="1.71" stroke-linecap="round" stroke-linejoin="round" color="#9AA1AC"><rect x="2.5" y="2.5" width="11" height="11" rx="2"/><path d="M5 10.5 L7 8 L9 9.5 L11 6.5"/></g>
+<text x="84" y="196" font-size="13" fill="#D7DBE2" font-weight="400" text-anchor="start">obstacle_course.story.tscn</text>
+<g transform="translate(62 210) scale(0.875)" fill="none" stroke="#9AA1AC" stroke-width="1.71" stroke-linecap="round" stroke-linejoin="round" color="#9AA1AC"><rect x="2.5" y="2.5" width="11" height="11" rx="2"/><path d="M5 10.5 L7 8 L9 9.5 L11 6.5"/></g>
+<text x="84" y="222" font-size="13" fill="#D7DBE2" font-weight="400" text-anchor="start">pixel_turret.story.tscn</text>
+<g transform="translate(46 236) scale(0.875)" fill="none" stroke="#8DB5E8" stroke-width="1.71" stroke-linecap="round" stroke-linejoin="round" color="#8DB5E8"><path d="M2 4.5 A1 1 0 0 1 3 3.5 H6.5 L8 5 H13 A1 1 0 0 1 14 6 V12 A1 1 0 0 1 13 13 H3 A1 1 0 0 1 2 12 Z"/></g>
+<text x="68" y="248" font-size="13" fill="#D7DBE2" font-weight="400" text-anchor="start">interface</text>
+<g transform="translate(62 262) scale(0.875)" fill="none" stroke="#9AA1AC" stroke-width="1.71" stroke-linecap="round" stroke-linejoin="round" color="#9AA1AC"><rect x="2.5" y="2.5" width="11" height="11" rx="2"/><path d="M5 10.5 L7 8 L9 9.5 L11 6.5"/></g>
+<text x="84" y="274" font-size="13" fill="#D7DBE2" font-weight="400" text-anchor="start">battery_status.story.tscn</text>
+<g transform="translate(46 288) scale(0.875)" fill="none" stroke="#8DB5E8" stroke-width="1.71" stroke-linecap="round" stroke-linejoin="round" color="#8DB5E8"><path d="M2 4.5 A1 1 0 0 1 3 3.5 H6.5 L8 5 H13 A1 1 0 0 1 14 6 V12 A1 1 0 0 1 13 13 H3 A1 1 0 0 1 2 12 Z"/></g>
+<text x="68" y="300" font-size="13" fill="#D7DBE2" font-weight="400" text-anchor="start">three_d</text>
+<g transform="translate(62 314) scale(0.875)" fill="none" stroke="#9AA1AC" stroke-width="1.71" stroke-linecap="round" stroke-linejoin="round" color="#9AA1AC"><rect x="2.5" y="2.5" width="11" height="11" rx="2"/><path d="M5 10.5 L7 8 L9 9.5 L11 6.5"/></g>
+<text x="84" y="326" font-size="13" fill="#D7DBE2" font-weight="400" text-anchor="start">turntable.story.tscn</text>
+<g transform="translate(30 340) scale(0.875)" fill="none" stroke="#8DB5E8" stroke-width="1.71" stroke-linecap="round" stroke-linejoin="round" color="#8DB5E8"><path d="M2 4.5 A1 1 0 0 1 3 3.5 H6.5 L8 5 H13 A1 1 0 0 1 14 6 V12 A1 1 0 0 1 13 13 H3 A1 1 0 0 1 2 12 Z"/></g>
+<text x="52" y="352" font-size="13" fill="#D7DBE2" font-weight="400" text-anchor="start">src</text>
+<rect x="300" y="34" width="1300" height="866" rx="0" fill="#30353E"/>
+<rect x="0" y="0" width="1600" height="900" rx="0" fill="#000000" opacity="0.45"/>
+<rect x="318" y="116" width="41.9" height="22" rx="11.0" fill="#2B3039"/>
+<text x="338.95" y="130.96" font-size="11" fill="#C9D1DB" font-weight="600" text-anchor="middle">VALID</text>
+<rect x="318" y="150" width="410" height="500" rx="8" fill="#282C34" stroke="#353A44" stroke-width="1" filter="url(#shadow)"/>
+<rect x="318" y="150" width="410" height="40" rx="8" fill="#1D2026"/>
+<rect x="318" y="182" width="410" height="8" rx="0" fill="#1D2026"/>
+<text x="334" y="176" font-size="14" fill="#D7DBE2" font-weight="650" text-anchor="start">New Story</text>
+<g transform="translate(698 162) scale(1.0)" fill="none" stroke="#9AA1AC" stroke-width="1.50" stroke-linecap="round" stroke-linejoin="round" color="#9AA1AC"><path d="M4 4 L12 12 M12 4 L4 12"/></g>
+<text x="338" y="214" font-size="12" fill="#9AA1AC" font-weight="600" text-anchor="start">Title</text>
+<rect x="338" y="222" width="370" height="28" rx="6" fill="#0F1115" stroke="#4C8DF0" stroke-width="1"/>
+<text x="348" y="240.5" font-size="13" fill="#E4E7EC" font-weight="400" text-anchor="start">Slime Patrol</text>
+<line x1="431.68" y1="229" x2="431.68" y2="243" stroke="#4C8DF0" stroke-width="1.2"/>
+<text x="338" y="274" font-size="12" fill="#9AA1AC" font-weight="600" text-anchor="start">Folder</text>
+<rect x="338" y="282" width="332" height="28" rx="6" fill="#0F1115" stroke="#343A44" stroke-width="1"/>
+<text x="348" y="300.5" font-size="13" fill="#E4E7EC" font-weight="400" text-anchor="start" font-family="'JetBrains Mono', Consolas, monospace">res://stories/enemies</text>
+<rect x="676" y="282" width="32" height="28" rx="6" fill="#252A32"/>
+<g transform="translate(684 288) scale(1.0)" fill="none" stroke="#9AA1AC" stroke-width="1.50" stroke-linecap="round" stroke-linejoin="round" color="#9AA1AC"><path d="M2 4.5 A1 1 0 0 1 3 3.5 H6.5 L8 5 H13 A1 1 0 0 1 14 6 V12 A1 1 0 0 1 13 13 H3 A1 1 0 0 1 2 12 Z"/></g>
+<text x="338" y="334" font-size="12" fill="#9AA1AC" font-weight="600" text-anchor="start">Root type</text>
+<rect x="338.0" y="342" width="118.0" height="64" rx="6" fill="#1C3355" stroke="#4C8DF0" stroke-width="1"/>
+<rect x="348.0" y="352" width="22" height="15" rx="4" fill="#1A2C44"/>
+<text x="359.0" y="363" font-size="9" fill="#8FC2FF" font-weight="700" text-anchor="middle">2D</text>
+<text x="376.0" y="364" font-size="13" fill="#D7DBE2" font-weight="600" text-anchor="start">Node2D</text>
+<text x="348.0" y="384" font-size="11" fill="#9AA1AC" font-weight="400" text-anchor="start">Gameplay,</text>
+<text x="348.0" y="397" font-size="11" fill="#9AA1AC" font-weight="400" text-anchor="start">sprites, effects</text>
+<rect x="464.0" y="342" width="118.0" height="64" rx="6" fill="#0F1115" stroke="#343A44" stroke-width="1"/>
+<rect x="474.0" y="352" width="22" height="15" rx="4" fill="#29223F"/>
+<text x="485.0" y="363" font-size="9" fill="#B9A6FF" font-weight="700" text-anchor="middle">UI</text>
+<text x="502.0" y="364" font-size="13" fill="#D7DBE2" font-weight="600" text-anchor="start">Control</text>
+<text x="474.0" y="384" font-size="11" fill="#9AA1AC" font-weight="400" text-anchor="start">Menus, HUD,</text>
+<text x="474.0" y="397" font-size="11" fill="#9AA1AC" font-weight="400" text-anchor="start">widgets</text>
+<rect x="590.0" y="342" width="118.0" height="64" rx="6" fill="#0F1115" stroke="#343A44" stroke-width="1"/>
+<rect x="600.0" y="352" width="22" height="15" rx="4" fill="#173328"/>
+<text x="611.0" y="363" font-size="9" fill="#7FDCB5" font-weight="700" text-anchor="middle">3D</text>
+<text x="628.0" y="364" font-size="13" fill="#D7DBE2" font-weight="600" text-anchor="start">Node3D</text>
+<text x="600.0" y="384" font-size="11" fill="#9AA1AC" font-weight="400" text-anchor="start">Models; orbit</text>
+<text x="600.0" y="397" font-size="11" fill="#9AA1AC" font-weight="400" text-anchor="start">camera, light</text>
+<text x="338" y="426" font-size="12" fill="#9AA1AC" font-weight="600" text-anchor="start">Description</text>
+<text x="708" y="426" font-size="11" fill="#6C737E" font-weight="400" text-anchor="end">optional</text>
+<rect x="338" y="434" width="370" height="28" rx="6" fill="#0F1115" stroke="#343A44" stroke-width="1"/>
+<text x="348" y="452.5" font-size="13" fill="#6C737E" font-weight="400" text-anchor="start">What to look at, what to try</text>
+<rect x="338" y="486" width="370" height="52" rx="6" fill="#163225"/>
+<g transform="translate(350 498) scale(1.0)" fill="none" stroke="#4CC38A" stroke-width="1.50" stroke-linecap="round" stroke-linejoin="round" color="#4CC38A"><path d="M3.5 8.5 L6.5 11.5 L12.5 4.5"/></g>
+<text x="376" y="510" font-size="11" fill="#4CC38A" font-weight="600" text-anchor="start">Creates</text>
+<text x="376" y="528" font-size="12" fill="#D7DBE2" font-weight="400" text-anchor="start" font-family="'JetBrains Mono', Consolas, monospace">res://stories/enemies/slime_patrol.story.tscn</text>
+<rect x="608" y="598" width="100" height="32" rx="6" fill="#4C8DF0"/>
+<text x="658.0" y="618.5" font-size="13" fill="#FFFFFF" font-weight="500" text-anchor="middle">Create</text>
+<rect x="510" y="598" width="90" height="32" rx="6" fill="#252A32"/>
+<text x="555.0" y="618.5" font-size="13" fill="#E4E7EC" font-weight="500" text-anchor="middle">Cancel</text>
+<rect x="748" y="116" width="163.11999999999998" height="22" rx="11.0" fill="#2B3039"/>
+<text x="829.56" y="130.96" font-size="11" fill="#C9D1DB" font-weight="600" text-anchor="middle">OUTSIDE THE STORIES ROOT</text>
+<rect x="748" y="150" width="410" height="500" rx="8" fill="#282C34" stroke="#353A44" stroke-width="1" filter="url(#shadow)"/>
+<rect x="748" y="150" width="410" height="40" rx="8" fill="#1D2026"/>
+<rect x="748" y="182" width="410" height="8" rx="0" fill="#1D2026"/>
+<text x="764" y="176" font-size="14" fill="#D7DBE2" font-weight="650" text-anchor="start">New Story</text>
+<g transform="translate(1128 162) scale(1.0)" fill="none" stroke="#9AA1AC" stroke-width="1.50" stroke-linecap="round" stroke-linejoin="round" color="#9AA1AC"><path d="M4 4 L12 12 M12 4 L4 12"/></g>
+<text x="768" y="214" font-size="12" fill="#9AA1AC" font-weight="600" text-anchor="start">Title</text>
+<rect x="768" y="222" width="370" height="28" rx="6" fill="#0F1115" stroke="#343A44" stroke-width="1"/>
+<text x="778" y="240.5" font-size="13" fill="#E4E7EC" font-weight="400" text-anchor="start">Hit Flash</text>
+<text x="768" y="274" font-size="12" fill="#9AA1AC" font-weight="600" text-anchor="start">Folder</text>
+<rect x="768" y="282" width="332" height="28" rx="6" fill="#0F1115" stroke="#343A44" stroke-width="1"/>
+<text x="778" y="300.5" font-size="13" fill="#E4E7EC" font-weight="400" text-anchor="start" font-family="'JetBrains Mono', Consolas, monospace">res://src/vfx</text>
+<rect x="1106" y="282" width="32" height="28" rx="6" fill="#252A32"/>
+<g transform="translate(1114 288) scale(1.0)" fill="none" stroke="#9AA1AC" stroke-width="1.50" stroke-linecap="round" stroke-linejoin="round" color="#9AA1AC"><path d="M2 4.5 A1 1 0 0 1 3 3.5 H6.5 L8 5 H13 A1 1 0 0 1 14 6 V12 A1 1 0 0 1 13 13 H3 A1 1 0 0 1 2 12 Z"/></g>
+<text x="768" y="334" font-size="12" fill="#9AA1AC" font-weight="600" text-anchor="start">Root type</text>
+<rect x="768.0" y="342" width="118.0" height="64" rx="6" fill="#1C3355" stroke="#4C8DF0" stroke-width="1"/>
+<rect x="778.0" y="352" width="22" height="15" rx="4" fill="#1A2C44"/>
+<text x="789.0" y="363" font-size="9" fill="#8FC2FF" font-weight="700" text-anchor="middle">2D</text>
+<text x="806.0" y="364" font-size="13" fill="#D7DBE2" font-weight="600" text-anchor="start">Node2D</text>
+<text x="778.0" y="384" font-size="11" fill="#9AA1AC" font-weight="400" text-anchor="start">Gameplay,</text>
+<text x="778.0" y="397" font-size="11" fill="#9AA1AC" font-weight="400" text-anchor="start">sprites, effects</text>
+<rect x="894.0" y="342" width="118.0" height="64" rx="6" fill="#0F1115" stroke="#343A44" stroke-width="1"/>
+<rect x="904.0" y="352" width="22" height="15" rx="4" fill="#29223F"/>
+<text x="915.0" y="363" font-size="9" fill="#B9A6FF" font-weight="700" text-anchor="middle">UI</text>
+<text x="932.0" y="364" font-size="13" fill="#D7DBE2" font-weight="600" text-anchor="start">Control</text>
+<text x="904.0" y="384" font-size="11" fill="#9AA1AC" font-weight="400" text-anchor="start">Menus, HUD,</text>
+<text x="904.0" y="397" font-size="11" fill="#9AA1AC" font-weight="400" text-anchor="start">widgets</text>
+<rect x="1020.0" y="342" width="118.0" height="64" rx="6" fill="#0F1115" stroke="#343A44" stroke-width="1"/>
+<rect x="1030.0" y="352" width="22" height="15" rx="4" fill="#173328"/>
+<text x="1041.0" y="363" font-size="9" fill="#7FDCB5" font-weight="700" text-anchor="middle">3D</text>
+<text x="1058.0" y="364" font-size="13" fill="#D7DBE2" font-weight="600" text-anchor="start">Node3D</text>
+<text x="1030.0" y="384" font-size="11" fill="#9AA1AC" font-weight="400" text-anchor="start">Models; orbit</text>
+<text x="1030.0" y="397" font-size="11" fill="#9AA1AC" font-weight="400" text-anchor="start">camera, light</text>
+<text x="768" y="426" font-size="12" fill="#9AA1AC" font-weight="600" text-anchor="start">Description</text>
+<text x="1138" y="426" font-size="11" fill="#6C737E" font-weight="400" text-anchor="end">optional</text>
+<rect x="768" y="434" width="370" height="28" rx="6" fill="#0F1115" stroke="#343A44" stroke-width="1"/>
+<text x="778" y="452.5" font-size="13" fill="#6C737E" font-weight="400" text-anchor="start">What to look at, what to try</text>
+<rect x="768" y="486" width="370" height="76" rx="6" fill="#3A2E17"/>
+<g transform="translate(780 498) scale(1.0)" fill="none" stroke="#E3A948" stroke-width="1.50" stroke-linecap="round" stroke-linejoin="round" color="#E3A948"><path d="M8 2.5 L14 13 H2 Z"/><path d="M8 6.5 V9.3"/><circle cx="8" cy="11.2" r="0.6" fill="currentColor"/></g>
+<text x="806" y="510" font-size="11" fill="#E3A948" font-weight="600" text-anchor="start">Creates</text>
+<text x="806" y="528" font-size="12" fill="#D7DBE2" font-weight="400" text-anchor="start" font-family="'JetBrains Mono', Consolas, monospace">res://src/vfx/hit_flash.story.tscn</text>
+<text x="806" y="550" font-size="12" fill="#E3A948" font-weight="400" text-anchor="start">Not under res://stories: the browser won't list it.</text>
+<rect x="1038" y="598" width="100" height="32" rx="6" fill="#4C8DF0"/>
+<text x="1088.0" y="618.5" font-size="13" fill="#FFFFFF" font-weight="500" text-anchor="middle">Create</text>
+<rect x="940" y="598" width="90" height="32" rx="6" fill="#252A32"/>
+<text x="985.0" y="618.5" font-size="13" fill="#E4E7EC" font-weight="500" text-anchor="middle">Cancel</text>
+<rect x="1178" y="116" width="99.32" height="22" rx="11.0" fill="#2B3039"/>
+<text x="1227.66" y="130.96" font-size="11" fill="#C9D1DB" font-weight="600" text-anchor="middle">ALREADY EXISTS</text>
+<rect x="1178" y="150" width="410" height="500" rx="8" fill="#282C34" stroke="#353A44" stroke-width="1" filter="url(#shadow)"/>
+<rect x="1178" y="150" width="410" height="40" rx="8" fill="#1D2026"/>
+<rect x="1178" y="182" width="410" height="8" rx="0" fill="#1D2026"/>
+<text x="1194" y="176" font-size="14" fill="#D7DBE2" font-weight="650" text-anchor="start">New Story</text>
+<g transform="translate(1558 162) scale(1.0)" fill="none" stroke="#9AA1AC" stroke-width="1.50" stroke-linecap="round" stroke-linejoin="round" color="#9AA1AC"><path d="M4 4 L12 12 M12 4 L4 12"/></g>
+<text x="1198" y="214" font-size="12" fill="#9AA1AC" font-weight="600" text-anchor="start">Title</text>
+<rect x="1198" y="222" width="370" height="28" rx="6" fill="#0F1115" stroke="#E5675F" stroke-width="1"/>
+<text x="1208" y="240.5" font-size="13" fill="#E4E7EC" font-weight="400" text-anchor="start">Pixel Turret</text>
+<text x="1198" y="274" font-size="12" fill="#9AA1AC" font-weight="600" text-anchor="start">Folder</text>
+<rect x="1198" y="282" width="332" height="28" rx="6" fill="#0F1115" stroke="#343A44" stroke-width="1"/>
+<text x="1208" y="300.5" font-size="13" fill="#E4E7EC" font-weight="400" text-anchor="start" font-family="'JetBrains Mono', Consolas, monospace">res://stories/gameplay</text>
+<rect x="1536" y="282" width="32" height="28" rx="6" fill="#252A32"/>
+<g transform="translate(1544 288) scale(1.0)" fill="none" stroke="#9AA1AC" stroke-width="1.50" stroke-linecap="round" stroke-linejoin="round" color="#9AA1AC"><path d="M2 4.5 A1 1 0 0 1 3 3.5 H6.5 L8 5 H13 A1 1 0 0 1 14 6 V12 A1 1 0 0 1 13 13 H3 A1 1 0 0 1 2 12 Z"/></g>
+<text x="1198" y="334" font-size="12" fill="#9AA1AC" font-weight="600" text-anchor="start">Root type</text>
+<rect x="1198.0" y="342" width="118.0" height="64" rx="6" fill="#1C3355" stroke="#4C8DF0" stroke-width="1"/>
+<rect x="1208.0" y="352" width="22" height="15" rx="4" fill="#1A2C44"/>
+<text x="1219.0" y="363" font-size="9" fill="#8FC2FF" font-weight="700" text-anchor="middle">2D</text>
+<text x="1236.0" y="364" font-size="13" fill="#D7DBE2" font-weight="600" text-anchor="start">Node2D</text>
+<text x="1208.0" y="384" font-size="11" fill="#9AA1AC" font-weight="400" text-anchor="start">Gameplay,</text>
+<text x="1208.0" y="397" font-size="11" fill="#9AA1AC" font-weight="400" text-anchor="start">sprites, effects</text>
+<rect x="1324.0" y="342" width="118.0" height="64" rx="6" fill="#0F1115" stroke="#343A44" stroke-width="1"/>
+<rect x="1334.0" y="352" width="22" height="15" rx="4" fill="#29223F"/>
+<text x="1345.0" y="363" font-size="9" fill="#B9A6FF" font-weight="700" text-anchor="middle">UI</text>
+<text x="1362.0" y="364" font-size="13" fill="#D7DBE2" font-weight="600" text-anchor="start">Control</text>
+<text x="1334.0" y="384" font-size="11" fill="#9AA1AC" font-weight="400" text-anchor="start">Menus, HUD,</text>
+<text x="1334.0" y="397" font-size="11" fill="#9AA1AC" font-weight="400" text-anchor="start">widgets</text>
+<rect x="1450.0" y="342" width="118.0" height="64" rx="6" fill="#0F1115" stroke="#343A44" stroke-width="1"/>
+<rect x="1460.0" y="352" width="22" height="15" rx="4" fill="#173328"/>
+<text x="1471.0" y="363" font-size="9" fill="#7FDCB5" font-weight="700" text-anchor="middle">3D</text>
+<text x="1488.0" y="364" font-size="13" fill="#D7DBE2" font-weight="600" text-anchor="start">Node3D</text>
+<text x="1460.0" y="384" font-size="11" fill="#9AA1AC" font-weight="400" text-anchor="start">Models; orbit</text>
+<text x="1460.0" y="397" font-size="11" fill="#9AA1AC" font-weight="400" text-anchor="start">camera, light</text>
+<text x="1198" y="426" font-size="12" fill="#9AA1AC" font-weight="600" text-anchor="start">Description</text>
+<text x="1568" y="426" font-size="11" fill="#6C737E" font-weight="400" text-anchor="end">optional</text>
+<rect x="1198" y="434" width="370" height="28" rx="6" fill="#0F1115" stroke="#343A44" stroke-width="1"/>
+<text x="1208" y="452.5" font-size="13" fill="#6C737E" font-weight="400" text-anchor="start">What to look at, what to try</text>
+<rect x="1198" y="486" width="370" height="76" rx="6" fill="#3A1C1B"/>
+<g transform="translate(1210 498) scale(1.0)" fill="none" stroke="#E5675F" stroke-width="1.50" stroke-linecap="round" stroke-linejoin="round" color="#E5675F"><path d="M8 2.5 L14 13 H2 Z"/><path d="M8 6.5 V9.3"/><circle cx="8" cy="11.2" r="0.6" fill="currentColor"/></g>
+<text x="1236" y="510" font-size="11" fill="#E5675F" font-weight="600" text-anchor="start">Creates</text>
+<text x="1236" y="528" font-size="12" fill="#D7DBE2" font-weight="400" text-anchor="start" font-family="'JetBrains Mono', Consolas, monospace">res://stories/gameplay/pixel_turret.story.tscn</text>
+<text x="1236" y="550" font-size="12" fill="#E5675F" font-weight="400" text-anchor="start">A story with this name already exists here.</text>
+<rect x="1468" y="598" width="100" height="32" rx="6" fill="#252A32"/>
+<text x="1518.0" y="618.5" font-size="13" fill="#6C737E" font-weight="500" text-anchor="middle">Create</text>
+<rect x="1370" y="598" width="90" height="32" rx="6" fill="#252A32"/>
+<text x="1415.0" y="618.5" font-size="13" fill="#E4E7EC" font-weight="500" text-anchor="middle">Cancel</text>
+<text x="969.0" y="720" font-size="13" fill="#AAB1BB" font-weight="400" text-anchor="middle">Enter creates when valid. The new scene opens with its StoryDefinition selected.</text>
+</svg>
