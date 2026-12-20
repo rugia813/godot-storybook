@@ -1,14 +1,15 @@
 extends VBoxContainer
 ## Builds one labelled widget per StoryParam from the target property's own type and hints, and
-## reports edits through value_changed. A changed row gets a highlighted label and a reset button. The host
-## owns what happens to the value.
+## reports edits through value_changed. Each param is a header row (dot, label, .tres tag, reset) followed by
+## its widget. A changed row gets an amber dot, an amber slider and a reset button. The host owns what
+## happens to the value.
 
 ## A widget was edited; index is the param's position in the definition's params.
 signal value_changed(index: int, value: Variant)
 ## The reset button of a changed row was pressed.
 signal reset_requested(index: int)
 
-const CHANGED_COLOR: Color = Color(1.0, 0.82, 0.4)
+const Style = preload("res://addons/storybook/ui/storybook_style.gd")
 const ABSOLUTE_LIMIT: float = 1.0e9
 const DEFAULT_FLOAT_STEP: float = 0.01
 const MULTILINE_HEIGHT: float = 84.0
@@ -23,6 +24,13 @@ const COMPOSITE_TYPES: Dictionary = {
 
 var _labels: Array[Label] = []
 var _resets: Array[Button] = []
+var _dots: Array[Control] = []
+## Param index to the row's slider, for the changed colour.
+var _sliders: Dictionary = {}
+
+
+func _init() -> void:
+	add_theme_constant_override(&"separation", 6)
 
 
 ## Rebuilds the widgets. overrides maps param index to the session value shown instead of the live one.
@@ -35,41 +43,78 @@ func build(story_root: Node, params: Array[StoryParam], overrides: Dictionary) -
 func clear() -> void:
 	_labels.clear()
 	_resets.clear()
+	_dots.clear()
+	_sliders.clear()
 	for child: Node in get_children():
 		remove_child(child)
 		child.queue_free()
 
 
-## Highlights the label of a param whose value differs from the story's authored one, and shows its reset.
+## Marks a param whose value differs from the story's authored one: amber dot and slider, and its reset.
 func set_row_changed(index: int, changed: bool) -> void:
 	if index >= 0 and index < _labels.size() and _labels[index] != null:
-		_labels[index].self_modulate = CHANGED_COLOR if changed else Color.WHITE
+		_dots[index].visible = changed
 		_resets[index].visible = changed
+		if _sliders.has(index):
+			(_sliders[index] as HSlider).theme_type_variation = &"ChangedSlider" if changed else &""
+
+
+## The reset button of param `index`, or null.
+func get_reset_button(index: int) -> Button:
+	return _resets[index] if index >= 0 and index < _resets.size() else null
+
+
+func get_row_count() -> int:
+	return _dots.size()
+
+
+func is_row_changed(index: int) -> bool:
+	return index >= 0 and index < _dots.size() and _dots[index] != null and _dots[index].visible
 
 
 func _add_row(index: int, param: StoryParam, story_root: Node, overrides: Dictionary) -> void:
 	if param == null:
 		_labels.append(null)
 		_resets.append(null)
+		_dots.append(null)
 		return
 	var target: Object = param.resolve_target(story_root)
 	var info: Dictionary = param.get_property_info(target)
 	var header: HBoxContainer = HBoxContainer.new()
-	var label: Label = Label.new()
-	label.text = param.get_display_label() + ("  [.tres]" if param.is_saveable() else "")
+	header.add_theme_constant_override(&"separation", 6)
+	header.custom_minimum_size.y = 24
+	if get_child_count() > 0:
+		# Room between a widget and the next param's header.
+		header.custom_minimum_size.y = 34
+	var dot: Dot = Dot.new()
+	dot.visible = false
+	header.add_child(dot)
+	var label: Label = Style.label(param.get_display_label(), &"Strong")
 	label.tooltip_text = _describe_destination(param)
 	label.mouse_filter = Control.MOUSE_FILTER_PASS
-	label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	label.size_flags_vertical = Control.SIZE_SHRINK_END
 	header.add_child(label)
-	var reset: Button = Button.new()
-	reset.text = "↺"
-	reset.flat = true
+	if param.is_saveable():
+		var tag: PanelContainer = Style.chip(".tres", Style.TEXT2, Style.CTL, 10)
+		tag.tooltip_text = label.tooltip_text
+		tag.mouse_filter = Control.MOUSE_FILTER_PASS
+		tag.size_flags_vertical = Control.SIZE_SHRINK_END
+		header.add_child(tag)
+	header.add_child(Style.spacer())
+	var original: String = ""
+	if target != null and not info.is_empty() and param.target_resource == null:
+		original = _short_value(target.get(param.property))
+	var reset: Button = Style.icon_button("reset", "Reset to the authored value" if param.target_resource == null
+			else "Reset to the value on disk", false, 24)
+	if not original.is_empty():
+		reset.tooltip_text += " (%s)" % original
 	reset.visible = false
-	reset.tooltip_text = "Reset to the authored value" if param.target_resource == null else "Reset to the value on disk"
+	reset.size_flags_vertical = Control.SIZE_SHRINK_END
 	reset.pressed.connect(reset_requested.emit.bind(index))
 	header.add_child(reset)
 	_labels.append(label)
 	_resets.append(reset)
+	_dots.append(dot)
 	add_child(header)
 	var control: Control
 	if target == null:
@@ -80,6 +125,22 @@ func _add_row(index: int, param: StoryParam, story_root: Node, overrides: Dictio
 		var value: Variant = overrides[index] if overrides.has(index) else target.get(param.property)
 		control = _make_widget(index, info, value)
 	add_child(control)
+
+
+static func _short_value(value: Variant) -> String:
+	var text: String = str(value)
+	return text if text.length() <= 24 else text.substr(0, 23) + "…"
+
+
+## The amber dot before a changed param's label.
+class Dot extends Control:
+	func _init() -> void:
+		custom_minimum_size = Vector2(8, 20)
+		size_flags_vertical = Control.SIZE_SHRINK_END
+		mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+	func _draw() -> void:
+		draw_circle(size * 0.5, 3.0, Style.WARN, true, -1.0, true)
 
 
 func _describe_destination(param: StoryParam) -> String:
@@ -112,19 +173,22 @@ func _make_widget(index: int, info: Dictionary, value: Variant) -> Control:
 
 
 func _make_read_only(reason: String) -> Control:
-	var label: Label = Label.new()
-	label.text = "(read-only) " + reason
+	var label: Label = Style.label(reason + "  (not editable)", &"Mono")
 	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	label.modulate = Color(1.0, 1.0, 1.0, 0.55)
+	label.add_theme_color_override(&"font_color", Style.TEXT3)
+	label.add_theme_stylebox_override(&"normal", Style.padded(Style.flat(Color.TRANSPARENT, 6, Style.LINE, 1), 10, 6))
 	return label
 
 
 func _make_bool(index: int, value: bool) -> Control:
-	var box: CheckBox = CheckBox.new()
-	box.text = "Enabled"
-	box.button_pressed = value
-	box.toggled.connect(func(on: bool) -> void: value_changed.emit(index, on))
-	return box
+	var toggle: CheckButton = CheckButton.new()
+	toggle.text = "On" if value else "Off"
+	toggle.button_pressed = value
+	toggle.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	toggle.toggled.connect(func(on: bool) -> void:
+		toggle.text = "On" if on else "Off"
+		value_changed.emit(index, on))
+	return toggle
 
 
 func _make_text(index: int, value: Variant, is_name: bool, multiline: bool) -> Control:
@@ -214,6 +278,7 @@ func _make_number(index: int, info: Dictionary, value: Variant) -> Control:
 			spin.set_value_no_signal(number)
 			value_changed.emit(index, int(number) if is_int else number))
 		row.add_child(slider)
+		_sliders[index] = slider
 		# Next to a slider the spin box keeps room for its value and suffix.
 		spin.custom_minimum_size.x = SPIN_WITH_SLIDER_WIDTH
 	else:
@@ -289,16 +354,33 @@ func _join_components(c: Array[float], type: int) -> Variant:
 
 
 func _make_color(index: int, value: Color) -> Control:
+	var row: HBoxContainer = HBoxContainer.new()
 	var picker: ColorPickerButton = ColorPickerButton.new()
-	picker.custom_minimum_size = Vector2(0.0, 28.0)
+	picker.custom_minimum_size = Vector2(44.0, 30.0)
 	picker.edit_alpha = true
 	picker.color = value
-	picker.color_changed.connect(func(color: Color) -> void: value_changed.emit(index, color))
-	return picker
+	row.add_child(picker)
+	var hex: LineEdit = LineEdit.new()
+	hex.text = value.to_html(true).to_upper()
+	hex.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	hex.add_theme_font_override(&"font", Style.mono_font())
+	hex.add_theme_font_size_override(&"font_size", 12)
+	row.add_child(hex)
+	picker.color_changed.connect(func(color: Color) -> void:
+		hex.text = color.to_html(true).to_upper()
+		value_changed.emit(index, color))
+	hex.text_submitted.connect(func(text: String) -> void:
+		if Color.html_is_valid(text):
+			picker.color = Color.html(text)
+			value_changed.emit(index, picker.color)
+		hex.text = picker.color.to_html(true).to_upper())
+	hex.focus_exited.connect(func() -> void: hex.text_submitted.emit(hex.text))
+	return row
 
 
 func _make_spin(range_info: Dictionary) -> SpinBox:
 	var spin: SpinBox = SpinBox.new()
+	spin.alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	spin.min_value = range_info["min"]
 	spin.max_value = range_info["max"]
 	spin.step = range_info["step"]

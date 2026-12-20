@@ -49,8 +49,9 @@ func run(t: SceneTree) -> void:
 	t.check_eq(_emitted.get(&"elements"), 7, "flags value")
 
 	editor.set_row_changed(3, true)
-	var reset: Button = editor.get_child(6).get_child(1)
+	var reset: Button = editor.get_reset_button(3)
 	t.check(reset.visible, "changed row shows its reset button")
+	t.check(editor.is_row_changed(3) and not editor.is_row_changed(2), "changed row is marked")
 	var resets: Array[int] = []
 	editor.reset_requested.connect(func(index: int) -> void: resets.append(index))
 	reset.pressed.emit()

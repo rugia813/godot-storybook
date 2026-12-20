@@ -1,7 +1,10 @@
 extends SceneTree
 ## Opens the story browser on one story and saves a screenshot of the whole window. Needs a graphical
 ## renderer. Usage: godot --path . -s res://tests/tools/shoot.gd -- --story <res path> --shot <absolute png path>
-## [--wait <seconds>] [--size <width>x<height>]. Only uses StoryHost's public API, so it works across the redesign.
+## [--wait <seconds>] [--size <width>x<height>] [--search <text>] [--param <index>=<number>] [--report <text>]
+## [--finish] [--inspector]. --param edits a param (a .tres param shows the save bar), --report opens the report
+## drawer with <text> written, --finish ends the story (auto-replay is off in shots), --inspector opens the
+## inspector sheet in narrow windows.
 
 const HOST_SCENE: String = "res://addons/storybook/ui/story_host.tscn"
 
@@ -27,7 +30,26 @@ func _shoot() -> void:
 		host.load_story(story)
 		while host.is_loading_story():
 			await process_frame
+	var query: String = _arg(args, "--search")
+	if not query.is_empty():
+		var search: LineEdit = host.get_node("%Search")
+		search.text = query
+		search.text_changed.emit(query)
+		search.grab_focus()
+	var param: String = _arg(args, "--param")
+	if not param.is_empty():
+		host.set_param_value(param.get_slice("=", 0).to_int(), param.get_slice("=", 1).to_float())
+	if args.has("--inspector"):
+		(host.get_node("%InspectorButton") as Button).button_pressed = true
 	await create_timer(wait, true, false, true).timeout
+	if args.has("--finish"):
+		(host.get_node("StoryRunner") as StoryRunner).finished.emit()
+		host.set_speed(0.25)
+	var report: String = _arg(args, "--report")
+	if not report.is_empty():
+		host.open_report()
+		(host.get_node("%Feedback") as TextEdit).text = report
+	await process_frame
 	await RenderingServer.frame_post_draw
 	var error: Error = root.get_texture().get_image().save_png(shot)
 	print("shot %s -> %s (%s)" % [story, shot, error_string(error)])

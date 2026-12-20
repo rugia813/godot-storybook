@@ -31,18 +31,26 @@ Enable **Storybook** in Project Settings > Plugins. Nothing else in the addon ne
 
 ## 2D, UI and pixel art
 
-The preview keeps a 2D or UI story at its design resolution, letterboxed: the definition's `reference_resolution`, or the size chosen in the toolbar's resolution menu ("Project" is the project's window size).
+The preview keeps a 2D or UI story at its design resolution, letterboxed: the definition's `reference_resolution`, or the size chosen in the view bar's resolution menu ("Project" is the project's window size).
 
-**Pixel perfect** renders the story at exactly its design resolution and scales it up by a whole number with nearest filtering, so every pixel is the same size and sharp. A definition can force it on or off; otherwise the toolbar's Pixel-perfect toggle decides, and it starts on when the project uses integer stretch or nearest texture filtering. A pixel-perfect story without a reference resolution uses the project's window size. If the window is too small for 1×, the preview shrinks smoothly and the toolbar says "downscaled".
+**Pixel perfect** renders the story at exactly its design resolution and scales it up by a whole number with nearest filtering, so every pixel is the same size and sharp. A definition can force it on or off; otherwise the view bar's Pixel-perfect toggle decides, and it starts on when the project uses integer stretch or nearest texture filtering. A pixel-perfect story without a reference resolution uses the project's window size. If the window is too small for 1×, the preview shrinks smoothly, and the scale chip and the inspector say "downscaled".
 
 **Preview camera**: `SCENE` uses the story's own camera. `PAN_2D` adds a pan-and-zoom camera (right or middle drag, wheel, F to refocus; whole zoom steps and whole-pixel positions when pixel-perfect), framed on `focus_point_2d` at `focus_zoom`. `ORBIT_3D` adds an orbit camera for 3D (right drag orbits, middle drag pans, wheel zooms, F refocuses), framed by the 3D focus fields.
 
 ## What a story may do
 
 - **Spawn into the current scene.** Game code often spawns bullets, debris and effects with `get_tree().current_scene.add_child(...)`. In the browser the current scene is the browser, so Storybook moves each such node, one frame later, into a `SpawnedNodes` container next to the story inside the preview, where it keeps its position, joins the story's 2D world and is freed on replay. To spawn in the right place from the first frame, add to `StoryRunner.spawn_parent_for(self)` instead: it returns that container inside the browser and `current_scene` everywhere else. Turn `catch_spawned_nodes` off on the definition to leave such nodes alone. Nodes added to `get_tree().root` (autoload-style singletons) are never touched.
-- **Pause the game.** Pause, speed and mute use the engine-wide switches (`SceneTree.paused`, `Engine.time_scale`, the master bus); the toolbar follows a story that pauses the tree itself, and everything is restored when the browser closes.
+- **Pause the game.** Pause, speed and mute use the engine-wide switches (`SceneTree.paused`, `Engine.time_scale`, the master bus); the play button follows a story that pauses the tree itself, and everything is restored when the browser closes.
 - **Not change scenes.** `change_scene_to_*` replaces the browser itself.
 
 Keyboard focus moves to the preview when a story opens, so arrow keys reach the story instead of the story list.
+
+## Browser keys
+
+While the stage does not have focus (click outside it, or Tab away): Space plays and pauses, R replays, `[` and `]`
+change speed, 1–9 pick a scenario, F refocuses the pan or orbit camera, `/` searches (Enter opens the first match,
+Esc clears), S and I hide or show the story list and inspector, Enter on Home opens Continue. In the session report,
+Ctrl+Enter adds the issue. With auto-replay off, a story with a `duration` pauses when it ends and offers Replay.
+Below 1200 px wide the story list becomes an icon rail and the inspector a sheet over the stage.
 
 Older stories whose root is a `StoryScene` (3D) or `UIStoryScene` (Control) still work; the browser reads their settings into a `StoryDefinition` when it loads them.

@@ -16,6 +16,8 @@ signal scenarios_found(names: PackedStringArray)
 signal opened(path: String)
 ## A story could not be loaded or is not a story.
 signal failed(path: String, reason: String)
+## The story reached its definition's duration with auto_replay off; it keeps running until replayed.
+signal finished
 
 const LegacyStoryRoots = preload("res://addons/storybook/core/story_legacy_roots.gd")
 const SpawnCatcher = preload("res://addons/storybook/core/story_spawn_catcher.gd")
@@ -37,6 +39,8 @@ var _title: String = ""
 var _loading: bool = false
 var _load_progress: Array = []
 var _elapsed: float = 0.0
+## Whether `finished` was sent for the running instance.
+var _finished: bool = false
 ## Plain node next to the story in the viewport, holding what the story spawned; freed with the story.
 var _spawned: Node
 var _catcher: SpawnCatcher = SpawnCatcher.new()
@@ -78,8 +82,13 @@ func _process(delta: float) -> void:
 	if _instance == null or get_tree().paused:
 		return
 	_elapsed += delta
-	if auto_replay and _definition != null and _definition.duration > 0.0 and _elapsed >= _definition.duration:
+	if _definition == null or _definition.duration <= 0.0 or _elapsed < _definition.duration:
+		return
+	if auto_replay:
 		replay()
+	elif not _finished:
+		_finished = true
+		finished.emit()
 
 
 ## Starts loading a story scene; it runs as soon as the load finishes. Does nothing when `path` is already
@@ -244,6 +253,7 @@ func _spawn(first_run: bool) -> void:
 	if ui_story != null:
 		ui_story.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_elapsed = 0.0
+	_finished = false
 	_settle_camera()
 	story_started.emit(root, definition, first_run)
 

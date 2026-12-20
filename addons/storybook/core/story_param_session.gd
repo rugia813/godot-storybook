@@ -158,6 +158,14 @@ func get_dirty_lines() -> PackedStringArray:
 	return lines
 
 
+## One entry per unsaved file: path and count (the number of edited properties).
+func get_dirty_files() -> Array[Dictionary]:
+	var files: Array[Dictionary] = []
+	for path: String in _dirty:
+		files.append({"path": path, "count": (_dirty[path]["originals"] as Dictionary).size()})
+	return files
+
+
 ## Writes every unsaved .tres edit to disk. Returns each file path with its Error.
 func save() -> Dictionary:
 	var results: Dictionary = {}

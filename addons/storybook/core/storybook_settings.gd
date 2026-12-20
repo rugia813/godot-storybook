@@ -14,6 +14,9 @@ var resolution_override: Vector2i = Vector2i.ZERO
 var pixel_perfect: int = -1
 ## Story titles that differ from their file names: path to title (StoryCatalog.apply_titles).
 var titles: Dictionary = {}
+## What the browser learned about each story once it ran: path to {type ("2D", "UI", "3D"), scenarios, presets}
+## (StoryCatalog.apply_info).
+var story_info: Dictionary = {}
 ## Story the browser opens on its next start, then forgets. The editor plugin's "Run in Storybook" sets it.
 var launch_story: String = ""
 ## File the settings are read from and written to.
@@ -32,6 +35,7 @@ func load_file() -> void:
 	titles = config.get_value(SECTION, "titles", titles)
 	pixel_perfect = config.get_value(SECTION, "pixel_perfect", pixel_perfect)
 	launch_story = config.get_value(SECTION, "launch_story", launch_story)
+	story_info = config.get_value(SECTION, "story_info", story_info)
 
 
 func save_file() -> Error:
@@ -43,4 +47,5 @@ func save_file() -> Error:
 	config.set_value(SECTION, "titles", titles)
 	config.set_value(SECTION, "pixel_perfect", pixel_perfect)
 	config.set_value(SECTION, "launch_story", launch_story)
+	config.set_value(SECTION, "story_info", story_info)
 	return config.save(path)

@@ -1779,5 +1779,35 @@ def anatomy():
     s.save("00-anatomy.svg")
 
 
+# ----------------------------------------------------------------------------------------------------------------
+# Icons for the addon: the same shapes, white, so Godot tints them with theme colours.
+
+EXTRA_ICONS = {
+    "dot": '<circle cx="8" cy="8" r="3.5" fill="#FFFFFF" stroke="none"/>',
+    "grabber": '<circle cx="8" cy="8" r="6.5" fill="#FFFFFF" stroke="none"/>',
+}
+
+
+def export_icons():
+    out = OUT.parent.parent / "addons" / "storybook" / "ui" / "icons"
+    out.mkdir(parents=True, exist_ok=True)
+    for name, body in {**ICONS, **EXTRA_ICONS}.items():
+        body = body.replace("currentColor", "#FFFFFF")
+        svg = ('<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none" '
+               'stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">'
+               f"{body}</svg>\n")
+        (out / f"{name}.svg").write_text(svg, encoding="utf-8")
+    logo = ('<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20">'
+            f'<rect width="20" height="20" rx="5" fill="{C["accent"]}"/>'
+            '<path d="M5 5 H15 M5 10 H12 M5 15 H14" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/></svg>\n')
+    (out / "logo.svg").write_text(logo, encoding="utf-8")
+    for name, on in (("toggle_on", True), ("toggle_off", False)):
+        svg = ('<svg xmlns="http://www.w3.org/2000/svg" width="30" height="18" viewBox="0 0 30 18">'
+               f'<rect width="30" height="18" rx="9" fill="{C["accent"] if on else C["ctl_hi"]}"/>'
+               f'<circle cx="{21 if on else 9}" cy="9" r="6.5" fill="#FFFFFF"/></svg>\n')
+        (out / f"{name}.svg").write_text(svg, encoding="utf-8")
+
+
 if __name__ == "__main__":
     main()
+    export_icons()

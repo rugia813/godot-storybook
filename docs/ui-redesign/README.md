@@ -60,7 +60,7 @@ Each file is one state. Together they cover every view and state the browser has
 
 - **Colours.** App `#121418`, panels `#16191E`, bars `#1A1D23`, fields `#0F1115`, controls `#252A32`; text
   `#E4E7EC` / `#A0A7B2` / `#6C737E`; accent `#4C8DF0` (selected `#1C3355`); amber `#E3A948` means "changed or
-  needs attention", green `#4CC38A` "fine", red `#E5675F` "failed". The Godot theme in `storybook_theme.tres`
+  needs attention", green `#4CC38A` "fine", red `#E5675F` "failed". The Godot theme built in `storybook_style.gd`
   takes these values.
 - **Type tags.** 2D blue, UI violet, 3D green, 22 × 15 px. They come from the story root's class (Node2D, Control,
   Node3D), cached with the catalog the way titles are.
