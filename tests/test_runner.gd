@@ -55,10 +55,21 @@ func run(t: SceneTree) -> void:
 	await t.create_timer(0.3).timeout
 	t.check(_started.size() > before, "auto-replay after the duration")
 
+	await _open(t, runner, "res://stories/gameplay/pixel_turret.story.tscn")
+	var pan: StoryPanCamera2D = runner.get_pan_camera()
+	t.check(pan.enabled and viewport.get_camera_2d() == pan, "PAN_2D makes the pan camera current")
+	t.check_eq(pan.position, Vector2(160, 90), "pan camera framed on focus_point_2d")
+	pan.integer_zoom = true
+	pan.frame(Vector2(10.4, 3.6), 2.6)
+	t.check_eq(pan.zoom, Vector2(3, 3), "integer zoom rounds to whole steps")
+	t.check_eq(pan.position, Vector2(10, 4), "integer zoom keeps whole-pixel positions")
+	await _open(t, runner, "res://stories/gameplay/obstacle_course.story.tscn")
+	t.check(not pan.enabled, "other stories leave the pan camera off")
+
 	runner.close()
 	t.check(runner.get_instance() == null and runner.get_story_path().is_empty(), "close clears the story")
 	await t.frames(2)
-	t.check_eq(viewport.get_child_count(), 1, "only the orbit camera is left in the viewport")
+	t.check_eq(viewport.get_child_count(), 2, "only the preview cameras are left in the viewport")
 	runner.queue_free()
 	viewport.queue_free()
 

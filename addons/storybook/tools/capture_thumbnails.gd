@@ -5,6 +5,7 @@ extends SceneTree
 
 const DEFAULT_SIZE: Vector2i = Vector2i(1280, 720)
 const StoryThumbnails = preload("res://addons/storybook/core/story_thumbnails.gd")
+const ViewFrame = preload("res://addons/storybook/ui/story_view_frame.gd")
 ## Seconds a story runs before its picture is taken, for layout, animations and viewport textures.
 const SETTLE_SECONDS: float = 3.0
 
@@ -18,13 +19,18 @@ func _capture_catalog() -> void:
 		push_error("Storybook thumbnails require a graphical renderer.")
 		quit(1)
 		return
+	# Like the browser, be the current scene, so stories that spawn into it get caught into the preview.
+	var holder: Node = Node.new()
+	holder.name = &"ThumbnailCapture"
+	root.add_child(holder)
+	current_scene = holder
 	var viewport: SubViewport = SubViewport.new()
 	viewport.size = DEFAULT_SIZE
 	viewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS
-	root.add_child(viewport)
+	holder.add_child(viewport)
 	var runner: StoryRunner = StoryRunner.new()
 	runner.auto_replay = false
-	root.add_child(runner)
+	holder.add_child(runner)
 	runner.setup(viewport)
 	runner.story_instantiated.connect(func(_story: Node, definition: StoryDefinition, _first_run: bool) -> void:
 		viewport.size = definition.reference_resolution if definition.reference_resolution != Vector2i.ZERO else DEFAULT_SIZE)
@@ -44,7 +50,10 @@ func _capture_catalog() -> void:
 			continue
 		await create_timer(SETTLE_SECONDS, true, false, true).timeout
 		await RenderingServer.frame_post_draw
-		var image: Image = StoryThumbnails.capture(viewport)
+		var definition: StoryDefinition = runner.get_definition()
+		var pixelated: bool = definition.pixel_perfect == StoryDefinition.PixelPerfect.ON or (
+				definition.pixel_perfect == StoryDefinition.PixelPerfect.INHERIT and ViewFrame.project_prefers_pixel_perfect())
+		var image: Image = StoryThumbnails.capture(viewport, pixelated)
 		var error: Error = StoryThumbnails.save_cached(path, image) if image != null else ERR_CANT_ACQUIRE_RESOURCE
 		if error != OK:
 			push_error("Could not cache thumbnail for %s: %s" % [path, error_string(error)])

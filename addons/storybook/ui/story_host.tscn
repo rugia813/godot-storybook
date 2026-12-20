@@ -11,6 +11,7 @@
 [ext_resource type="Script" path="res://addons/storybook/ui/story_toolbar.gd" id="9_toolbar"]
 [ext_resource type="Script" path="res://addons/storybook/ui/story_view_frame.gd" id="10_view"]
 [ext_resource type="Script" path="res://addons/storybook/ui/story_inspector.gd" id="11_inspector"]
+[ext_resource type="Script" path="res://addons/storybook/core/story_pan_camera_2d.gd" id="12_pan"]
 
 [sub_resource type="ButtonGroup" id="ButtonGroup_speed"]
 
@@ -104,6 +105,7 @@ theme_override_constants/v_separation = 6
 
 [node name="TitleLabel" type="Label" parent="Margin/MainSplit/ContentSplit/Center/Toolbar/Row" unique_id=252580304]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 18
@@ -154,6 +156,22 @@ custom_minimum_size = Vector2(110, 0)
 layout_mode = 2
 horizontal_alignment = 2
 
+[node name="ScaleLabel" type="Label" parent="Margin/MainSplit/ContentSplit/Center/Toolbar/Row"]
+unique_name_in_owner = true
+visible = false
+modulate = Color(1, 1, 1, 0.7)
+layout_mode = 2
+tooltip_text = "Preview scale: screen pixels per design pixel"
+mouse_filter = 1
+
+[node name="PixelButton" type="Button" parent="Margin/MainSplit/ContentSplit/Center/Toolbar/Row"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+tooltip_text = "Scale the preview by whole numbers only, with sharp pixels"
+toggle_mode = true
+text = "Pixel-perfect"
+
 [node name="ResolutionOption" type="OptionButton" parent="Margin/MainSplit/ContentSplit/Center/Toolbar/Row" unique_id=1836402917]
 unique_name_in_owner = true
 visible = false
@@ -184,13 +202,26 @@ visible = false
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="Label" type="Label" parent="Margin/MainSplit/ContentSplit/Center/ScenarioRow"]
+[node name="ScenarioLabel" type="Label" parent="Margin/MainSplit/ContentSplit/Center/ScenarioRow"]
+unique_name_in_owner = true
 layout_mode = 2
 text = "Scenario"
 
 [node name="ScenarioOption" type="OptionButton" parent="Margin/MainSplit/ContentSplit/Center/ScenarioRow"]
 unique_name_in_owner = true
 layout_mode = 2
+
+[node name="PresetLabel" type="Label" parent="Margin/MainSplit/ContentSplit/Center/ScenarioRow"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+text = "Preset"
+
+[node name="PresetOption" type="OptionButton" parent="Margin/MainSplit/ContentSplit/Center/ScenarioRow"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+tooltip_text = "Replay the story with a named set of param values"
 
 [node name="ViewArea" type="Control" parent="Margin/MainSplit/ContentSplit/Center" unique_id=19722264]
 unique_name_in_owner = true
@@ -218,6 +249,11 @@ render_target_update_mode = 4
 unique_name_in_owner = true
 current = true
 script = ExtResource("3_orbit")
+
+[node name="PanCamera" type="Camera2D" parent="Margin/MainSplit/ContentSplit/Center/ViewArea/ViewportContainer/StoryViewport"]
+unique_name_in_owner = true
+enabled = false
+script = ExtResource("12_pan")
 
 [node name="Home" parent="Margin/MainSplit/ContentSplit/Center/ViewArea" unique_id=11103394 instance=ExtResource("5_home")]
 unique_name_in_owner = true
@@ -280,6 +316,7 @@ theme_override_font_sizes/font_size = 12
 autowrap_mode = 3
 
 [node name="ParamsHeader" type="Label" parent="Margin/MainSplit/ContentSplit/Inspector/Scroll/Column" unique_id=1526365720]
+unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 16
 text = "Params"
@@ -289,6 +326,13 @@ unique_name_in_owner = true
 layout_mode = 2
 theme_override_constants/separation = 4
 script = ExtResource("4_params")
+
+[node name="CopyValuesButton" type="Button" parent="Margin/MainSplit/ContentSplit/Inspector/Scroll/Column"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 0
+tooltip_text = "Copy every param's current value as a StoryPreset values dictionary"
+text = "Copy values as preset"
 
 [node name="HSeparator" type="HSeparator" parent="Margin/MainSplit/ContentSplit/Inspector/Scroll/Column" unique_id=1135176115]
 layout_mode = 2

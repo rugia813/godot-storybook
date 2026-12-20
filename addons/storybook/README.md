@@ -1,12 +1,32 @@
 # Authoring stories
 
-Open `res://addons/storybook/ui/story_host.tscn` and press F6 to run the browser.
+Open `res://addons/storybook/ui/story_host.tscn` and press F6 to run the browser, or pass `-- --story <path or uid>` to open one story directly.
 
-1. Save a 2D, 3D, or UI scene as `res://stories/<group>/<name>.story.tscn`. Add a `StoryDefinition` node directly under its root. The scene keeps its own root and script.
-2. Set any editable properties, action buttons, alternate scenarios, reference resolution, or 3D orbit camera on the definition.
+1. Save a 2D, 3D, or UI scene as `res://stories/<group>/<name>.story.tscn`. Add a `StoryDefinition` node directly under its root. The scene keeps its own root and script. The definition shows editor warnings for params, actions and presets that point at nothing.
+2. Fill in the definition:
+   - **Params**: values the inspector edits, on a node of the story (`target_node`, `property`) or on a resource (`target_resource`). The widget comes from the property's own type and hints (numbers, ranges, enums, flags, bool, text, vectors, rects, colours). Edits of a `.tres` file can be saved back to it; node edits last for the session and survive replays. Each changed row gets a reset button.
+   - **Actions**: buttons that call a method on a node of the story. A returned String is shown under them.
+   - **Presets**: named sets of param values (`StoryPreset`), offered in the preset picker; choosing one replays the story with them. Give the params presets use a `key`. "Copy values as preset" copies the current values in the form `values` takes.
+   - **Scenarios**: other story scenes listed under this one catalog entry.
+   - **Reference resolution** and **pixel perfect** for 2D and UI stories (below), and the **preview camera**.
 3. Storybook refreshes the thumbnail each time you open the story and writes it to the Git-ignored `addons/storybook/.thumbnails/` folder in a writable project.
 
 Set `storybook/stories_root` in `project.godot` to choose a different catalog folder.
+
+## Presets, scenarios, galleries or separate stories?
+
+- **Presets**: the same scene with different values ("low HP", "boss phase 2").
+- **Scenarios**: different scenes under one catalog entry (variants that differ in structure).
+- **A gallery** (`StoryGallery` with `StoryGalleryCell`s): several cases side by side in one view.
+- **Separate story files**: unrelated subjects.
+
+## 2D, UI and pixel art
+
+The preview keeps a 2D or UI story at its design resolution, letterboxed: the definition's `reference_resolution`, or the size chosen in the toolbar's resolution menu ("Project" is the project's window size).
+
+**Pixel perfect** renders the story at exactly its design resolution and scales it up by a whole number with nearest filtering, so every pixel is the same size and sharp. A definition can force it on or off; otherwise the toolbar's Pixel-perfect toggle decides, and it starts on when the project uses integer stretch or nearest texture filtering. A pixel-perfect story without a reference resolution uses the project's window size. If the window is too small for 1×, the preview shrinks smoothly and the toolbar says "downscaled".
+
+**Preview camera**: `SCENE` uses the story's own camera. `PAN_2D` adds a pan-and-zoom camera (right or middle drag, wheel, F to refocus; whole zoom steps and whole-pixel positions when pixel-perfect), framed on `focus_point_2d` at `focus_zoom`. `ORBIT_3D` adds an orbit camera for 3D (right drag orbits, middle drag pans, wheel zooms, F refocuses), framed by the 3D focus fields.
 
 ## What a story may do
 

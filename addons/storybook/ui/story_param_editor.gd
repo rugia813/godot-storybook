@@ -1,15 +1,28 @@
 extends VBoxContainer
 ## Builds one labelled widget per StoryParam from the target property's own type and hints, and
-## reports edits through value_changed. The host owns what happens to the value.
+## reports edits through value_changed. A changed row gets a highlighted label and a reset button. The host
+## owns what happens to the value.
 
-## A widget was edited; index is the param's position in StoryScene.params.
+## A widget was edited; index is the param's position in the definition's params.
 signal value_changed(index: int, value: Variant)
+## The reset button of a changed row was pressed.
+signal reset_requested(index: int)
 
 const CHANGED_COLOR: Color = Color(1.0, 0.82, 0.4)
 const ABSOLUTE_LIMIT: float = 1.0e9
 const DEFAULT_FLOAT_STEP: float = 0.01
+const MULTILINE_HEIGHT: float = 84.0
+const SPIN_WITH_SLIDER_WIDTH: float = 104.0
+## Vector and rect types: component count, whether components are integers, and their labels.
+const COMPOSITE_TYPES: Dictionary = {
+	TYPE_VECTOR2: [2, false, "xy"], TYPE_VECTOR2I: [2, true, "xy"],
+	TYPE_VECTOR3: [3, false, "xyz"], TYPE_VECTOR3I: [3, true, "xyz"],
+	TYPE_VECTOR4: [4, false, "xyzw"], TYPE_VECTOR4I: [4, true, "xyzw"],
+	TYPE_RECT2: [4, false, "xywh"], TYPE_RECT2I: [4, true, "xywh"],
+}
 
 var _labels: Array[Label] = []
+var _resets: Array[Button] = []
 
 
 ## Rebuilds the widgets. overrides maps param index to the session value shown instead of the live one.
@@ -21,28 +34,43 @@ func build(story_root: Node, params: Array[StoryParam], overrides: Dictionary) -
 
 func clear() -> void:
 	_labels.clear()
+	_resets.clear()
 	for child: Node in get_children():
 		remove_child(child)
 		child.queue_free()
 
 
-## Highlights the label of a param whose value differs from the story's authored one.
+## Highlights the label of a param whose value differs from the story's authored one, and shows its reset.
 func set_row_changed(index: int, changed: bool) -> void:
 	if index >= 0 and index < _labels.size() and _labels[index] != null:
 		_labels[index].self_modulate = CHANGED_COLOR if changed else Color.WHITE
+		_resets[index].visible = changed
 
 
 func _add_row(index: int, param: StoryParam, story_root: Node, overrides: Dictionary) -> void:
 	if param == null:
 		_labels.append(null)
+		_resets.append(null)
 		return
 	var target: Object = param.resolve_target(story_root)
 	var info: Dictionary = param.get_property_info(target)
+	var header: HBoxContainer = HBoxContainer.new()
 	var label: Label = Label.new()
 	label.text = param.get_display_label() + ("  [.tres]" if param.is_saveable() else "")
 	label.tooltip_text = _describe_destination(param)
+	label.mouse_filter = Control.MOUSE_FILTER_PASS
+	label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	header.add_child(label)
+	var reset: Button = Button.new()
+	reset.text = "↺"
+	reset.flat = true
+	reset.visible = false
+	reset.tooltip_text = "Reset to the authored value" if param.target_resource == null else "Reset to the value on disk"
+	reset.pressed.connect(reset_requested.emit.bind(index))
+	header.add_child(reset)
 	_labels.append(label)
-	add_child(label)
+	_resets.append(reset)
+	add_child(header)
 	var control: Control
 	if target == null:
 		control = _make_read_only("target not found")
@@ -64,17 +92,20 @@ func _describe_destination(param: StoryParam) -> String:
 
 func _make_widget(index: int, info: Dictionary, value: Variant) -> Control:
 	var type: int = info["type"]
-	if info["hint"] == PROPERTY_HINT_ENUM and (type == TYPE_INT or type == TYPE_STRING):
+	var hint: int = info["hint"]
+	if hint == PROPERTY_HINT_ENUM and (type == TYPE_INT or type == TYPE_STRING):
 		return _make_enum(index, info, value)
+	if hint == PROPERTY_HINT_FLAGS and type == TYPE_INT:
+		return _make_flags(index, info, value)
+	if COMPOSITE_TYPES.has(type):
+		return _make_composite(index, info, value, type)
 	match type:
 		TYPE_BOOL:
 			return _make_bool(index, value)
 		TYPE_INT, TYPE_FLOAT:
 			return _make_number(index, info, value)
-		TYPE_VECTOR2:
-			return _make_vector(index, info, value, 2)
-		TYPE_VECTOR3:
-			return _make_vector(index, info, value, 3)
+		TYPE_STRING, TYPE_STRING_NAME:
+			return _make_text(index, value, type == TYPE_STRING_NAME, hint == PROPERTY_HINT_MULTILINE_TEXT)
 		TYPE_COLOR:
 			return _make_color(index, value)
 	return _make_read_only("%s is not editable here: %s" % [type_string(type), str(value)])
@@ -94,6 +125,21 @@ func _make_bool(index: int, value: bool) -> Control:
 	box.button_pressed = value
 	box.toggled.connect(func(on: bool) -> void: value_changed.emit(index, on))
 	return box
+
+
+func _make_text(index: int, value: Variant, is_name: bool, multiline: bool) -> Control:
+	if multiline:
+		var area: TextEdit = TextEdit.new()
+		area.text = str(value)
+		area.custom_minimum_size = Vector2(0.0, MULTILINE_HEIGHT)
+		area.wrap_mode = TextEdit.LINE_WRAPPING_BOUNDARY
+		area.text_changed.connect(func() -> void: value_changed.emit(index, area.text))
+		return area
+	var line: LineEdit = LineEdit.new()
+	line.text = str(value)
+	line.text_changed.connect(func(text: String) -> void:
+		value_changed.emit(index, StringName(text) if is_name else text))
+	return line
 
 
 func _make_enum(index: int, info: Dictionary, value: Variant) -> Control:
@@ -123,6 +169,32 @@ func _find_item_by_text(options: OptionButton, text: String) -> int:
 	return -1
 
 
+## One checkbox per flag of a PROPERTY_HINT_FLAGS int ("A,B,C" or "A:1,B:4").
+func _make_flags(index: int, info: Dictionary, value: Variant) -> Control:
+	var column: VBoxContainer = VBoxContainer.new()
+	var boxes: Array[CheckBox] = []
+	var bits: Array[int] = []
+	var next_bit: int = 1
+	for entry: String in String(info["hint_string"]).split(",", false):
+		var parts: PackedStringArray = entry.rsplit(":", true, 1)
+		var bit: int = parts[1].to_int() if parts.size() == 2 and parts[1].is_valid_int() else next_bit
+		next_bit = bit << 1
+		var box: CheckBox = CheckBox.new()
+		box.text = parts[0]
+		box.button_pressed = (int(value) & bit) != 0
+		boxes.append(box)
+		bits.append(bit)
+		column.add_child(box)
+	for box: CheckBox in boxes:
+		box.toggled.connect(func(_on: bool) -> void:
+			var flags: int = 0
+			for i: int in boxes.size():
+				if boxes[i].button_pressed:
+					flags |= bits[i]
+			value_changed.emit(index, flags))
+	return column
+
+
 func _make_number(index: int, info: Dictionary, value: Variant) -> Control:
 	var is_int: bool = info["type"] == TYPE_INT
 	var range_info: Dictionary = _parse_range(info, is_int)
@@ -142,6 +214,8 @@ func _make_number(index: int, info: Dictionary, value: Variant) -> Control:
 			spin.set_value_no_signal(number)
 			value_changed.emit(index, int(number) if is_int else number))
 		row.add_child(slider)
+		# Next to a slider the spin box keeps room for its value and suffix.
+		spin.custom_minimum_size.x = SPIN_WITH_SLIDER_WIDTH
 	else:
 		spin.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	spin.value_changed.connect(func(number: float) -> void:
@@ -152,26 +226,66 @@ func _make_number(index: int, info: Dictionary, value: Variant) -> Control:
 	return row
 
 
-func _make_vector(index: int, info: Dictionary, value: Variant, components: int) -> Control:
-	var range_info: Dictionary = _parse_range(info, false)
+## Vectors and rects: one spin box per component.
+func _make_composite(index: int, info: Dictionary, value: Variant, type: int) -> Control:
+	var spec: Array = COMPOSITE_TYPES[type]
+	var count: int = spec[0]
+	var is_int: bool = spec[1]
+	var names: String = spec[2]
+	var range_info: Dictionary = _parse_range(info, is_int)
 	range_info["min"] = -ABSOLUTE_LIMIT
 	range_info["max"] = ABSOLUTE_LIMIT
 	range_info["greater"] = true
 	range_info["less"] = true
+	var components: Array[float] = _split_components(value, type)
 	var row: HBoxContainer = HBoxContainer.new()
 	var spins: Array[SpinBox] = []
-	for axis: int in components:
+	for axis: int in count:
 		var spin: SpinBox = _make_spin(range_info)
 		spin.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		spin.value = value[axis]
-		spin.prefix = "xyz"[axis]
+		spin.value = components[axis]
+		spin.prefix = names[axis]
 		spins.append(spin)
 		row.add_child(spin)
 	for spin: SpinBox in spins:
 		spin.value_changed.connect(func(_number: float) -> void:
-			value_changed.emit(index, Vector2(spins[0].value, spins[1].value) if components == 2
-					else Vector3(spins[0].value, spins[1].value, spins[2].value)))
+			var values: Array[float] = []
+			for each: SpinBox in spins:
+				values.append(each.value)
+			value_changed.emit(index, _join_components(values, type)))
 	return row
+
+
+func _split_components(value: Variant, type: int) -> Array[float]:
+	var components: Array[float] = []
+	match type:
+		TYPE_RECT2, TYPE_RECT2I:
+			components.assign([value.position.x, value.position.y, value.size.x, value.size.y])
+		_:
+			for axis: int in COMPOSITE_TYPES[type][0]:
+				components.append(float(value[axis]))
+	return components
+
+
+func _join_components(c: Array[float], type: int) -> Variant:
+	match type:
+		TYPE_VECTOR2:
+			return Vector2(c[0], c[1])
+		TYPE_VECTOR2I:
+			return Vector2i(roundi(c[0]), roundi(c[1]))
+		TYPE_VECTOR3:
+			return Vector3(c[0], c[1], c[2])
+		TYPE_VECTOR3I:
+			return Vector3i(roundi(c[0]), roundi(c[1]), roundi(c[2]))
+		TYPE_VECTOR4:
+			return Vector4(c[0], c[1], c[2], c[3])
+		TYPE_VECTOR4I:
+			return Vector4i(roundi(c[0]), roundi(c[1]), roundi(c[2]), roundi(c[3]))
+		TYPE_RECT2:
+			return Rect2(c[0], c[1], c[2], c[3])
+		TYPE_RECT2I:
+			return Rect2i(roundi(c[0]), roundi(c[1]), roundi(c[2]), roundi(c[3]))
+	return null
 
 
 func _make_color(index: int, value: Color) -> Control:

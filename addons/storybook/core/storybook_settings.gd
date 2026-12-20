@@ -10,6 +10,8 @@ var auto_replay: bool = true
 var inspector_collapsed: bool = false
 ## Resolution chosen in the toolbar for 2D stories; zero uses each story's own.
 var resolution_override: Vector2i = Vector2i.ZERO
+## Pixel-perfect toggle: -1 follows the project (integer stretch or nearest filtering), 0 off, 1 on.
+var pixel_perfect: int = -1
 ## Story titles that differ from their file names: path to title (StoryCatalog.apply_titles).
 var titles: Dictionary = {}
 ## File the settings are read from and written to.
@@ -26,6 +28,7 @@ func load_file() -> void:
 	inspector_collapsed = config.get_value(SECTION, "inspector_collapsed", inspector_collapsed)
 	resolution_override = config.get_value(SECTION, "ui_resolution", resolution_override)
 	titles = config.get_value(SECTION, "titles", titles)
+	pixel_perfect = config.get_value(SECTION, "pixel_perfect", pixel_perfect)
 
 
 func save_file() -> Error:
@@ -35,4 +38,5 @@ func save_file() -> Error:
 	config.set_value(SECTION, "inspector_collapsed", inspector_collapsed)
 	config.set_value(SECTION, "ui_resolution", resolution_override)
 	config.set_value(SECTION, "titles", titles)
+	config.set_value(SECTION, "pixel_perfect", pixel_perfect)
 	return config.save(path)

@@ -5,6 +5,7 @@ extends RefCounted
 const HOST_SCENE: String = "res://addons/storybook/ui/story_host.tscn"
 const COURSE: String = "res://stories/gameplay/obstacle_course.story.tscn"
 const SPAWNER: String = "res://tests/fixtures/spawner_2d.story.tscn"
+const TURRET: String = "res://stories/gameplay/pixel_turret.story.tscn"
 const LOW: String = "res://stories/interface/battery/low_charge.story.tscn"
 
 
@@ -16,6 +17,7 @@ func run(t: SceneTree) -> void:
 	await _test_focus(t, host)
 	await _test_pause_follows_tree(t, host)
 	_test_home_has_no_inspector(t, host)
+	await _test_presets_and_view(t, host)
 	host.queue_free()
 	await t.frames(1)
 	await _test_titles(t)
@@ -109,3 +111,36 @@ func _test_titles(t: SceneTree) -> void:
 	host.queue_free()
 	await t.frames(1)
 	ProjectSettings.set_setting(StoryCatalog.SETTING_STORIES_ROOT, previous_root)
+
+
+func _test_presets_and_view(t: SceneTree, host: StoryHost) -> void:
+	host.load_story(TURRET)
+	while host.is_loading_story():
+		await t.process_frame
+	await t.frames(2)
+	var preset_option: OptionButton = host.get_node("%PresetOption")
+	t.check(preset_option.is_visible_in_tree(), "preset picker shown for a story with presets")
+	t.check_eq(preset_option.item_count, 3, "authored values plus two presets")
+	var before: Node = host.get_story_instance()
+	preset_option.select(1)
+	preset_option.item_selected.emit(1)
+	await t.frames(1)
+	t.check(host.get_story_instance() != before, "choosing a preset replays")
+	t.check_eq(host.get_story_instance().get(&"bullet_speed"), 240.0, "the replay has the preset's values")
+	host.reset_param(1)
+	await t.frames(1)
+	t.check_eq(host.get_story_instance().get(&"bullet_speed"), 120.0, "reset puts one param back")
+	t.check_eq(host.get_story_instance().get(&"fire_interval"), 0.1, "other preset values stay")
+	t.check_eq(host.copy_param_values().get(&"fire_interval"), 0.1, "copy returns the current values")
+	var pixel_button: Button = host.get_node("%PixelButton")
+	t.check(pixel_button.button_pressed and pixel_button.disabled, "pixel-perfect fixed on by the story")
+	host.load_story(COURSE)
+	while host.is_loading_story():
+		await t.process_frame
+	await t.frames(1)
+	t.check(not preset_option.is_visible_in_tree(), "no preset picker for a story without presets")
+	t.check(not pixel_button.disabled, "pixel-perfect follows the toolbar for INHERIT stories")
+	var was: bool = pixel_button.button_pressed
+	host.set_pixel_perfect(not was)
+	t.check_eq(pixel_button.button_pressed, not was, "toggle applies")
+	host.set_pixel_perfect(was)

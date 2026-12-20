@@ -1,7 +1,7 @@
 extends SceneTree
 ## Opens the story browser on one story and saves a screenshot of the whole window. Needs a graphical
 ## renderer. Usage: godot --path . -s res://tests/tools/shoot.gd -- --story <res path> --shot <absolute png path>
-## [--wait <seconds>]. Only uses StoryHost's public API, so it works across the redesign.
+## [--wait <seconds>] [--size <width>x<height>]. Only uses StoryHost's public API, so it works across the redesign.
 
 const HOST_SCENE: String = "res://addons/storybook/ui/story_host.tscn"
 
@@ -15,7 +15,9 @@ func _shoot() -> void:
 	var story: String = _arg(args, "--story")
 	var shot: String = _arg(args, "--shot")
 	var wait: float = float(_arg(args, "--wait", "1.0"))
-	root.size = Vector2i(1600, 900)
+	var window: PackedStringArray = _arg(args, "--size", "1600x900").split("x")
+	root.size = Vector2i(int(window[0]), int(window[1]))
+	DisplayServer.window_set_size(root.size)
 	change_scene_to_file(HOST_SCENE)
 	await scene_changed
 	var host: StoryHost = current_scene as StoryHost

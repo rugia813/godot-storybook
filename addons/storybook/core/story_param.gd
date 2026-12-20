@@ -1,3 +1,4 @@
+@tool
 class_name StoryParam
 extends Resource
 ## One value the story browser can edit. Targets either a node inside the story (relative to the
@@ -6,6 +7,9 @@ extends Resource
 
 ## Name shown next to the widget; empty uses the property name.
 @export var label: String = ""
+## Name presets use for this param. Empty uses "<target_node>:<property>" (or "<resource path>:<property>"),
+## so set one for params that presets refer to.
+@export var key: StringName = &""
 ## Node to edit, relative to the StoryScene root. Ignored when target_resource is set.
 @export var target_node: NodePath = NodePath()
 ## Resource to edit instead of a node. Only external .tres files can be saved back to disk.
@@ -31,6 +35,27 @@ func is_saveable() -> bool:
 		return false
 	var path: String = target_resource.resource_path
 	return path.ends_with(".tres") and not path.contains("::")
+
+
+## The name presets and the browser's session values use for this param.
+func get_key() -> StringName:
+	if not key.is_empty():
+		return key
+	if target_resource != null:
+		return StringName("%s:%s" % [target_resource.resource_path, property])
+	return StringName("%s:%s" % [target_node, property])
+
+
+## What is wrong with this param in the scene under `story_root`, or "".
+func describe_problem(story_root: Node) -> String:
+	if property.is_empty():
+		return "no property set."
+	if target_resource == null and story_root.get_node_or_null(target_node) == null:
+		return "no node at '%s'." % target_node
+	var target: Object = resolve_target(story_root)
+	if target != null and get_property_info(target).is_empty():
+		return "%s has no property '%s'." % [target.get_class(), property]
+	return ""
 
 
 func get_display_label() -> String:

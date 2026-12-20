@@ -53,7 +53,7 @@ func run(t: SceneTree) -> void:
 
 	runner.close()
 	await t.frames(2)
-	t.check_eq(viewport.get_child_count(), 1, "close frees the story and its spawned nodes")
+	t.check_eq(viewport.get_child_count(), 2, "close frees the story and its spawned nodes")
 	host.queue_free()
 	t.current_scene = null
 	await t.frames(1)

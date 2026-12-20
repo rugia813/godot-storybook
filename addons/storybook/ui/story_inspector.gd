@@ -7,6 +7,10 @@ signal param_changed(index: int, value: Variant)
 ## An action button was pressed; index is the action's position in the definition's actions.
 signal action_pressed(index: int)
 signal save_pressed
+## The reset button of a changed param row was pressed.
+signal param_reset(index: int)
+## "Copy values as preset" was pressed.
+signal copy_values_pressed
 
 const StoryActionList = preload("res://addons/storybook/ui/story_action_list.gd")
 const StoryParamEditor = preload("res://addons/storybook/ui/story_param_editor.gd")
@@ -15,7 +19,9 @@ const StoryParamEditor = preload("res://addons/storybook/ui/story_param_editor.g
 @onready var _actions_header: Label = $Scroll/Column/ActionsHeader
 @onready var _action_list: StoryActionList = %ActionList
 @onready var _action_output: Label = %ActionOutput
+@onready var _params_header: Label = %ParamsHeader
 @onready var _param_editor: StoryParamEditor = %ParamEditor
+@onready var _copy_values_button: Button = %CopyValuesButton
 @onready var _dirty_label: Label = %DirtyLabel
 @onready var _save_button: Button = %SaveButton
 @onready var _result_label: Label = %ResultLabel
@@ -23,6 +29,8 @@ const StoryParamEditor = preload("res://addons/storybook/ui/story_param_editor.g
 
 func _ready() -> void:
 	_param_editor.value_changed.connect(param_changed.emit)
+	_param_editor.reset_requested.connect(param_reset.emit)
+	_copy_values_button.pressed.connect(copy_values_pressed.emit)
 	_action_list.action_pressed.connect(action_pressed.emit)
 	_save_button.pressed.connect(save_pressed.emit)
 
@@ -32,6 +40,8 @@ func _ready() -> void:
 func show_story(story: Node, definition: StoryDefinition, overrides: Dictionary) -> void:
 	_description_label.text = definition.description
 	_param_editor.build(story, definition.params, overrides)
+	_params_header.visible = not definition.params.is_empty()
+	_copy_values_button.visible = not definition.params.is_empty()
 	_action_list.build(definition.actions)
 	_actions_header.visible = _action_list.visible
 
@@ -39,6 +49,8 @@ func show_story(story: Node, definition: StoryDefinition, overrides: Dictionary)
 func clear() -> void:
 	_description_label.text = ""
 	_param_editor.clear()
+	_params_header.visible = false
+	_copy_values_button.visible = false
 	_action_list.clear()
 	_actions_header.visible = false
 	show_action_output("")

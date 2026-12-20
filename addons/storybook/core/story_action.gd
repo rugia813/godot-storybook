@@ -1,3 +1,4 @@
+@tool
 class_name StoryAction
 extends Resource
 ## One button the story browser lists in its inspector. Pressing it calls a method on a node inside

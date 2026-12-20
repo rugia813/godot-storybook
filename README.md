@@ -23,7 +23,7 @@ See [Authoring stories](addons/storybook/README.md) to add your own scenes.
 
 ## Running stories from your own tools
 
-`StoryRunner` (`addons/storybook/core/story_runner.gd`) loads and runs stories in a SubViewport you give it, with no browser UI. `addons/storybook/tools/capture_thumbnails.gd` is an example.
+`StoryRunner` (`addons/storybook/core/story_runner.gd`) loads and runs stories in a SubViewport you give it, with no browser UI. Put the viewport and the runner under a node that is the tree's current scene, as the browser does, so stories that spawn into the current scene get their nodes caught into the preview. `addons/storybook/tools/capture_thumbnails.gd` is an example.
 
 ## Developing the addon
 

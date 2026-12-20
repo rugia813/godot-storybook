@@ -10,7 +10,7 @@ func run(t: SceneTree) -> void:
 	t.check(definition != null, "3D legacy root gets a definition")
 	t.check_eq(definition.get_title(), "Legacy 3D root", "3D title")
 	t.check_eq(definition.duration, 5.0, "3D duration")
-	t.check(definition.use_orbit_camera, "3D legacy root uses the orbit camera")
+	t.check_eq(definition.get_preview_camera(), StoryDefinition.PreviewCamera.ORBIT_3D, "3D legacy root uses the orbit camera")
 	t.check_eq(definition.focus_distance, 4.0, "3D focus distance")
 	t.check_eq(definition.params.size(), 1, "3D params carried")
 	t.check(LegacyStoryRoots.ensure_definition(legacy_3d) == definition, "second call returns the same definition")
@@ -21,7 +21,7 @@ func run(t: SceneTree) -> void:
 	definition = LegacyStoryRoots.ensure_definition(legacy_ui)
 	t.check_eq(definition.reference_resolution, Vector2i(1920, 1080), "UI default resolution kept")
 	t.check_eq(definition.scenarios.size(), 2, "UI scenarios carried")
-	t.check(not definition.use_orbit_camera, "UI root has no orbit camera")
+	t.check_eq(definition.get_preview_camera(), StoryDefinition.PreviewCamera.SCENE, "UI root uses its own camera")
 	legacy_ui.free()
 
 	var course: Node = load("res://stories/gameplay/obstacle_course.story.tscn").instantiate()

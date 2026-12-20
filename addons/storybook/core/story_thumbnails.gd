@@ -15,12 +15,18 @@ static func load_texture(story_path: String) -> Texture2D:
 	return ImageTexture.create_from_image(image)
 
 
-static func capture(viewport: SubViewport) -> Image:
+## The viewport's picture scaled to THUMBNAIL_WIDTH. `pixelated` scales by whole numbers with nearest
+## filtering where it can (pixel art stays sharp), then fits the width.
+static func capture(viewport: SubViewport, pixelated: bool = false) -> Image:
 	var image: Image = viewport.get_texture().get_image()
 	if image == null or image.is_empty():
 		return null
+	if pixelated:
+		var whole: int = maxi(1, floori(float(THUMBNAIL_WIDTH) / image.get_width()))
+		image.resize(image.get_width() * whole, image.get_height() * whole, Image.INTERPOLATE_NEAREST)
 	var height: int = roundi(float(image.get_height()) * THUMBNAIL_WIDTH / image.get_width())
-	image.resize(THUMBNAIL_WIDTH, maxi(height, 1), Image.INTERPOLATE_LANCZOS)
+	if image.get_width() != THUMBNAIL_WIDTH:
+		image.resize(THUMBNAIL_WIDTH, maxi(height, 1), Image.INTERPOLATE_NEAREST if pixelated else Image.INTERPOLATE_LANCZOS)
 	return image
 
 

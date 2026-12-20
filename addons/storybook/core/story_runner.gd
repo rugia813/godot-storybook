@@ -27,6 +27,7 @@ var auto_replay: bool = true
 
 var _viewport: SubViewport
 var _orbit_camera: StoryOrbitCamera
+var _pan_camera: StoryPanCamera2D
 var _path: String = ""
 var _packed: PackedScene
 var _scenarios: Array[PackedScene] = []
@@ -45,13 +46,22 @@ func _init() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 
 
-## Sets the viewport stories run in, and the orbit camera inside it (one is created when null).
-func setup(viewport: SubViewport, orbit_camera: StoryOrbitCamera = null) -> void:
+## Sets the viewport stories run in, and the preview cameras inside it (created when null).
+func setup(viewport: SubViewport, orbit_camera: StoryOrbitCamera = null, pan_camera: StoryPanCamera2D = null) -> void:
 	_viewport = viewport
 	_orbit_camera = orbit_camera
 	if _orbit_camera == null:
 		_orbit_camera = StoryOrbitCamera.new()
 		_viewport.add_child(_orbit_camera)
+	_pan_camera = pan_camera
+	if _pan_camera == null:
+		_pan_camera = StoryPanCamera2D.new()
+		_viewport.add_child(_pan_camera)
+
+
+## The 2D pan camera (set integer_zoom on it for pixel-perfect previews).
+func get_pan_camera() -> StoryPanCamera2D:
+	return _pan_camera
 
 
 func _exit_tree() -> void:
@@ -261,20 +271,27 @@ func _fail(reason: String) -> void:
 	failed.emit(_path, reason)
 
 
-## Frames the orbit camera before the story enters, when the definition asks for it. A story camera
-## made current later takes over.
+## Frames the preview camera the definition asks for before the story enters (only on a first run, so a
+## replay keeps the view). For the 3D orbit camera, a story camera made current later takes over.
 func _prepare_camera(frame_view: bool) -> void:
-	if not _definition.use_orbit_camera:
-		if _orbit_camera.current:
-			_orbit_camera.clear_current(false)
-		return
-	if frame_view:
-		_orbit_camera.frame(_definition.focus_point, _definition.focus_distance,
-				_definition.focus_pitch_degrees, _definition.focus_yaw_degrees)
-	_orbit_camera.make_current()
-
-
-## A story without the orbit camera keeps camera input to itself.
-func _settle_camera() -> void:
-	if not _definition.use_orbit_camera and _viewport.get_camera_3d() == _orbit_camera:
+	var mode: StoryDefinition.PreviewCamera = _definition.get_preview_camera()
+	if mode == StoryDefinition.PreviewCamera.ORBIT_3D:
+		if frame_view:
+			_orbit_camera.frame(_definition.focus_point, _definition.focus_distance,
+					_definition.focus_pitch_degrees, _definition.focus_yaw_degrees)
+		_orbit_camera.make_current()
+	elif _orbit_camera.current:
 		_orbit_camera.clear_current(false)
+	_pan_camera.enabled = mode == StoryDefinition.PreviewCamera.PAN_2D
+	if _pan_camera.enabled and frame_view:
+		_pan_camera.frame(_definition.focus_point_2d, _definition.focus_zoom)
+
+
+## After the story entered: a story without the orbit camera keeps camera input to itself, and the pan
+## camera wins over the story's own 2D camera.
+func _settle_camera() -> void:
+	var mode: StoryDefinition.PreviewCamera = _definition.get_preview_camera()
+	if mode != StoryDefinition.PreviewCamera.ORBIT_3D and _viewport.get_camera_3d() == _orbit_camera:
+		_orbit_camera.clear_current(false)
+	if mode == StoryDefinition.PreviewCamera.PAN_2D:
+		_pan_camera.make_current()

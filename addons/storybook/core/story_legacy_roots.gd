@@ -16,7 +16,7 @@ static func ensure_definition(root: Node) -> StoryDefinition:
 	if root is StoryScene:
 		var scene: StoryScene = root
 		definition = _make(scene.title, scene.description, scene.duration, scene.params, scene.actions)
-		definition.use_orbit_camera = true
+		definition.preview_camera = StoryDefinition.PreviewCamera.ORBIT_3D
 		definition.focus_point = scene.focus_point
 		definition.focus_distance = scene.focus_distance
 		definition.focus_pitch_degrees = scene.focus_pitch_degrees

@@ -51,7 +51,7 @@ func _ready() -> void:
 	_runner.name = &"StoryRunner"
 	_runner.auto_replay = _settings.auto_replay
 	add_child(_runner)
-	_runner.setup(_view.get_story_viewport(), _view.get_orbit_camera())
+	_runner.setup(_view.get_story_viewport(), _view.get_orbit_camera(), _view.get_pan_camera())
 	_runner.story_instantiated.connect(_on_story_instantiated)
 	_runner.story_started.connect(_on_story_started)
 	_runner.scenarios_found.connect(_toolbar.show_scenarios)
@@ -70,15 +70,21 @@ func _ready() -> void:
 	_toolbar.sound_toggled.connect(_set_sound_enabled)
 	_toolbar.report_pressed.connect(_on_report_pressed)
 	_toolbar.scenario_chosen.connect(_runner.select_scenario)
+	_toolbar.preset_chosen.connect(apply_preset)
+	_toolbar.pixel_perfect_toggled.connect(set_pixel_perfect)
+	_view.scale_changed.connect(_toolbar.set_view_scale)
 	_inspector.param_changed.connect(set_param_value)
 	_inspector.action_pressed.connect(run_action)
 	_inspector.save_pressed.connect(save_dirty)
+	_inspector.param_reset.connect(reset_param)
+	_inspector.copy_values_pressed.connect(copy_param_values)
 	_session.dirty_changed.connect(_on_dirty_changed)
 	_set_sound_enabled(false)
 	_toolbar.set_paused(_playback.is_paused())
 	_toolbar.set_auto_replay(_settings.auto_replay)
 	_toolbar.set_inspector_open(not _settings.inspector_collapsed)
 	_view.resolution_override = _settings.resolution_override
+	_view.pixel_perfect_default = ViewFrame.project_prefers_pixel_perfect() if _settings.pixel_perfect < 0 else _settings.pixel_perfect == 1
 	_toolbar.set_resolution_items(ViewFrame.get_resolution_labels(), ViewFrame.get_resolution_item(_settings.resolution_override))
 	_inspector.set_dirty_lines(_session.get_dirty_lines())
 	refresh_catalog()
@@ -117,6 +123,7 @@ func load_story(path: String) -> void:
 	_session.end()
 	_inspector.clear()
 	_toolbar.hide_scenarios()
+	_toolbar.show_presets([])
 	_home.visible = false
 	_view.show_preview(true)
 	_set_story_controls_visible(true)
@@ -135,9 +142,10 @@ func show_home() -> void:
 	_session.end()
 	_inspector.clear()
 	_toolbar.hide_scenarios()
+	_toolbar.show_presets([])
 	_sidebar.select("")
 	_view.clear_story()
-	_toolbar.set_resolution_visible(false)
+	_toolbar.set_view_controls_visible(false)
 	_toolbar.set_title("Home")
 	_toolbar.clear_elapsed()
 	_toolbar.set_replay_enabled(false)
@@ -170,15 +178,61 @@ func set_auto_replay(enabled: bool) -> void:
 	_save_settings()
 
 
-## Picks the design resolution of 2D and UI stories: item 0 is each story's own, then the presets.
+## Picks the design resolution of 2D and UI stories: item 0 is each story's own, 1 the project's window
+## size, then the presets.
 func set_resolution_preset(item: int) -> void:
-	if item < 0 or item > ViewFrame.RESOLUTION_PRESETS.size():
+	if item < 0 or item >= ViewFrame.FIXED_ITEMS + ViewFrame.RESOLUTION_PRESETS.size():
 		return
 	_settings.resolution_override = ViewFrame.get_resolution_size(item)
 	_view.resolution_override = _settings.resolution_override
 	_toolbar.select_resolution(item)
 	_view.apply_view_mode()
 	_save_settings()
+
+
+## Turns integer-only scaling on or off for stories whose definition leaves it to the toolbar.
+func set_pixel_perfect(enabled: bool) -> void:
+	_settings.pixel_perfect = int(enabled)
+	_view.pixel_perfect_default = enabled
+	_view.apply_view_mode()
+	_toolbar.set_pixel_perfect(_view.is_pixel_perfect(), _view.is_pixel_perfect_fixed())
+	_save_settings()
+
+
+## Replays the story with preset `item` of its definition (1 is the first preset); 0 goes back to the
+## authored values.
+func apply_preset(item: int) -> void:
+	var story: Node = _runner.get_instance()
+	var definition: StoryDefinition = _runner.get_definition()
+	if story == null or item < 0 or item > definition.presets.size():
+		return
+	_session.reset_all(story)
+	if item > 0 and definition.presets[item - 1] != null:
+		_session.apply_preset(story, definition.presets[item - 1])
+	_toolbar.select_preset(item)
+	replay()
+	_rebuild_inspector()
+
+
+## Puts param `index` back to its authored value (or its value on disk).
+func reset_param(index: int) -> void:
+	var story: Node = _runner.get_instance()
+	if story == null:
+		return
+	if _session.reset(story, index):
+		replay()
+	_rebuild_inspector()
+
+
+## Copies every param's current value to the clipboard as a StoryPreset values dictionary, and returns it.
+func copy_param_values() -> Dictionary:
+	var story: Node = _runner.get_instance()
+	if story == null:
+		return {}
+	var values: Dictionary = _session.get_values(story)
+	DisplayServer.clipboard_set(var_to_str(values))
+	_inspector.show_action_output("Copied %d values. Paste them into a StoryPreset's values." % values.size())
+	return values
 
 
 ## The running scene's root.
@@ -239,13 +293,18 @@ func _on_story_instantiated(story: Node, definition: StoryDefinition, first_run:
 		_session.begin(definition.params)
 	_session.apply_to(story)
 	_view.set_story(story, definition)
-	_toolbar.set_resolution_visible(_view.supports_design_size())
+	_toolbar.set_view_controls_visible(_view.supports_design_size())
+	_toolbar.set_pixel_perfect(_view.is_pixel_perfect(), _view.is_pixel_perfect_fixed())
 
 
 func _on_story_started(story: Node, definition: StoryDefinition, first_run: bool) -> void:
 	if first_run:
 		_toolbar.set_title(_runner.get_title())
 		_remember_title(_runner.get_story_path(), _runner.get_title())
+		var preset_names: PackedStringArray = []
+		for preset: StoryPreset in definition.presets:
+			preset_names.append(preset.name if preset != null else "")
+		_toolbar.show_presets(preset_names)
 		_inspector.show_story(story, definition, _session.get_overrides())
 		_refresh_row_marks()
 		_view.focus_preview()
@@ -283,6 +342,15 @@ func _remember_title(path: String, title: String) -> void:
 	_save_settings()
 	refresh_catalog()
 	_sidebar.select(path)
+
+
+## Rebuilds the param widgets from the current values (after a reset or preset changed several at once).
+func _rebuild_inspector() -> void:
+	var definition: StoryDefinition = _runner.get_definition()
+	if definition != null:
+		_inspector.show_story(_runner.get_instance(), definition, _session.get_overrides())
+		_inspector.set_dirty_lines(_session.get_dirty_lines())
+		_refresh_row_marks()
 
 
 func _refresh_row_marks() -> void:

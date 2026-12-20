@@ -1,6 +1,7 @@
 extends PanelContainer
-## The browser's toolbar and scenario row: title, replay, pause, speed, auto-replay, elapsed time,
-## resolution, inspector toggle, sound and report. It only shows state and reports presses; the host acts.
+## The browser's toolbar and variant row: title, replay, pause, speed, auto-replay, elapsed time, preview
+## scale, pixel-perfect, resolution, inspector toggle, sound, report, and the scenario and preset pickers.
+## It only shows state and reports presses; the host acts.
 
 signal replay_pressed
 signal pause_toggled(paused: bool)
@@ -12,6 +13,9 @@ signal inspector_toggled(open: bool)
 signal sound_toggled(enabled: bool)
 signal report_pressed
 signal scenario_chosen(index: int)
+## Item of the preset picker: 0 is the authored values, then the definition's presets.
+signal preset_chosen(item: int)
+signal pixel_perfect_toggled(enabled: bool)
 
 const SPEEDS: Array[float] = [0.25, 0.5, 1.0]
 const SOUND_OFF_ICON: Texture2D = preload("res://addons/storybook/ui/sound_off.svg")
@@ -30,8 +34,13 @@ var _shown_duration: float = -1.0
 @onready var _inspector_button: Button = %InspectorButton
 @onready var _sound_button: Button = %SoundButton
 @onready var _report_button: Button = %ReportButton
-@onready var _scenario_row: HBoxContainer = %ScenarioRow
+@onready var _scale_label: Label = %ScaleLabel
+@onready var _pixel_button: Button = %PixelButton
+@onready var _variant_row: HBoxContainer = %ScenarioRow
+@onready var _scenario_label: Label = %ScenarioLabel
 @onready var _scenario_option: OptionButton = %ScenarioOption
+@onready var _preset_label: Label = %PresetLabel
+@onready var _preset_option: OptionButton = %PresetOption
 
 
 func _ready() -> void:
@@ -46,6 +55,8 @@ func _ready() -> void:
 	_sound_button.toggled.connect(sound_toggled.emit)
 	_report_button.pressed.connect(report_pressed.emit)
 	_scenario_option.item_selected.connect(scenario_chosen.emit)
+	_preset_option.item_selected.connect(preset_chosen.emit)
+	_pixel_button.toggled.connect(pixel_perfect_toggled.emit)
 
 
 func set_title(text: String) -> void:
@@ -128,17 +139,62 @@ func select_resolution(item: int) -> void:
 	_resolution_option.select(item)
 
 
-func set_resolution_visible(show_menu: bool) -> void:
-	_resolution_option.visible = show_menu
+## Shows or hides the view controls of 2D and UI stories: scale, pixel-perfect and resolution.
+func set_view_controls_visible(show_controls: bool) -> void:
+	_resolution_option.visible = show_controls
+	_pixel_button.visible = show_controls
+	_scale_label.visible = show_controls and not _scale_label.text.is_empty()
+
+
+## The pixel-perfect toggle; `fixed` when the story's definition decides it.
+func set_pixel_perfect(enabled: bool, fixed: bool) -> void:
+	_pixel_button.set_pressed_no_signal(enabled)
+	_pixel_button.disabled = fixed
+	_pixel_button.tooltip_text = "Set by this story's definition" if fixed else "Scale the preview by whole numbers only, with sharp pixels"
+
+
+## Shows the preview scale; zero hides it.
+func set_view_scale(view_scale: float, integer: bool) -> void:
+	if view_scale <= 0.0:
+		_scale_label.text = ""
+	elif integer:
+		_scale_label.text = "%d×" % roundi(view_scale)
+	else:
+		_scale_label.text = "%.2f×%s" % [view_scale, " (downscaled)" if view_scale < 1.0 else ""]
+	_scale_label.visible = _resolution_option.visible and not _scale_label.text.is_empty()
 
 
 func show_scenarios(names: PackedStringArray) -> void:
-	_scenario_option.clear()
-	for scenario_name: String in names:
-		_scenario_option.add_item(scenario_name)
-	_scenario_option.select(0)
-	_scenario_row.show()
+	_fill(_scenario_option, names)
+	_scenario_label.show()
+	_scenario_option.show()
+	_variant_row.show()
 
 
 func hide_scenarios() -> void:
-	_scenario_row.hide()
+	_scenario_label.hide()
+	_scenario_option.hide()
+	_variant_row.visible = _preset_option.visible
+
+
+## Shows the preset picker with "Authored values" first; no names hides it.
+func show_presets(names: PackedStringArray) -> void:
+	var has_presets: bool = not names.is_empty()
+	if has_presets:
+		var items: PackedStringArray = ["Authored values"]
+		items.append_array(names)
+		_fill(_preset_option, items)
+	_preset_label.visible = has_presets
+	_preset_option.visible = has_presets
+	_variant_row.visible = has_presets or _scenario_option.visible
+
+
+func select_preset(item: int) -> void:
+	_preset_option.select(item)
+
+
+func _fill(option: OptionButton, names: PackedStringArray) -> void:
+	option.clear()
+	for item_name: String in names:
+		option.add_item(item_name)
+	option.select(0)
