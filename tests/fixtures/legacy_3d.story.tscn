@@ -1,0 +1,28 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/storybook/core/story_scene.gd" id="1_root"]
+[ext_resource type="Script" path="res://addons/storybook/core/story_param.gd" id="2_param"]
+
+[sub_resource type="Resource" id="Resource_pos"]
+script = ExtResource("2_param")
+label = "Box position"
+target_node = NodePath("Box")
+property = &"position"
+
+[sub_resource type="BoxMesh" id="BoxMesh_box"]
+
+[node name="Legacy3D" type="Node3D"]
+script = ExtResource("1_root")
+title = "Legacy 3D root"
+description = "A story whose root is the legacy StoryScene class."
+duration = 5.0
+params = Array[ExtResource("2_param")]([SubResource("Resource_pos")])
+focus_point = Vector3(0, 0.5, 0)
+focus_distance = 4.0
+focus_yaw_degrees = 30.0
+
+[node name="Light" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.8, -0.45, 0.4, 0, 0.66, 0.75, -0.6, -0.6, 0.53, 0, 0, 0)
+
+[node name="Box" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_box")

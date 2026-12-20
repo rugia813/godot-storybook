@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/storybook/core/ui_story_scene.gd" id="1_root"]
+[ext_resource type="PackedScene" path="res://stories/interface/battery/low_charge.story.tscn" id="2_low"]
+[ext_resource type="PackedScene" path="res://stories/interface/battery/normal_charge.story.tscn" id="3_normal"]
+
+[node name="LegacyUI" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("1_root")
+title = "Legacy UI collection"
+scenarios = Array[PackedScene]([ExtResource("2_low"), ExtResource("3_normal")])
