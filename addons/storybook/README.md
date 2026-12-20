@@ -13,6 +13,15 @@ Open `res://addons/storybook/ui/story_host.tscn` and press F6 to run the browser
 
 Set `storybook/stories_root` in `project.godot` to choose a different catalog folder.
 
+## Editor plugin (optional)
+
+Enable **Storybook** in Project Settings > Plugins. Nothing else in the addon needs it.
+
+- **Project > Tools > Storybook: New Story…**, or **Create New > Story…** on a folder in the FileSystem dock: a title, a folder and a root type (Node2D, Control or Node3D) give a `.story.tscn` with a `StoryDefinition`, opened in the editor.
+- **Storybook: Run Storybook** plays the browser. **Run Current Scene in Storybook**, or **Run in Storybook** on a `.story.tscn` in the FileSystem dock, plays it on that story.
+- When the browser was started from the editor, Save makes the editor reload the `.tres` files it wrote, so the editor's copy can't later be saved over them.
+- **Add as preset in editor** (in the browser's inspector, only when started from the editor) adds the current param values as a new preset of the story's `StoryDefinition`, as an undoable edit. Rename it there and save the scene.
+
 ## Presets, scenarios, galleries or separate stories?
 
 - **Presets**: the same scene with different values ("low HP", "boss phase 2").

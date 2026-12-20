@@ -1,6 +1,6 @@
 extends RefCounted
 ## The browser scene: keyboard focus after picking a story, the pause button following the game's pause,
-## no inspector on the home page, and cached story titles.
+## no inspector on the home page, cached story titles, the editor plugin's launch handoff and Back.
 
 const HOST_SCENE: String = "res://addons/storybook/ui/story_host.tscn"
 const COURSE: String = "res://stories/gameplay/obstacle_course.story.tscn"
@@ -21,6 +21,7 @@ func run(t: SceneTree) -> void:
 	host.queue_free()
 	await t.frames(1)
 	await _test_titles(t)
+	await _test_launch_story(t)
 
 
 func _test_focus(t: SceneTree, host: StoryHost) -> void:
@@ -144,3 +145,27 @@ func _test_presets_and_view(t: SceneTree, host: StoryHost) -> void:
 	host.set_pixel_perfect(not was)
 	t.check_eq(pixel_button.button_pressed, not was, "toggle applies")
 	host.set_pixel_perfect(was)
+
+
+## The editor plugin hands a story over in the settings file; the browser opens it once and forgets it.
+func _test_launch_story(t: SceneTree) -> void:
+	var settings: StoryHost.Settings = StoryHost.Settings.new()
+	settings.load_file()
+	settings.launch_story = COURSE
+	settings.save_file()
+	var host: StoryHost = load(HOST_SCENE).instantiate()
+	t.root.add_child(host)
+	t.current_scene = host
+	while host.is_loading_story():
+		await t.process_frame
+	await t.frames(1)
+	t.check_eq(host.get_current_path(), COURSE, "the handed-over story opens at start")
+	settings.load_file()
+	t.check_eq(settings.launch_story, "", "the handover is used once")
+	var exits: Array[int] = [0]
+	host.exit_requested.connect(func() -> void: exits[0] += 1)
+	host.get_node("%BackButton").pressed.emit()
+	t.check_eq(exits[0], 1, "Back asks the owner to leave when one listens")
+	t.check(not host.add_preset_in_editor(), "no preset request without an editor listening")
+	host.queue_free()
+	await t.frames(1)

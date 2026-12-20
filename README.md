@@ -19,6 +19,8 @@ or run cmd:
 godot --path . "res://addons/storybook/ui/story_host.tscn"
 ```
 
+Optionally, enable **Storybook** in Project Settings > Plugins. It adds "New Story…" and "Run in Storybook" to the editor, and keeps the editor's copy of a `.tres` in step when the browser saves it. The browser works the same without it.
+
 See [Authoring stories](addons/storybook/README.md) to add your own scenes.
 
 ## Running stories from your own tools

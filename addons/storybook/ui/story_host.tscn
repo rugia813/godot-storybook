@@ -334,6 +334,14 @@ size_flags_horizontal = 0
 tooltip_text = "Copy every param's current value as a StoryPreset values dictionary"
 text = "Copy values as preset"
 
+[node name="AddPresetButton" type="Button" parent="Margin/MainSplit/ContentSplit/Inspector/Scroll/Column"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_horizontal = 0
+tooltip_text = "Add the current values as a new preset of this story's StoryDefinition, in the editor (save the scene there)"
+text = "Add as preset in editor"
+
 [node name="HSeparator" type="HSeparator" parent="Margin/MainSplit/ContentSplit/Inspector/Scroll/Column" unique_id=1135176115]
 layout_mode = 2
 
@@ -362,7 +370,7 @@ autowrap_mode = 3
 modulate = Color(1, 1, 1, 0.55)
 layout_mode = 2
 theme_override_font_sizes/font_size = 12
-text = "Save edits the files in place. Close the same resource in the editor without unsaved changes first, or the editor's copy overwrites them."
+text = "Save edits the files in place. With the Storybook editor plugin on, the editor reloads them. Without it, close them in the editor first, or the editor's copy overwrites them."
 autowrap_mode = 3
 [node name="ReportScrim" type="ColorRect" parent="."]
 unique_name_in_owner = true

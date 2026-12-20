@@ -2,7 +2,8 @@ class_name StoryHost
 extends Control
 ## The story browser. Puts the story list, toolbar, preview and inspector together around a StoryRunner
 ## (loading and running stories), a param session (edits and saving) and playback (pause, speed, sound).
-## It does not know how to leave; the owner listens to exit_requested.
+## It does not know how to leave; the owner listens to exit_requested. Run on its own (as the current scene,
+## with nothing connected to exit_requested), Back quits.
 
 ## The Back button was pressed.
 signal exit_requested
@@ -15,6 +16,7 @@ signal story_replayed
 ## The set of unsaved .tres changes changed.
 signal dirty_changed
 
+const EditorLink = preload("res://addons/storybook/core/story_editor_link.gd")
 const ParamSession = preload("res://addons/storybook/core/story_param_session.gd")
 const Playback = preload("res://addons/storybook/core/story_playback.gd")
 const Settings = preload("res://addons/storybook/core/storybook_settings.gd")
@@ -57,7 +59,7 @@ func _ready() -> void:
 	_runner.scenarios_found.connect(_toolbar.show_scenarios)
 	_runner.opened.connect(_on_story_opened)
 	_runner.failed.connect(_on_story_failed)
-	_sidebar.back_pressed.connect(exit_requested.emit)
+	_sidebar.back_pressed.connect(_on_back_pressed)
 	_sidebar.home_pressed.connect(show_home)
 	_sidebar.story_selected.connect(load_story)
 	_home.story_chosen.connect(load_story)
@@ -78,6 +80,8 @@ func _ready() -> void:
 	_inspector.save_pressed.connect(save_dirty)
 	_inspector.param_reset.connect(reset_param)
 	_inspector.copy_values_pressed.connect(copy_param_values)
+	_inspector.add_preset_pressed.connect(add_preset_in_editor)
+	_inspector.editor_presets_available = EditorLink.is_available()
 	_session.dirty_changed.connect(_on_dirty_changed)
 	_set_sound_enabled(false)
 	_toolbar.set_paused(_playback.is_paused())
@@ -89,6 +93,12 @@ func _ready() -> void:
 	_inspector.set_dirty_lines(_session.get_dirty_lines())
 	refresh_catalog()
 	var requested: String = _get_story_argument()
+	if not _settings.launch_story.is_empty():
+		# Handed over by the editor plugin's "Run in Storybook"; only for this start.
+		if requested.is_empty():
+			requested = _settings.launch_story
+		_settings.launch_story = ""
+		_settings.save_file()
 	if requested.is_empty():
 		show_home()
 	else:
@@ -235,6 +245,19 @@ func copy_param_values() -> Dictionary:
 	return values
 
 
+## Asks the editor (with the Storybook plugin on) to add the current param values as a new preset of the
+## story's StoryDefinition. Returns whether the request was sent.
+func add_preset_in_editor() -> bool:
+	var story: Node = _runner.get_instance()
+	if story == null:
+		return false
+	var sent: bool = EditorLink.send_preset(_runner.get_story_path(), _session.get_values(story))
+	_inspector.show_action_output(
+		"Sent to the editor: the new preset is in the StoryDefinition. Save the scene there." if sent
+		else "No editor with the Storybook plugin is listening.")
+	return sent
+
+
 ## The running scene's root.
 func get_story_instance() -> Node:
 	return _runner.get_instance()
@@ -281,8 +304,13 @@ func run_action(index: int) -> Variant:
 func save_dirty() -> Dictionary:
 	var results: Dictionary = _session.save()
 	var lines: PackedStringArray = []
+	var saved: PackedStringArray = []
 	for path: String in results:
 		lines.append("%s: %s" % [path, "saved" if results[path] == OK else error_string(results[path])])
+		if results[path] == OK:
+			saved.append(path)
+	if EditorLink.send_saved(saved):
+		lines.append("The editor reloads these files.")
 	_inspector.set_save_result("\n".join(lines))
 	_refresh_row_marks()
 	return results
@@ -374,6 +402,13 @@ func _on_inspector_toggled(open: bool) -> void:
 	_settings.inspector_collapsed = not open
 	_inspector.visible = open and not _home.visible
 	_save_settings()
+
+
+func _on_back_pressed() -> void:
+	if exit_requested.get_connections().is_empty() and get_tree().current_scene == self:
+		get_tree().quit()
+		return
+	exit_requested.emit()
 
 
 func _on_report_pressed() -> void:

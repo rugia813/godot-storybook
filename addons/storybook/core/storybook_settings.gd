@@ -14,6 +14,8 @@ var resolution_override: Vector2i = Vector2i.ZERO
 var pixel_perfect: int = -1
 ## Story titles that differ from their file names: path to title (StoryCatalog.apply_titles).
 var titles: Dictionary = {}
+## Story the browser opens on its next start, then forgets. The editor plugin's "Run in Storybook" sets it.
+var launch_story: String = ""
 ## File the settings are read from and written to.
 var path: String = DEFAULT_PATH
 
@@ -29,6 +31,7 @@ func load_file() -> void:
 	resolution_override = config.get_value(SECTION, "ui_resolution", resolution_override)
 	titles = config.get_value(SECTION, "titles", titles)
 	pixel_perfect = config.get_value(SECTION, "pixel_perfect", pixel_perfect)
+	launch_story = config.get_value(SECTION, "launch_story", launch_story)
 
 
 func save_file() -> Error:
@@ -39,4 +42,5 @@ func save_file() -> Error:
 	config.set_value(SECTION, "ui_resolution", resolution_override)
 	config.set_value(SECTION, "titles", titles)
 	config.set_value(SECTION, "pixel_perfect", pixel_perfect)
+	config.set_value(SECTION, "launch_story", launch_story)
 	return config.save(path)

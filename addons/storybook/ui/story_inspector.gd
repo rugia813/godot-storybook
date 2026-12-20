@@ -11,9 +11,14 @@ signal save_pressed
 signal param_reset(index: int)
 ## "Copy values as preset" was pressed.
 signal copy_values_pressed
+## "Add as preset in editor" was pressed (only shown while the editor plugin is listening).
+signal add_preset_pressed
 
 const StoryActionList = preload("res://addons/storybook/ui/story_action_list.gd")
 const StoryParamEditor = preload("res://addons/storybook/ui/story_param_editor.gd")
+
+## Whether "Add as preset in editor" is offered (for stories with params).
+var editor_presets_available: bool = false
 
 @onready var _description_label: Label = %DescriptionLabel
 @onready var _actions_header: Label = $Scroll/Column/ActionsHeader
@@ -22,6 +27,7 @@ const StoryParamEditor = preload("res://addons/storybook/ui/story_param_editor.g
 @onready var _params_header: Label = %ParamsHeader
 @onready var _param_editor: StoryParamEditor = %ParamEditor
 @onready var _copy_values_button: Button = %CopyValuesButton
+@onready var _add_preset_button: Button = %AddPresetButton
 @onready var _dirty_label: Label = %DirtyLabel
 @onready var _save_button: Button = %SaveButton
 @onready var _result_label: Label = %ResultLabel
@@ -31,6 +37,7 @@ func _ready() -> void:
 	_param_editor.value_changed.connect(param_changed.emit)
 	_param_editor.reset_requested.connect(param_reset.emit)
 	_copy_values_button.pressed.connect(copy_values_pressed.emit)
+	_add_preset_button.pressed.connect(add_preset_pressed.emit)
 	_action_list.action_pressed.connect(action_pressed.emit)
 	_save_button.pressed.connect(save_pressed.emit)
 
@@ -42,6 +49,7 @@ func show_story(story: Node, definition: StoryDefinition, overrides: Dictionary)
 	_param_editor.build(story, definition.params, overrides)
 	_params_header.visible = not definition.params.is_empty()
 	_copy_values_button.visible = not definition.params.is_empty()
+	_add_preset_button.visible = editor_presets_available and not definition.params.is_empty()
 	_action_list.build(definition.actions)
 	_actions_header.visible = _action_list.visible
 
@@ -51,6 +59,7 @@ func clear() -> void:
 	_param_editor.clear()
 	_params_header.visible = false
 	_copy_values_button.visible = false
+	_add_preset_button.visible = false
 	_action_list.clear()
 	_actions_header.visible = false
 	show_action_output("")
