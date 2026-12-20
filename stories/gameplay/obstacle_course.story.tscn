@@ -3,16 +3,11 @@
 [ext_resource type="Script" uid="uid://ddtn75w0wq2ps" path="res://stories/gameplay/obstacle_course.gd" id="1_course"]
 [ext_resource type="Script" uid="uid://c37erby3ew5vg" path="res://addons/storybook/core/story_definition.gd" id="2_story"]
 [ext_resource type="Script" uid="uid://bw07okq0wbbdf" path="res://addons/storybook/core/story_param.gd" id="3_param"]
-[ext_resource type="Script" uid="uid://b3e3tumjoebu0" path="res://addons/storybook/core/story_action.gd" id="4_e2nnh"]
 
 [sub_resource type="Resource" id="Resource_speed"]
 script = ExtResource("3_param")
 target_node = NodePath(".")
 property = &"move_speed"
-
-[sub_resource type="Resource" id="Resource_k8jpk"]
-script = ExtResource("4_e2nnh")
-metadata/_custom_type_script = "uid://b3e3tumjoebu0"
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_player"]
 radius = 16.0
@@ -27,7 +22,6 @@ script = ExtResource("1_course")
 script = ExtResource("2_story")
 description = "Click to move the marker around the wall and into the ring. Change Move Speed in the inspector or press Replay to start over."
 params = Array[ExtResource("3_param")]([SubResource("Resource_speed")])
-actions = Array[ExtResource("4_e2nnh")]([SubResource("Resource_k8jpk")])
 reference_resolution = Vector2i(768, 432)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1949655067]
