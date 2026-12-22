@@ -53,6 +53,10 @@ func _init() -> void:
 ## Sets the viewport stories run in, and the preview cameras inside it (created when null).
 func setup(viewport: SubViewport, orbit_camera: StoryOrbitCamera = null, pan_camera: StoryPanCamera2D = null) -> void:
 	_viewport = viewport
+	# A SubViewport filters textures smoothly whatever the project says; stories should look as they do in the project.
+	_viewport.canvas_item_default_texture_filter = int(ProjectSettings.get_setting(
+			"rendering/textures/canvas_textures/default_texture_filter",
+			Viewport.DEFAULT_CANVAS_ITEM_TEXTURE_FILTER_LINEAR)) as Viewport.DefaultCanvasItemTextureFilter
 	_orbit_camera = orbit_camera
 	if _orbit_camera == null:
 		_orbit_camera = StoryOrbitCamera.new()
