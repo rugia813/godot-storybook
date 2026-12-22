@@ -14,7 +14,7 @@ const THUMB_HEIGHT: float = 164.0
 
 
 ## One story card: thumbnail (or "No preview yet"), type tag, title with the search match, meta.
-class Card extends Button:
+class StoryCard extends Button:
 	var path: String = ""
 	var title: String = ""
 	var kind: String = ""
@@ -215,7 +215,7 @@ func _build_search() -> void:
 	for index: int in matches.size():
 		var column: VBoxContainer = VBoxContainer.new()
 		column.add_theme_constant_override(&"separation", 8)
-		var card: Card = _card(matches[index])
+		var card: StoryCard = _card(matches[index])
 		card.marked = index == 0
 		column.add_child(card)
 		var folder: String = _folder_title(matches[index]["group"])
@@ -342,8 +342,8 @@ func _continue_card(entry: Dictionary) -> PanelContainer:
 	return panel
 
 
-func _card(entry: Dictionary) -> Card:
-	var card: Card = Card.new()
+func _card(entry: Dictionary) -> StoryCard:
+	var card: StoryCard = StoryCard.new()
 	card.path = entry["path"]
 	card.title = entry["title"]
 	card.kind = entry.get("type", "")
