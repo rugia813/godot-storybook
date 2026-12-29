@@ -227,7 +227,15 @@ and folder name; Enter opens the first match, Esc clears.
 resolution, scale, pixel-perfect).
 
 **Under the stage**, the transport: Replay, Play/Pause, the timeline (a dashed line when the story has no duration),
-the time, speed (¼×, ½×, 1×), **Auto** (replay at the end of the duration) and sound. Sound starts muted.
+the time, speed (¼×, ½×, 1×), **Auto** (replay at the end of the duration) and sound. Sound starts
+muted; to start with sound on, turn off **Storybook > Start Muted** in Project Settings (listed while the editor plugin
+is enabled), or write it in `project.godot`:
+
+```ini
+[storybook]
+
+start_muted=false
+```
 
 Pause, speed and mute use the engine's own switches (`SceneTree.paused`, `Engine.time_scale`, the master bus). If a
 story pauses the tree itself, the play button follows. Everything is set back when the browser closes.

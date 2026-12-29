@@ -124,7 +124,7 @@ func _ready() -> void:
 	_report.open_story_requested.connect(load_story)
 	_session.dirty_changed.connect(_on_dirty_changed)
 	resized.connect(_update_layout)
-	_set_sound_enabled(false)
+	_set_sound_enabled(not Playback.starts_muted())
 	_top_bar.set_editor_linked(_editor_linked)
 	_transport.set_paused(_playback.is_paused())
 	_transport.set_auto_replay(_settings.auto_replay)

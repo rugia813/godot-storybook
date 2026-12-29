@@ -3,10 +3,18 @@ extends RefCounted
 ## Engine.time_scale, the master audio bus), the same switches a game's own pause uses; start() records
 ## their values and stop() puts them back.
 
+## Project setting: whether the browser opens with story sound off. The sound button still switches it.
+const SETTING_START_MUTED: String = "storybook/start_muted"
+const DEFAULT_START_MUTED: bool = true
+
 var _tree: SceneTree
 var _previous_paused: bool = false
 var _previous_time_scale: float = 1.0
 var _previous_master_mute: bool = false
+
+
+static func starts_muted() -> bool:
+	return bool(ProjectSettings.get_setting(SETTING_START_MUTED, DEFAULT_START_MUTED))
 
 
 func start(tree: SceneTree) -> void:

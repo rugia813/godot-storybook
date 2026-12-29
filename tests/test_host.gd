@@ -27,6 +27,7 @@ func run(t: SceneTree) -> void:
 	await t.frames(1)
 	await _test_titles(t)
 	await _test_launch_story(t)
+	await _test_start_muted(t)
 
 
 func _test_focus(t: SceneTree, host: StoryHost) -> void:
@@ -156,6 +157,26 @@ func _test_launch_story(t: SceneTree) -> void:
 	t.check(not host.add_preset_in_editor(), "no preset request without an editor listening")
 	host.queue_free()
 	await t.frames(1)
+
+
+## The project setting decides how the sound starts, and the button still switches it.
+func _test_start_muted(t: SceneTree) -> void:
+	var setting: String = StoryHost.Playback.SETTING_START_MUTED
+	var previous: Variant = ProjectSettings.get_setting(setting)
+	var was_muted: bool = AudioServer.is_bus_mute(0)
+	for value: Variant in [null, true, false]:
+		ProjectSettings.set_setting(setting, value)
+		var muted: bool = value != false
+		var host: StoryHost = _add_host(t)
+		var button: Button = host.get_node("%SoundButton")
+		t.check_eq(AudioServer.is_bus_mute(0), muted, "start_muted %s: master bus" % value)
+		t.check_eq(button.button_pressed, not muted, "start_muted %s: sound button" % value)
+		button.button_pressed = muted
+		t.check_eq(AudioServer.is_bus_mute(0), not muted, "start_muted %s: the button switches it" % value)
+		host.queue_free()
+		await t.frames(1)
+		t.check_eq(AudioServer.is_bus_mute(0), was_muted, "start_muted %s: put back on closing" % value)
+	ProjectSettings.set_setting(setting, previous)
 
 
 ## Browser keys work while the stage does not have focus, and leave the story's keys alone while it does.

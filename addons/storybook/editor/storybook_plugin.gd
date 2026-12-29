@@ -6,6 +6,7 @@ extends EditorPlugin
 
 const HOST_SCENE: String = "res://addons/storybook/ui/story_host.tscn"
 const Settings = preload("res://addons/storybook/core/storybook_settings.gd")
+const Playback = preload("res://addons/storybook/core/story_playback.gd")
 const NewStoryDialog = preload("res://addons/storybook/editor/new_story_dialog.gd")
 const DebuggerPlugin = preload("res://addons/storybook/editor/story_debugger_plugin.gd")
 const FilesMenu = preload("res://addons/storybook/editor/story_files_menu.gd")
@@ -21,6 +22,7 @@ var _create_menu: FilesMenu
 
 
 func _enter_tree() -> void:
+	_register_settings()
 	_dialog = NewStoryDialog.new()
 	_dialog.story_created.connect(_on_story_created)
 	EditorInterface.get_base_control().add_child(_dialog)
@@ -47,6 +49,15 @@ func _exit_tree() -> void:
 	remove_context_menu_plugin(_files_menu)
 	remove_context_menu_plugin(_create_menu)
 	_dialog.queue_free()
+
+
+## Lists the browser's settings in Project Settings. Left there when the plugin is disabled: the browser
+## reads them without it, and removing them would lose the project's values.
+func _register_settings() -> void:
+	if not ProjectSettings.has_setting(Playback.SETTING_START_MUTED):
+		ProjectSettings.set_setting(Playback.SETTING_START_MUTED, Playback.DEFAULT_START_MUTED)
+	ProjectSettings.set_initial_value(Playback.SETTING_START_MUTED, Playback.DEFAULT_START_MUTED)
+	ProjectSettings.set_as_basic(Playback.SETTING_START_MUTED, true)
 
 
 ## The debugger plugin, for tests.
